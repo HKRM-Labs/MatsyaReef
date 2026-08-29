@@ -28,6 +28,11 @@
         "acp"
       ]
     },
+    "prompt": {
+      "mode": "stdin",
+      "args": []
+    },
+    "outputFormat": "text",
     "workingDirectory": "${workspace}"
   },
   "dependencies": [
@@ -68,6 +73,20 @@
       }
     }
   ],
+  "environment": [
+    {
+      "name": "OPENAI_BASE_URL",
+      "value": "${baseUrl}"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "value": "${authKey}"
+    },
+    {
+      "name": "OPENAI_MODEL",
+      "value": "${model}"
+    }
+  ],
   "setup": {
     "setupRequired": true,
     "confirmationRequired": true,
@@ -76,7 +95,8 @@
       "Install or enable OpenCode using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "commandDirs": []
   },
   "capabilities": {
     "streaming": true,
@@ -115,6 +135,258 @@
       "--version"
     ],
     "timeoutMs": 5000
+  },
+  "auth": null,
+  "authCheck": null,
+  "contributes": {
+    "capabilities": {
+      "schemaVersion": "1.0.0",
+      "fields": {
+        "streaming": {
+          "supported": true,
+          "source": "research"
+        },
+        "tools": {
+          "supported": true,
+          "source": "research"
+        },
+        "fileEditing": {
+          "supported": true,
+          "source": "research"
+        },
+        "terminal": {
+          "supported": true,
+          "source": "research"
+        },
+        "permissions": {
+          "supported": true,
+          "source": "research"
+        },
+        "promptImage": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "promptAudio": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "embeddedContext": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "planUpdates": {
+          "supported": true,
+          "source": "protocol"
+        },
+        "diffPreviews": {
+          "supported": true,
+          "source": "protocol"
+        },
+        "cancellation": {
+          "supported": true,
+          "source": "protocol"
+        },
+        "sessions": {
+          "supported": true,
+          "source": "research"
+        },
+        "resumeSessions": {
+          "supported": true,
+          "source": "research"
+        },
+        "modelSwitching": {
+          "supported": true,
+          "source": "research"
+        },
+        "modeSwitching": {
+          "supported": true,
+          "source": "research"
+        },
+        "configOptions": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "slashCommands": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "skills": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "mcp": {
+          "supported": true,
+          "source": "research"
+        },
+        "plugins": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "contextUsage": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "auth": {
+          "supported": true,
+          "source": "research"
+        }
+      },
+      "precedence": [
+        "runtime",
+        "manifest",
+        "protocol",
+        "unknown"
+      ]
+    },
+    "modes": {
+      "schemaVersion": "1.0.0",
+      "declared": [
+        {
+          "value": "build",
+          "label": "Build",
+          "description": "Full build mode",
+          "args": [
+            "--agent",
+            "build"
+          ]
+        },
+        {
+          "value": "plan",
+          "label": "Plan",
+          "description": "Planning mode",
+          "args": [
+            "--agent",
+            "plan"
+          ]
+        },
+        {
+          "value": "yolo",
+          "label": "YOLO",
+          "description": "Auto-approve every permission that is not explicitly denied",
+          "args": [
+            "--agent",
+            "build",
+            "--auto"
+          ]
+        }
+      ],
+      "current": null,
+      "canSwitch": "runtime",
+      "discovery": [
+        {
+          "method": "session/new",
+          "field": "available_modes"
+        },
+        {
+          "method": "session/new",
+          "field": "config_options",
+          "category": "mode"
+        }
+      ],
+      "ui": {
+        "showSelectorWhen": "available.length > 0",
+        "planMode": "use-agent-reported-mode-id"
+      }
+    },
+    "models": {
+      "schemaVersion": "1.0.0",
+      "declared": [],
+      "current": null,
+      "canSwitch": "runtime",
+      "providers": "runtime",
+      "discovery": [
+        {
+          "method": "session/new",
+          "field": "available_models"
+        },
+        {
+          "method": "session/new",
+          "field": "config_options",
+          "category": "model"
+        }
+      ],
+      "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+      "configurationOptions": []
+    },
+    "commands": {
+      "schemaVersion": "1.0.0",
+      "prefix": "/",
+      "declared": [],
+      "discovery": [
+        {
+          "method": "initialize/session",
+          "field": "available_commands"
+        },
+        {
+          "method": "notification",
+          "field": "available_commands_update"
+        }
+      ],
+      "localDirectories": [],
+      "ui": {
+        "autocomplete": true,
+        "hideWhenEmpty": true
+      }
+    },
+    "skills": {
+      "schemaVersion": "1.0.0",
+      "support": "unknown",
+      "nativeDirectories": [],
+      "discovery": "workspace-and-user-config",
+      "reload": "unknown",
+      "fallback": "matsya-prompt-injection",
+      "pathSafety": "resolve-and-restrict-to-skill-root"
+    },
+    "mcp": {
+      "schemaVersion": "1.0.0",
+      "support": "runtime",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      },
+      "discovery": [
+        {
+          "method": "initialize",
+          "field": "agentCapabilities.mcpCapabilities"
+        }
+      ],
+      "configuration": {
+        "source": "matsya-or-agent",
+        "scope": [
+          "user",
+          "workspace",
+          "session"
+        ]
+      },
+      "toolPassthrough": "runtime"
+    },
+    "discovery": {
+      "schemaVersion": "1.0.0",
+      "identity": "health-check",
+      "capabilities": "acp-initialize",
+      "runtimeSequence": [
+        "check-dependencies",
+        "start-local-runtime",
+        "initialize-protocol",
+        "create-or-resume-session",
+        "read-capabilities",
+        "cache-snapshot"
+      ],
+      "probes": [
+        {
+          "command": "opencode",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        }
+      ],
+      "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+    }
   },
   "permissions": {
     "filesystem": "workspace",

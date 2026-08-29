@@ -1,6 +1,35 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    {
+      "value": "build",
+      "label": "Build",
+      "description": "Full build mode",
+      "args": [
+        "--agent",
+        "build"
+      ]
+    },
+    {
+      "value": "plan",
+      "label": "Plan",
+      "description": "Planning mode",
+      "args": [
+        "--agent",
+        "plan"
+      ]
+    },
+    {
+      "value": "yolo",
+      "label": "YOLO",
+      "description": "Auto-approve every permission that is not explicitly denied",
+      "args": [
+        "--agent",
+        "build",
+        "--auto"
+      ]
+    }
+  ],
   "current": null,
   "canSwitch": "runtime",
   "discovery": [

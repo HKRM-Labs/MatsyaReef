@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".omp/skills"
   ],
+  "commandDirs": [],
   "notes": "Oh-My-Pi documents many providers, terminal tools, sessions, ACP, skills, and extensions. Provider credentials remain local configuration."
 }

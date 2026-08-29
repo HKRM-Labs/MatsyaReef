@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
 }

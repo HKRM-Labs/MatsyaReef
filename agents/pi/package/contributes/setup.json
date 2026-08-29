@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".pi/skills"
   ],
+  "commandDirs": [],
   "notes": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."
 }

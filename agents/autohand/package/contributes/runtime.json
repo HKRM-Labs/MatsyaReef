@@ -6,5 +6,10 @@
     "command": "autohand",
     "args": []
   },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
   "workingDirectory": "${workspace}"
 }

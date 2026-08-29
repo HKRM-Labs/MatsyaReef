@@ -5,5 +5,12 @@
   "entry": {
     "builtinId": "matsya-cli"
   },
+  "prompt": {
+    "mode": "argument",
+    "args": [
+      "chat"
+    ]
+  },
+  "outputFormat": "text",
   "workingDirectory": "${workspace}"
 }

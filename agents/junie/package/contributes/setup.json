@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".junie/skills"
   ],
+  "commandDirs": [],
   "notes": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
 }

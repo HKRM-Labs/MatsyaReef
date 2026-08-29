@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".kiro/skills"
   ],
+  "commandDirs": [],
   "notes": "Kiro documents steering, permissions, hooks, MCP, custom agents, and slash commands under the .kiro configuration tree."
 }

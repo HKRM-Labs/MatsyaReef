@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".autohand/skills"
   ],
+  "commandDirs": [],
   "notes": "The CLI documents OpenRouter, Ollama, llama.cpp, and MLX providers. Matsya does not run a remote worker."
 }

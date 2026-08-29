@@ -28,6 +28,11 @@
         "@agentclientprotocol/claude-agent-acp"
       ]
     },
+    "prompt": {
+      "mode": "stdin",
+      "args": []
+    },
+    "outputFormat": "text",
     "workingDirectory": "${workspace}"
   },
   "dependencies": [
@@ -67,6 +72,36 @@
       }
     }
   ],
+  "environment": [
+    {
+      "name": "ANTHROPIC_BASE_URL",
+      "value": "${localApiBaseUrl}"
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "value": "${localApiKey}:${model}"
+    },
+    {
+      "name": "ANTHROPIC_AUTH_TOKEN",
+      "value": "${localApiKey}:${model}"
+    },
+    {
+      "name": "ANTHROPIC_MODEL",
+      "value": "${model}"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+      "value": "${model}"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+      "value": "${model}"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+      "value": "${model}"
+    }
+  ],
   "setup": {
     "setupRequired": true,
     "confirmationRequired": true,
@@ -77,7 +112,8 @@
     ],
     "skillsDirs": [
       ".claude/skills"
-    ]
+    ],
+    "commandDirs": []
   },
   "capabilities": {
     "streaming": true,
@@ -116,6 +152,292 @@
       "--version"
     ],
     "timeoutMs": 5000
+  },
+  "auth": {
+    "label": "Claude Login",
+    "command": "claude",
+    "args": [
+      "login"
+    ]
+  },
+  "authCheck": {
+    "command": "claude",
+    "args": [
+      "auth",
+      "status"
+    ]
+  },
+  "contributes": {
+    "capabilities": {
+      "schemaVersion": "1.0.0",
+      "fields": {
+        "streaming": {
+          "supported": true,
+          "source": "research"
+        },
+        "tools": {
+          "supported": true,
+          "source": "research"
+        },
+        "fileEditing": {
+          "supported": true,
+          "source": "research"
+        },
+        "terminal": {
+          "supported": true,
+          "source": "research"
+        },
+        "permissions": {
+          "supported": true,
+          "source": "research"
+        },
+        "promptImage": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "promptAudio": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "embeddedContext": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "planUpdates": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "diffPreviews": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "cancellation": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "sessions": {
+          "supported": true,
+          "source": "research"
+        },
+        "resumeSessions": {
+          "supported": true,
+          "source": "research"
+        },
+        "modelSwitching": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "modeSwitching": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "configOptions": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "slashCommands": {
+          "supported": true,
+          "source": "research"
+        },
+        "skills": {
+          "supported": true,
+          "source": "research"
+        },
+        "mcp": {
+          "supported": true,
+          "source": "research"
+        },
+        "plugins": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "contextUsage": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "auth": {
+          "supported": true,
+          "source": "research"
+        }
+      },
+      "precedence": [
+        "runtime",
+        "manifest",
+        "protocol",
+        "unknown"
+      ]
+    },
+    "modes": {
+      "schemaVersion": "1.0.0",
+      "declared": [
+        {
+          "value": "default",
+          "label": "Default",
+          "args": []
+        },
+        {
+          "value": "acceptEdits",
+          "label": "Accept Edits",
+          "description": "Auto-approve file edits, prompt for commands",
+          "args": [
+            "--allowedTools",
+            "Edit,MultiEdit,Write"
+          ]
+        },
+        {
+          "value": "plan",
+          "label": "Plan",
+          "description": "Read-only planning mode",
+          "args": [
+            "--plan"
+          ]
+        },
+        {
+          "value": "bypassPermissions",
+          "label": "YOLO",
+          "description": "Auto-approve all actions",
+          "args": [
+            "--dangerously-skip-permissions"
+          ]
+        },
+        {
+          "value": "dontAsk",
+          "label": "Don't Ask",
+          "description": "Block all actions except pre-approved rules",
+          "args": [
+            "--permission-mode",
+            "bypassApproval"
+          ]
+        }
+      ],
+      "current": null,
+      "canSwitch": "runtime",
+      "discovery": [
+        {
+          "method": "session/new",
+          "field": "available_modes"
+        },
+        {
+          "method": "session/new",
+          "field": "config_options",
+          "category": "mode"
+        }
+      ],
+      "ui": {
+        "showSelectorWhen": "available.length > 0",
+        "planMode": "use-agent-reported-mode-id"
+      }
+    },
+    "models": {
+      "schemaVersion": "1.0.0",
+      "declared": [],
+      "current": null,
+      "canSwitch": "runtime",
+      "providers": "runtime",
+      "discovery": [
+        {
+          "method": "session/new",
+          "field": "available_models"
+        },
+        {
+          "method": "session/new",
+          "field": "config_options",
+          "category": "model"
+        }
+      ],
+      "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+      "configurationOptions": []
+    },
+    "commands": {
+      "schemaVersion": "1.0.0",
+      "prefix": "/",
+      "declared": [
+        "help",
+        "clear",
+        "compact",
+        "config",
+        "mcp",
+        "memory",
+        "permissions",
+        "resume"
+      ],
+      "discovery": [
+        {
+          "method": "initialize/session",
+          "field": "available_commands"
+        },
+        {
+          "method": "notification",
+          "field": "available_commands_update"
+        }
+      ],
+      "localDirectories": [],
+      "ui": {
+        "autocomplete": true,
+        "hideWhenEmpty": true
+      }
+    },
+    "skills": {
+      "schemaVersion": "1.0.0",
+      "support": "declared",
+      "nativeDirectories": [
+        ".claude/skills"
+      ],
+      "discovery": "workspace-and-user-config",
+      "reload": "runtime",
+      "fallback": "matsya-prompt-injection",
+      "pathSafety": "resolve-and-restrict-to-skill-root"
+    },
+    "mcp": {
+      "schemaVersion": "1.0.0",
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      },
+      "discovery": [
+        {
+          "method": "initialize",
+          "field": "agentCapabilities.mcpCapabilities"
+        }
+      ],
+      "configuration": {
+        "source": "matsya-or-agent",
+        "scope": [
+          "user",
+          "workspace",
+          "session"
+        ]
+      },
+      "toolPassthrough": "runtime"
+    },
+    "discovery": {
+      "schemaVersion": "1.0.0",
+      "identity": "health-check",
+      "capabilities": "acp-initialize",
+      "runtimeSequence": [
+        "check-dependencies",
+        "start-local-runtime",
+        "initialize-protocol",
+        "create-or-resume-session",
+        "read-capabilities",
+        "cache-snapshot"
+      ],
+      "probes": [
+        {
+          "command": "bunx",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        }
+      ],
+      "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+    }
   },
   "permissions": {
     "filesystem": "workspace",

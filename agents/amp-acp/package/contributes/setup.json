@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
 }

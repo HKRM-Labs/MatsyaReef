@@ -1,6 +1,26 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    {
+      "value": "read-only",
+      "label": "Read Only",
+      "args": [
+        "--read-only"
+      ]
+    },
+    {
+      "value": "default",
+      "label": "Default",
+      "args": []
+    },
+    {
+      "value": "full-access",
+      "label": "Full Access",
+      "args": [
+        "--full-access"
+      ]
+    }
+  ],
   "current": null,
   "canSwitch": "runtime",
   "discovery": [

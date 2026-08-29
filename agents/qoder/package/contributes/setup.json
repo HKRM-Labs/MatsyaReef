@@ -8,5 +8,6 @@
   ],
   "skillsDirs": [
     ".qoder/skills"
-  ]
+  ],
+  "commandDirs": []
 }

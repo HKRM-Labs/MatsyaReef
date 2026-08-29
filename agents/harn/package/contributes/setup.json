@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
 }

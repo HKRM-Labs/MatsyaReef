@@ -20,10 +20,10 @@
         "local"
       ],
       "bundled": true,
-      "installSizeBytes": 3050,
+      "installSizeBytes": 3647,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/matsya-cli/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/matsya-cli/versions/1.0.0/package.tgz",
-      "sha256": "6e5b5bd4cd996a2aa8a99efe2f5afc420107cddfc8856e53623b420fbf5ea659"
+      "sha256": "01d9bbb1dacc79420442b39b87c37ee5df377ea5208cce983728b02c1c7cf902"
     },
     {
       "id": "amp-acp",
@@ -41,10 +41,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3469,
+      "installSizeBytes": 4095,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/amp-acp/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/amp-acp/versions/1.0.0/package.tgz",
-      "sha256": "46599674bb97eb970c423e7c7b014870d11dc30422d80ea45915119f45446e43"
+      "sha256": "48effb66aab2e1a00cb7db1e5d2994576f07f16ee7556364564aa2927c11d9e4"
     },
     {
       "id": "antigravity",
@@ -61,10 +61,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3559,
+      "installSizeBytes": 4160,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/antigravity/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/antigravity/versions/1.0.0/package.tgz",
-      "sha256": "2d614674890ca886f857023705acec2966aadf787969ef54782c1d42a2736891"
+      "sha256": "e7fc178120e400e90dbf10b79da5bc1d20fd3d100918de989015efb100684577"
     },
     {
       "id": "auggie",
@@ -81,10 +81,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6381,
+      "installSizeBytes": 7002,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/auggie/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/auggie/versions/1.0.0/package.tgz",
-      "sha256": "37ef096997e7f891b4f396adbffd6db2b3726db801119adfb9d3de3527ef9c3e"
+      "sha256": "73a0901e3602fabba75235cf46cf5b708bd49c3f6b8c8a553b91945036f8a4be"
     },
     {
       "id": "autohand",
@@ -102,10 +102,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3626,
+      "installSizeBytes": 4227,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/autohand/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/autohand/versions/1.0.0/package.tgz",
-      "sha256": "d5b143190ae2af7b26a664c3d36134e0ec708e32d5d67b473398a8bb0f6f6963"
+      "sha256": "fb5a5e9c00c014544c67a03eb47e86a964d2bbcfafba5061cde3e568242d6aa1"
     },
     {
       "id": "claude-code",
@@ -122,10 +122,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6062,
+      "installSizeBytes": 7151,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/versions/1.0.0/package.tgz",
-      "sha256": "a380f3a0fd4bdaf71d8dbc2978b4f7c03d9d237be3636249e7ee1c7d74daff95"
+      "sha256": "9bfb2c790892611d33612b24f984c8ed18aeecbc9b8f69ac4e592d41213ec99e"
     },
     {
       "id": "codebuddy",
@@ -142,10 +142,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6820,
+      "installSizeBytes": 7581,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codebuddy/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codebuddy/versions/1.0.0/package.tgz",
-      "sha256": "b69f0f461123520a237a4e0f04fdc2ed1290f97e8bc5b3a3b2293d5e56dda38b"
+      "sha256": "89ab4ce0b6ec695d6fa512c81e83a2d09c6c82d07c8b0049e164e16503f2cd7b"
     },
     {
       "id": "codex",
@@ -162,10 +162,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 5398,
+      "installSizeBytes": 6214,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/versions/1.0.0/package.tgz",
-      "sha256": "dd12da3d22e99ee47a2d5068076dd06d9b950818cff3d08272be3476d5519286"
+      "sha256": "9159a49b2ef483401a2f775a6d679f41f131a60031929dc9884e795e7fdb7422"
     },
     {
       "id": "copilot",
@@ -183,10 +183,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3719,
+      "installSizeBytes": 4323,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/copilot/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/copilot/versions/1.0.0/package.tgz",
-      "sha256": "c3067e1c0c5707a845b093cb50d754cfba74440e73a7858396ddff4b3358085a"
+      "sha256": "b8cd9d0842ff022e8f5e11115d184862045416067d9ed08bc81c91428d7b8ac1"
     },
     {
       "id": "cortex-code",
@@ -203,10 +203,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3483,
+      "installSizeBytes": 4089,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cortex-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cortex-code/versions/1.0.0/package.tgz",
-      "sha256": "e0969e0a9e1797a3baf097ab6b91813aafc42b1e610e1be39a6f606b39ec112b"
+      "sha256": "e18b1d2e4ec117d00d2692cdb7b1395769dd6c997dda0ee1dc3a448735ffb103"
     },
     {
       "id": "corust-agent",
@@ -224,10 +224,10 @@
         "rust"
       ],
       "bundled": false,
-      "installSizeBytes": 3414,
+      "installSizeBytes": 4047,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/corust-agent/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/corust-agent/versions/1.0.0/package.tgz",
-      "sha256": "727ce9da07b2eb1e89b590b14c7ad81e5a5e3b6716e4c6f71cf8c332f9ca7dd3"
+      "sha256": "2df57eca756901e439ea645f555463bad0ac54c4762ab14c6a8289cc7857521c"
     },
     {
       "id": "cursor",
@@ -245,10 +245,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3518,
+      "installSizeBytes": 4316,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cursor/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cursor/versions/1.0.0/package.tgz",
-      "sha256": "546b98d802dc036845fb2a1663c673e753b47769b8320e17a017ae7de019cc71"
+      "sha256": "5a16f47ec983c6d3d0f20ee395aaf14acbeb73a004b03d6d63f26d4393276574"
     },
     {
       "id": "deepagents",
@@ -266,10 +266,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3478,
+      "installSizeBytes": 4075,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/deepagents/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/deepagents/versions/1.0.0/package.tgz",
-      "sha256": "789dcec3f3dc7ec9c9be7cd10a0eeea3c8bf252685df49a6fb9ebe617cdb8f65"
+      "sha256": "829182e25e5a3ae0d3dbf37565c832b08cc79e00e857c88adf7cd9be6d2aa4ba"
     },
     {
       "id": "devin",
@@ -287,10 +287,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3457,
+      "installSizeBytes": 4055,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/devin/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/devin/versions/1.0.0/package.tgz",
-      "sha256": "6dbbb8e415be62d3f2d0bf14203355888799b3e8288ed0958ed52fe2603616d7"
+      "sha256": "4805fdea6a72307a0d79e1f705945f3529195b7516ea1e3b7dc112cc4c050f8b"
     },
     {
       "id": "dimcode",
@@ -307,10 +307,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3690,
+      "installSizeBytes": 4289,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dimcode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dimcode/versions/1.0.0/package.tgz",
-      "sha256": "cb33e8f2aae80a97a94684a114ebbaa09247031ced011d5385ccf9f63edae8e3"
+      "sha256": "9ffc4c96eba29b7405c9cb7d4737697d110bed82094114f871686fe742d153ce"
     },
     {
       "id": "dirac",
@@ -327,10 +327,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3524,
+      "installSizeBytes": 4111,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dirac/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dirac/versions/1.0.0/package.tgz",
-      "sha256": "947d06ecabb78c1d238c11e1ce681538976cacb9d818afb4677245075a950322"
+      "sha256": "e657a9d0766da7f1fd661507def0b8fb65ee0737e3ea0cee3f9c64a7aec94e49"
     },
     {
       "id": "droid",
@@ -347,10 +347,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3412,
+      "installSizeBytes": 4008,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/droid/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/droid/versions/1.0.0/package.tgz",
-      "sha256": "63b386b3793999e941487d269bbc3ebe18ca324bac5f08e6a957b06b34c0fbbe"
+      "sha256": "bf37bda36b1281ccef52faa070491b516dd49d3fa6cf450cb910abaa0cffc6b4"
     },
     {
       "id": "gemini-cli",
@@ -368,10 +368,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3669,
+      "installSizeBytes": 4314,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/gemini-cli/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/gemini-cli/versions/1.0.0/package.tgz",
-      "sha256": "a976242285e5c4b42d3c54b011c5ee06ecc4ba7e9abfccd2e44421c99861a500"
+      "sha256": "10725ecf7089cb5df06e9331c5be883f80a0a7c7247ee6fcc076e443f4ed14c5"
     },
     {
       "id": "glm-acp-agent",
@@ -389,10 +389,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3617,
+      "installSizeBytes": 4212,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/glm-acp-agent/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/glm-acp-agent/versions/1.0.0/package.tgz",
-      "sha256": "425a0ff3aefcc577f3e8c9cec0feb50e5b945ed07d6b7870fbd7bcabe0dafe79"
+      "sha256": "46616fa2eb4c0bffbfb5e961e5aa604d37dec0fd144ce04564000f897d8d0911"
     },
     {
       "id": "goose",
@@ -409,10 +409,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7041,
+      "installSizeBytes": 7831,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/goose/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/goose/versions/1.0.0/package.tgz",
-      "sha256": "215ce51e50a668e7b0e147c9d69f55ae1ca45c659897a49db4aec9430ca8cec6"
+      "sha256": "3897773544f6c2027d78a9aa093d0fc2d7df3323e3aa1233a15e769768cd484f"
     },
     {
       "id": "grok",
@@ -429,10 +429,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3589,
+      "installSizeBytes": 4204,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/grok/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/grok/versions/1.0.0/package.tgz",
-      "sha256": "2e46bbed07ab4545ca97c15e24bec435de50420f9656edf4dff4afc663f14fcd"
+      "sha256": "a310e4d6fe166ca2fe8b7b92dfc9d871a902522202319ceeea7a08760f90d9d4"
     },
     {
       "id": "harn",
@@ -449,10 +449,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3309,
+      "installSizeBytes": 3898,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/harn/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/harn/versions/1.0.0/package.tgz",
-      "sha256": "ba535caeac93940360ffdb5638d523ffcf7e48102d32b45a6ebc9b91e11b35c7"
+      "sha256": "dec657c7b86c7669fdf6de34a5c62d5999cfb6c5b1b24cfe41b6c412fa5ca31f"
     },
     {
       "id": "hermes",
@@ -469,10 +469,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3445,
+      "installSizeBytes": 4055,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/hermes/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/hermes/versions/1.0.0/package.tgz",
-      "sha256": "65a3a3fd07bf3213b6ff4275d74d80b69b37b5e14597eed7d1c1c8b9f19217e4"
+      "sha256": "44048aa9668641afbbfe1d68cddf55b9836c0427833c3177d0fd366b23a9bfb0"
     },
     {
       "id": "junie",
@@ -490,10 +490,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3541,
+      "installSizeBytes": 4137,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/junie/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/junie/versions/1.0.0/package.tgz",
-      "sha256": "d2630fc97161e0e500ed8dd6383f2c328539b8aa3efb9ecbc41a9b5cf73b0b79"
+      "sha256": "6b10ff215b21af2fea2b1924540bb22cd8ecbd8b8c1da8cdf3f3e61af668b07a"
     },
     {
       "id": "kilo",
@@ -511,10 +511,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3789,
+      "installSizeBytes": 4400,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kilo/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kilo/versions/1.0.0/package.tgz",
-      "sha256": "9ac1f80a183dfee50e4b7a66b4e3bfae42b61b47e5f4c6cbdbefa583da930f62"
+      "sha256": "1426380acefc1d7f40b2601227ae8baeb13a6e00cdb5a45cc91a0d102d456075"
     },
     {
       "id": "kimi",
@@ -531,10 +531,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3796,
+      "installSizeBytes": 4441,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kimi/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kimi/versions/1.0.0/package.tgz",
-      "sha256": "4bc1fa4c0dd4846a325ebe8dbe58d28ec706545168fb0c39556690d4e3439ec4"
+      "sha256": "ad110c6a2f32bc8dfdbbfa6ee80263c06258bc26b74c02e11a73d7443b50de33"
     },
     {
       "id": "kiro",
@@ -552,10 +552,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3478,
+      "installSizeBytes": 4074,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kiro/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kiro/versions/1.0.0/package.tgz",
-      "sha256": "1e5a875dcc173416275fe0957f596c69f0f9bc4169b7daed811a816b897cf833"
+      "sha256": "439c74e137102a3ab53b67f6333173483de3ee11f4c58d182d2336133cceaa60"
     },
     {
       "id": "mimo-code",
@@ -572,10 +572,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3475,
+      "installSizeBytes": 4060,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/mimo-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/mimo-code/versions/1.0.0/package.tgz",
-      "sha256": "5c8004500f9f7568bc7524c140308d032cad197563b3618cfb1987d764036db9"
+      "sha256": "6dcdea22bfdacf4f3180d736f44db5a90d7284c7339596f73ca223be8a7a4ed4"
     },
     {
       "id": "nova",
@@ -592,10 +592,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3565,
+      "installSizeBytes": 4181,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/nova/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/nova/versions/1.0.0/package.tgz",
-      "sha256": "dff1b66232d5f05a8eecd36e5e89973cdabec15433e263aa3240722a33eba3a1"
+      "sha256": "9086d4e5ee1d42786bccab09ff0b75e00c0e7abf2eb83a14204295c6909eae5b"
     },
     {
       "id": "omp",
@@ -612,10 +612,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3761,
+      "installSizeBytes": 4377,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/omp/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/omp/versions/1.0.0/package.tgz",
-      "sha256": "b411c72d457950250fbf4158a34443b2a1bede148a9869133170417e3d21c176"
+      "sha256": "7ca74cf40ce30b6f6c84f693f747f5977b3f604e84a456bdf896e93e75f1f60b"
     },
     {
       "id": "openclaw",
@@ -633,10 +633,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3400,
+      "installSizeBytes": 4015,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/openclaw/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/openclaw/versions/1.0.0/package.tgz",
-      "sha256": "ba36f41ef55c1de28adae028a80403db7c393850f64b754f901dcf7029cef91b"
+      "sha256": "f1d0ad29f3d39c10ba21679eb65dc80fd38ac2eada99c2db97c39cbf9a3d6e70"
     },
     {
       "id": "opencode",
@@ -655,10 +655,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 5085,
+      "installSizeBytes": 5928,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/versions/1.0.0/package.tgz",
-      "sha256": "b756b70eeb17c36b6a52d09d38b5209fd3031a1f29fa18ca54c098a28fdde524"
+      "sha256": "094c75e5ecbf2345d8b96087c871ddff607d290d9f9a396be5449abb7e9a5fca"
     },
     {
       "id": "pi",
@@ -676,10 +676,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3566,
+      "installSizeBytes": 4155,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/pi/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/pi/versions/1.0.0/package.tgz",
-      "sha256": "67bcc1adc06d583602b22262824f5baa0ad0956fd14abe5be97e7efc0cedba82"
+      "sha256": "bc026ded66c5f218d0c60bb8442bb1e2cf00790d312ca85ee3cbfb4b5d91d46c"
     },
     {
       "id": "poolside",
@@ -696,10 +696,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3511,
+      "installSizeBytes": 4137,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/poolside/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/poolside/versions/1.0.0/package.tgz",
-      "sha256": "23d424e8998546af5d408f4a25ba1c72508a69e427baab7a2d017c4e4255aa9e"
+      "sha256": "24c03db17c39a5b647c024e93ac7c084527e3917501175072ff57f2842a7581c"
     },
     {
       "id": "qoder",
@@ -716,10 +716,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3547,
+      "installSizeBytes": 4162,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qoder/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qoder/versions/1.0.0/package.tgz",
-      "sha256": "3cf2978891682e2a3ba3954851c574b0aa61d6fd18c03bd7a5810953943c6cfe"
+      "sha256": "369e318dcf51b15430257b1f1472fa7a35b466ebb3906e58154d032a4bef76ff"
     },
     {
       "id": "qwen-code",
@@ -736,10 +736,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6145,
+      "installSizeBytes": 6917,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qwen-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qwen-code/versions/1.0.0/package.tgz",
-      "sha256": "c3de12664687738bcfccf9ff71d88a55dabcce8f37822b8a6eb22bd88b1eeebe"
+      "sha256": "6052561a9e8966a76695a20e99cb4f8faf92f8c490dbaeab58a43f0c33f7106f"
     },
     {
       "id": "sigit",
@@ -757,10 +757,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3438,
+      "installSizeBytes": 4061,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/sigit/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/sigit/versions/1.0.0/package.tgz",
-      "sha256": "b5f847c16e1b82ac4ac33f13bcbcdcae485ea23cf62f9d8c6bcb549f21ae4b0c"
+      "sha256": "f1c24ace7fb99acd2fb47ab476b98a2664708a1ee8e94ed33e3e404cd4d8c175"
     },
     {
       "id": "snow",
@@ -777,10 +777,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3502,
+      "installSizeBytes": 4231,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/snow/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/snow/versions/1.0.0/package.tgz",
-      "sha256": "b321661010365030440d72a3a418286c53a0d2e711c384087c3a7775c491aeff"
+      "sha256": "796fccacbfe1c595888e04b3122a6c695e74ac498e26a55e5952dc3e8c81576e"
     },
     {
       "id": "stakpak",
@@ -798,10 +798,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3423,
+      "installSizeBytes": 4032,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/stakpak/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/stakpak/versions/1.0.0/package.tgz",
-      "sha256": "e9f57d101196ee0785195effb37c8d0ae909f42348262a3e334af4e2db438f11"
+      "sha256": "f9f202b6b8adf139712d608df0af5c24a986298a95d86c2d8d8c3b676400b671"
     },
     {
       "id": "vibe",
@@ -818,10 +818,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3698,
+      "installSizeBytes": 4310,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vibe/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vibe/versions/1.0.0/package.tgz",
-      "sha256": "bb81350d6c63ce4595212a3d218c978166476594ae6cc630f2470301af66daac"
+      "sha256": "1cc7e340f1ddf1b164efd0474fb723c37393f26acc858b11262fd43ff1a43464"
     },
     {
       "id": "vtcode",
@@ -839,10 +839,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3607,
+      "installSizeBytes": 4219,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vtcode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vtcode/versions/1.0.0/package.tgz",
-      "sha256": "34270defc554497414118ba1f505ab53dcb96881b233ee73f8c351caafa1fd31"
+      "sha256": "32a24a43bbf09f5724c2b9404c7299ded150df8ca3691571fb2b60147ad129ec"
     }
   ]
 }

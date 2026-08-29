@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
 }

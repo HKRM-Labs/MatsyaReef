@@ -1,6 +1,29 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    {
+      "value": "agent",
+      "label": "Agent",
+      "description": "Full agent capabilities with tool access",
+      "args": []
+    },
+    {
+      "value": "plan",
+      "label": "Plan",
+      "description": "Read-only mode for planning",
+      "args": [
+        "--plan"
+      ]
+    },
+    {
+      "value": "ask",
+      "label": "Ask",
+      "description": "Q&A mode - no edits or command execution",
+      "args": [
+        "--ask"
+      ]
+    }
+  ],
   "current": null,
   "canSwitch": "unknown",
   "discovery": [

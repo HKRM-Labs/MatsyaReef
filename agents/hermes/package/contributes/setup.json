@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
 }

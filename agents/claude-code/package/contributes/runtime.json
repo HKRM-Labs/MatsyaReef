@@ -8,5 +8,10 @@
       "@agentclientprotocol/claude-agent-acp"
     ]
   },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
   "workingDirectory": "${workspace}"
 }

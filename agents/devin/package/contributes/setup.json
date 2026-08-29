@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "Devin for Terminal is a local CLI, but its documented workflows can require Cognition service authentication. Matsya should disclose that network/provider dependency while keeping process execution local."
 }

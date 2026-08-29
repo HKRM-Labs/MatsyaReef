@@ -8,5 +8,6 @@
   ],
   "skillsDirs": [
     ".dim/skills"
-  ]
+  ],
+  "commandDirs": []
 }

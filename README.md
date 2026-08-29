@@ -11,6 +11,7 @@ Matsya Reef does not run agents in the cloud. It distributes metadata, manifests
 ```text
 MatsyaReef/
   index.json
+  runtime-registry.json        # Rust-consumable aggregate runtime contract
   agents/
     {agent-id}/
       manifest.json
@@ -32,8 +33,8 @@ MatsyaReef/
           health.json
           permissions.json
           acp.json           # ACP agents only
-          sidecar.json       # sidecar agents only
-            http.json          # HTTP agents only
+          sidecar.json          # sidecar agents only
+          http.json             # HTTP agents only
         adapters/
           aionhub/            # copied AionHub adapter reference, when available
       versions/
@@ -54,6 +55,7 @@ MatsyaReef/
   scripts/
     generate-registry.mjs
     validate-registry.mjs
+    test-runtime-registry.mjs
     test-packages.mjs
     test-research.mjs
     probe-agent.mjs
@@ -93,16 +95,16 @@ Matsya application and not a license to run arbitrary installer code.
 
 The expected product flow is:
 
-1. Matsya loads `index.json`.
+1. Matsya loads the embedded `runtime-registry.json` and refreshes it from Reef when available.
 2. The user chooses an agent.
-3. Matsya downloads only that agent's package.
+3. Matsya downloads only that agent's package and its declared adapter assets.
 4. Matsya verifies `sha256`.
 5. Matsya extracts the package locally.
 6. Matsya checks dependencies.
-7. Matsya guides setup if required.
+7. Matsya reads the selected package's dependency, environment, auth, mode, command, skill, MCP, and permission contracts and guides setup if required.
 8. Matsya starts the agent locally.
 
-The registry is static distribution, not an execution service. `index.json` and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally.
+The registry is static distribution, not an execution service. `index.json`, `runtime-registry.json`, and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally. Packages never run install scripts automatically, and external binaries remain user-managed local dependencies.
 
 ## Development
 

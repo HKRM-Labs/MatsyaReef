@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
 }

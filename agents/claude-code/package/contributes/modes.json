@@ -1,6 +1,46 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    {
+      "value": "default",
+      "label": "Default",
+      "args": []
+    },
+    {
+      "value": "acceptEdits",
+      "label": "Accept Edits",
+      "description": "Auto-approve file edits, prompt for commands",
+      "args": [
+        "--allowedTools",
+        "Edit,MultiEdit,Write"
+      ]
+    },
+    {
+      "value": "plan",
+      "label": "Plan",
+      "description": "Read-only planning mode",
+      "args": [
+        "--plan"
+      ]
+    },
+    {
+      "value": "bypassPermissions",
+      "label": "YOLO",
+      "description": "Auto-approve all actions",
+      "args": [
+        "--dangerously-skip-permissions"
+      ]
+    },
+    {
+      "value": "dontAsk",
+      "label": "Don't Ask",
+      "description": "Block all actions except pre-approved rules",
+      "args": [
+        "--permission-mode",
+        "bypassApproval"
+      ]
+    }
+  ],
   "current": null,
   "canSwitch": "runtime",
   "discovery": [

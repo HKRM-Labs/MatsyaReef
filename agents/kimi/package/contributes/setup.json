@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".kimi/skills"
   ],
+  "commandDirs": [],
   "notes": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
 }

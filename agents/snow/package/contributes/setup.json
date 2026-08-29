@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
 }

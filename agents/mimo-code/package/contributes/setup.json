@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
 }

@@ -8,5 +8,10 @@
       "acp"
     ]
   },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
   "workingDirectory": "${workspace}"
 }

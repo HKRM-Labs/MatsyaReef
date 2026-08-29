@@ -8,6 +8,11 @@
     "dependencyStrategy": "user-guided",
     "dependencyKind": "externalCommand",
     "packageClass": "external-cli",
+    "environment": [
+      { "name": "OPENAI_BASE_URL", "value": "${baseUrl}" },
+      { "name": "OPENAI_API_KEY", "value": "${authKey}" },
+      { "name": "OPENAI_MODEL", "value": "${model}" }
+    ],
     "workingDirectory": "${workspace}",
     "healthTimeoutMs": 5000
   },
@@ -39,24 +44,35 @@
       "adapter": "aionext-auggie"
     },
     "claude-code": {
-      "runtimeType": "sidecar",
-      "protocol": "websocket",
-      "transport": "websocket",
-      "packageClass": "sidecar-adapter",
-      "entryArgs": [],
-      "sidecar": {
-        "kind": "local",
-        "transport": "websocket",
-        "host": "127.0.0.1",
-        "port": "dynamic",
-        "managedBy": "matsya-runtime",
-        "adapterCommand": "bunx @agentclientprotocol/claude-agent-acp"
-      },
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "entryCommand": "bunx",
+      "entryArgs": ["@agentclientprotocol/claude-agent-acp"],
       "managedPackages": ["@anthropic-ai/claude-code", "@agentclientprotocol/claude-agent-acp"],
       "aionHubExtension": "aionext-claude",
       "skillsDirs": [".claude/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
-      "adapter": "aionext-claude"
+      "adapter": "aionext-claude",
+      "auth": { "label": "Claude Login", "command": "claude", "args": ["login"] },
+      "authCheck": { "command": "claude", "args": ["auth", "status"] },
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "acceptEdits", "label": "Accept Edits", "description": "Auto-approve file edits, prompt for commands", "args": ["--allowedTools", "Edit,MultiEdit,Write"] },
+        { "value": "plan", "label": "Plan", "description": "Read-only planning mode", "args": ["--plan"] },
+        { "value": "bypassPermissions", "label": "YOLO", "description": "Auto-approve all actions", "args": ["--dangerously-skip-permissions"] },
+        { "value": "dontAsk", "label": "Don't Ask", "description": "Block all actions except pre-approved rules", "args": ["--permission-mode", "bypassApproval"] }
+      ],
+      "environment": [
+        { "name": "ANTHROPIC_BASE_URL", "value": "${localApiBaseUrl}" },
+        { "name": "ANTHROPIC_API_KEY", "value": "${localApiKey}:${model}" },
+        { "name": "ANTHROPIC_AUTH_TOKEN", "value": "${localApiKey}:${model}" },
+        { "name": "ANTHROPIC_MODEL", "value": "${model}" },
+        { "name": "ANTHROPIC_DEFAULT_SONNET_MODEL", "value": "${model}" },
+        { "name": "ANTHROPIC_DEFAULT_OPUS_MODEL", "value": "${model}" },
+        { "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL", "value": "${model}" }
+      ]
     },
     "codebuddy": {
       "runtimeType": "acp",
@@ -66,6 +82,10 @@
       "managedPackages": ["@tencent-ai/codebuddy-code"],
       "aionHubExtension": "aionext-codebuddy",
       "skillsDirs": [".codebuddy/skills"],
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve all", "args": ["--yolo"] }
+      ],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy",
       "adapter": "aionext-codebuddy"
     },
@@ -74,6 +94,11 @@
       "protocol": "acp",
       "packageClass": "acp-adapter",
       "managedPackages": ["@openai/codex", "@zed-industries/codex-acp"],
+      "modes": [
+        { "value": "read-only", "label": "Read Only", "args": ["--read-only"] },
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "full-access", "label": "Full Access", "args": ["--full-access"] }
+      ],
       "aionHubExtension": "aionext-codex",
       "skillsDirs": [".codex/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex",
@@ -91,6 +116,21 @@
       "packageClass": "acp-adapter",
       "adapter": "local-command"
     },
+    "gemini-cli": {
+      "auth": { "label": "Gemini Login", "command": "gemini", "args": ["login"] },
+      "authCheck": { "command": "gemini", "args": ["auth", "status"] },
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "autoEdit", "label": "Auto-Accept Edits", "description": "Auto-accept file edits", "args": ["--sandbox", "false"] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve all operations", "args": ["--yolo"] }
+      ],
+      "environment": [
+        { "name": "GEMINI_API_KEY", "value": "${apiKey}" },
+        { "name": "GOOGLE_API_KEY", "value": "${apiKey}" },
+        { "name": "GEMINI_MODEL", "value": "${model}" },
+        { "name": "GOOGLE_GENAI_BASE_URL", "value": "${baseUrl}" }
+      ]
+    },
     "goose": {
       "runtimeType": "acp",
       "protocol": "acp",
@@ -102,8 +142,18 @@
       },
       "aionHubExtension": "aionext-goose",
       "skillsDirs": [".goose/skills"],
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] }
+      ],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose",
-      "adapter": "aionext-goose"
+      "adapter": "aionext-goose",
+      "auth": { "label": "Goose Login", "command": "goose", "args": ["login"] },
+      "environment": [
+        { "name": "GOOSE_PROVIDER", "value": "openai" },
+        { "name": "GOOSE_MODEL", "value": "${model}" },
+        { "name": "OPENAI_BASE_URL", "value": "${baseUrl}" },
+        { "name": "OPENAI_API_KEY", "value": "${authKey}" }
+      ]
     },
     "kimi": {
       "runtimeType": "acp",
@@ -114,6 +164,13 @@
       "installUrl": "https://code.kimi.com/install.sh",
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/pending/aionext-kimi",
       "adapter": "aionext-kimi",
+      "environment": [
+        { "name": "MOONSHOT_API_KEY", "value": "${apiKey}" },
+        { "name": "KIMI_API_KEY", "value": "${apiKey}" },
+        { "name": "OPENAI_BASE_URL", "value": "${baseUrl}" },
+        { "name": "OPENAI_API_KEY", "value": "${authKey}" },
+        { "name": "OPENAI_MODEL", "value": "${model}" }
+      ],
       "notes": "The reference package does not support Windows. Keep this restriction visible in the manifest."
     },
     "opencode": {
@@ -122,6 +179,11 @@
       "entryArgs": ["acp"],
       "packageClass": "acp-adapter",
       "managedPackages": ["opencode-ai"],
+      "modes": [
+        { "value": "build", "label": "Build", "description": "Full build mode", "args": ["--agent", "build"] },
+        { "value": "plan", "label": "Plan", "description": "Planning mode", "args": ["--agent", "plan"] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve every permission that is not explicitly denied", "args": ["--agent", "build", "--auto"] }
+      ],
       "aionHubExtension": "aionext-opencode",
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode",
       "adapter": "aionext-opencode"
@@ -139,10 +201,47 @@
       "entryArgs": ["--acp"],
       "packageClass": "acp-adapter",
       "managedPackages": ["@qwen-code/qwen-code"],
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve all operations", "args": ["--yolo"] }
+      ],
       "aionHubExtension": "aionext-qwen",
       "skillsDirs": [".qwen/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-qwen",
-      "adapter": "aionext-qwen"
+      "adapter": "aionext-qwen",
+      "environment": [
+        { "name": "DASHSCOPE_API_KEY", "value": "${apiKey}" },
+        { "name": "QWEN_API_KEY", "value": "${apiKey}" },
+        { "name": "OPENAI_BASE_URL", "value": "${baseUrl}" },
+        { "name": "OPENAI_API_KEY", "value": "${authKey}" },
+        { "name": "OPENAI_MODEL", "value": "${model}" }
+      ]
+    },
+    "antigravity": {
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "autoEdit", "label": "Auto-Accept Edits", "description": "Auto-accept file edits", "args": ["--sandbox", "false"] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve all operations", "args": ["--yolo"] }
+      ]
+    },
+    "cursor": {
+      "modes": [
+        { "value": "agent", "label": "Agent", "description": "Full agent capabilities with tool access", "args": [] },
+        { "value": "plan", "label": "Plan", "description": "Read-only mode for planning", "args": ["--plan"] },
+        { "value": "ask", "label": "Ask", "description": "Q&A mode - no edits or command execution", "args": ["--ask"] }
+      ]
+    },
+    "snow": {
+      "modes": [
+        { "value": "default", "label": "Agent", "description": "Full agent mode with tool access", "args": [] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve all operations", "args": ["--yolo"] }
+      ]
+    },
+    "hermes": {
+      "modes": [
+        { "value": "default", "label": "Default", "args": [] },
+        { "value": "yolo", "label": "YOLO", "description": "Auto-approve all", "args": ["--yolo"] }
+      ]
     }
   }
 }

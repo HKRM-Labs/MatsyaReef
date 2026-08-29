@@ -8,5 +8,6 @@
   ],
   "skillsDirs": [
     ".claude/skills"
-  ]
+  ],
+  "commandDirs": []
 }

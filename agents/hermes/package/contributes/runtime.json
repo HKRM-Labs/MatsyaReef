@@ -6,5 +6,10 @@
     "command": "hermes",
     "args": []
   },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
   "workingDirectory": "${workspace}"
 }

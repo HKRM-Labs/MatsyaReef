@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".vtcode/skills"
   ],
+  "commandDirs": [],
   "notes": "Rust-native local agent with providers including Ollama/LM Studio/llama.cpp, tools, skills, MCP, ACP, A2A, sessions, and safety controls."
 }

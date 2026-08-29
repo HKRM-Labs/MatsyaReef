@@ -6,5 +6,10 @@
     "command": "corust-agent-acp",
     "args": []
   },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
   "workingDirectory": "${workspace}"
 }

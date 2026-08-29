@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".kilocode/skills"
   ],
+  "commandDirs": [],
   "notes": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
 }

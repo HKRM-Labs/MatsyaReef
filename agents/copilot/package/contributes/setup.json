@@ -8,5 +8,6 @@
   ],
   "skillsDirs": [
     ".github/skills"
-  ]
+  ],
+  "commandDirs": []
 }

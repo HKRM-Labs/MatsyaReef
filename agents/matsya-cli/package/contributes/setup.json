@@ -4,5 +4,6 @@
   "steps": [
     "This agent is provided by Matsya and does not require an external command."
   ],
-  "skillsDirs": []
+  "skillsDirs": [],
+  "commandDirs": []
 }

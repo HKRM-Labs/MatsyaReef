@@ -7,5 +7,6 @@
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
+  "commandDirs": [],
   "notes": "The official CLI documents pool, pool exec, pool acp, working directory, model, mode, and resume flags."
 }

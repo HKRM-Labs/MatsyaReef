@@ -1,6 +1,21 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    {
+      "value": "default",
+      "label": "Agent",
+      "description": "Full agent mode with tool access",
+      "args": []
+    },
+    {
+      "value": "yolo",
+      "label": "YOLO",
+      "description": "Auto-approve all operations",
+      "args": [
+        "--yolo"
+      ]
+    }
+  ],
   "current": null,
   "canSwitch": "unknown",
   "discovery": [

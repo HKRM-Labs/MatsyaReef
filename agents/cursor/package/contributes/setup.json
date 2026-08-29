@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".cursor/rules"
   ],
+  "commandDirs": [],
   "notes": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
 }

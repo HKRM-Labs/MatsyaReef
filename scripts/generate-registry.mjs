@@ -49,6 +49,17 @@ const index = {
 }
 
 writeJson(join(root, 'index.json'), index)
+writeJson(join(root, 'runtime-registry.json'), {
+  schemaVersion: index.schemaVersion,
+  displayName: index.displayName,
+  description: index.description,
+  updatedAt: index.updatedAt,
+  agents: index.agents.map((entry) => ({
+    ...entry,
+    executables: seed.agents.find((agent) => agent.id === entry.id)?.executables ?? [],
+    manifest: readJson(join(root, 'agents', entry.id, 'package', 'matsya-agent.json')),
+  })),
+})
 console.log(`Generated ${seed.agents.length} Matsya Reef agents.`)
 
 function generateAgent(agent) {
@@ -69,6 +80,8 @@ function generateAgent(agent) {
   const transport = profile.transport ?? protocol
   const primaryCommand = profile.entryCommand ?? agent.executables?.[0] ?? agent.id
   const args = profile.entryArgs ?? agent.runtimeArgs ?? []
+  const promptMode = profile.promptMode ?? (runtimeType === 'builtin' ? 'argument' : 'stdin')
+  const promptArgs = profile.promptArgs ?? (runtimeType === 'builtin' ? ['chat'] : [])
   const dependencyRequired = profile.dependencyStrategy !== 'none' && !agent.isBundled
 
   const runtime = {
@@ -78,6 +91,8 @@ function generateAgent(agent) {
     entry: runtimeType === 'builtin'
       ? { builtinId: agent.id }
       : { command: primaryCommand, args },
+    prompt: { mode: promptMode, args: promptArgs },
+    outputFormat: profile.outputFormat ?? 'text',
     workingDirectory: profile.workingDirectory ?? '${workspace}',
   }
 
@@ -112,6 +127,7 @@ function generateAgent(agent) {
     },
     runtime,
     dependencies,
+    environment: profile.environment ?? [],
     setup: buildSetup(agent, profile, primaryCommand, dependencyRequired),
     capabilities: {
       streaming: true,
@@ -123,6 +139,17 @@ function generateAgent(agent) {
     capabilityDiscovery: discoveryContract,
     configuration: modelContract.configurationOptions,
     healthCheck,
+    auth: profile.auth ?? null,
+    authCheck: profile.authCheck ?? null,
+    contributes: {
+      capabilities: capabilityContract,
+      modes: modeContract,
+      models: modelContract,
+      commands: commandContract,
+      skills: skillContract,
+      mcp: mcpContract,
+      discovery: discoveryContract,
+    },
     permissions: {
       filesystem: 'workspace',
       network: 'declared',
@@ -326,6 +353,7 @@ function buildSetup(agent, profile, primaryCommand, dependencyRequired) {
     confirmationRequired: dependencyRequired,
     steps,
     skillsDirs: profile.skillsDirs ?? [],
+    commandDirs: profile.commandDirs ?? [],
     notes: profile.notes,
   }
 }

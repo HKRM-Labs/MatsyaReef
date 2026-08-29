@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".openclaw/skills"
   ],
+  "commandDirs": [],
   "notes": "OpenClaw is an agent coordinator with gateway/session concepts. Matsya explicitly selects the documented local embedded path and does not provision a gateway."
 }

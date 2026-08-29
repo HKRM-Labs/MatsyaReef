@@ -8,5 +8,6 @@
   ],
   "skillsDirs": [
     ".qwen/skills"
-  ]
+  ],
+  "commandDirs": []
 }

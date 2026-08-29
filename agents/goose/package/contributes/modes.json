@@ -1,6 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    {
+      "value": "default",
+      "label": "Default",
+      "args": []
+    }
+  ],
   "current": null,
   "canSwitch": "runtime",
   "discovery": [

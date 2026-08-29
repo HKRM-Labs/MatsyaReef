@@ -26,6 +26,11 @@
       "command": "harn",
       "args": []
     },
+    "prompt": {
+      "mode": "stdin",
+      "args": []
+    },
+    "outputFormat": "text",
     "workingDirectory": "${workspace}"
   },
   "dependencies": [
@@ -49,6 +54,20 @@
       }
     }
   ],
+  "environment": [
+    {
+      "name": "OPENAI_BASE_URL",
+      "value": "${baseUrl}"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "value": "${authKey}"
+    },
+    {
+      "name": "OPENAI_MODEL",
+      "value": "${model}"
+    }
+  ],
   "setup": {
     "setupRequired": true,
     "confirmationRequired": true,
@@ -58,6 +77,7 @@
       "Run the health check and click Continue when it passes."
     ],
     "skillsDirs": [],
+    "commandDirs": [],
     "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
   },
   "capabilities": {
@@ -97,6 +117,233 @@
       "--version"
     ],
     "timeoutMs": 5000
+  },
+  "auth": null,
+  "authCheck": null,
+  "contributes": {
+    "capabilities": {
+      "schemaVersion": "1.0.0",
+      "fields": {
+        "streaming": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "tools": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "fileEditing": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "terminal": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "permissions": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "promptImage": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "promptAudio": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "embeddedContext": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "planUpdates": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "diffPreviews": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "cancellation": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "sessions": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "resumeSessions": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "modelSwitching": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "modeSwitching": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "configOptions": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "slashCommands": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "skills": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "mcp": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "plugins": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "contextUsage": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "auth": {
+          "supported": "unknown",
+          "source": "runtime"
+        }
+      },
+      "precedence": [
+        "runtime",
+        "manifest",
+        "protocol",
+        "unknown"
+      ]
+    },
+    "modes": {
+      "schemaVersion": "1.0.0",
+      "declared": [],
+      "current": null,
+      "canSwitch": "unknown",
+      "discovery": [
+        {
+          "method": "command",
+          "command": "harn",
+          "args": [
+            "--help"
+          ],
+          "parser": "declared-cli-help"
+        }
+      ],
+      "ui": {
+        "showSelectorWhen": "available.length > 0",
+        "planMode": "use-agent-reported-mode-id"
+      }
+    },
+    "models": {
+      "schemaVersion": "1.0.0",
+      "declared": [],
+      "current": null,
+      "canSwitch": "unknown",
+      "providers": "runtime",
+      "discovery": [
+        {
+          "method": "command",
+          "command": "harn",
+          "args": [
+            "models"
+          ],
+          "optional": true
+        },
+        {
+          "method": "command",
+          "command": "harn",
+          "args": [
+            "--help"
+          ],
+          "parser": "declared-cli-help"
+        }
+      ],
+      "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+      "configurationOptions": []
+    },
+    "commands": {
+      "schemaVersion": "1.0.0",
+      "prefix": "/",
+      "declared": [],
+      "discovery": [
+        {
+          "method": "command",
+          "command": "harn",
+          "args": [
+            "--help"
+          ],
+          "parser": "declared-cli-help"
+        }
+      ],
+      "localDirectories": [],
+      "ui": {
+        "autocomplete": true,
+        "hideWhenEmpty": true
+      }
+    },
+    "skills": {
+      "schemaVersion": "1.0.0",
+      "support": "unknown",
+      "nativeDirectories": [],
+      "discovery": "workspace-and-user-config",
+      "reload": "unknown",
+      "fallback": "matsya-prompt-injection",
+      "pathSafety": "resolve-and-restrict-to-skill-root"
+    },
+    "mcp": {
+      "schemaVersion": "1.0.0",
+      "support": "unknown",
+      "transports": {
+        "stdio": "unknown",
+        "http": "unknown",
+        "sse": "unknown"
+      },
+      "discovery": [
+        {
+          "method": "manifest",
+          "field": "declared-mcp-config",
+          "optional": true
+        }
+      ],
+      "configuration": {
+        "source": "matsya-or-agent",
+        "scope": [
+          "user",
+          "workspace",
+          "session"
+        ]
+      },
+      "toolPassthrough": "runtime"
+    },
+    "discovery": {
+      "schemaVersion": "1.0.0",
+      "identity": "health-check",
+      "capabilities": "manifest-and-safe-cli-probes",
+      "runtimeSequence": [
+        "check-dependencies",
+        "start-local-runtime",
+        "initialize-protocol",
+        "create-or-resume-session",
+        "read-capabilities",
+        "cache-snapshot"
+      ],
+      "probes": [
+        {
+          "command": "harn",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        }
+      ],
+      "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+    }
   },
   "permissions": {
     "filesystem": "workspace",

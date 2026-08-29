@@ -9,5 +9,6 @@
   "skillsDirs": [
     ".grok/skills"
   ],
+  "commandDirs": [],
   "notes": "Grok Build supports local CLI, headless, and ACP workflows. Inspect is the preferred runtime discovery path for rules, skills, plugins, hooks, and MCP."
 }
