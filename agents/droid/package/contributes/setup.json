@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Droid so the 'droid' command is available on PATH."
-  ]
+    "Check whether 'droid' is available.",
+    "Install or enable Droid using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

@@ -5,10 +5,10 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Kimi AI coding assistant CLI.",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
-      "windows",
       "macos",
       "linux"
     ],
@@ -18,10 +18,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
+    "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
       "command": "kimi",
-      "args": []
+      "args": [
+        "acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -45,8 +49,29 @@
         "strategy": "user-guided",
         "instructions": "Install Kimi locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "kimi-installer",
+      "type": "externalInstaller",
+      "url": "https://code.kimi.com/install.sh",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Kimi installer, then click Check Again in Matsya."
+      }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'kimi' is available.",
+      "Install or enable Kimi using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": [],
+    "notes": "The reference package does not support Windows. Keep this restriction visible in the manifest."
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -72,6 +97,8 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "reference": "https://github.com/iOfficeAI/AionHub/tree/main/pending/aionext-kimi",
+    "adapter": "aionext-kimi",
+    "note": "The reference package does not support Windows. Keep this restriction visible in the manifest."
   }
 }

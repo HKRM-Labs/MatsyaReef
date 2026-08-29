@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install VT Code so the 'vtcode' command is available on PATH."
-  ]
+    "Check whether 'vtcode' is available.",
+    "Install or enable VT Code using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

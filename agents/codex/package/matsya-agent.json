@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Agentic coding model CLI.",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -18,7 +19,9 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
+    "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
       "command": "codex",
       "args": []
@@ -48,8 +51,36 @@
         "strategy": "user-guided",
         "instructions": "Install Codex CLI locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "codex-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@openai/codex",
+        "@zed-industries/codex-acp"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'codex' is available.",
+      "Install or enable Codex CLI using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": [
+      ".codex/skills"
+    ]
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -75,6 +106,8 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex",
+    "adapter": "aionext-codex",
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

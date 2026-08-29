@@ -7,6 +7,7 @@
   "scripts": {
     "generate": "node scripts/generate-registry.mjs",
     "validate": "node scripts/validate-registry.mjs",
-    "test": "npm run generate && npm run validate"
+    "test:packages": "node scripts/test-packages.mjs",
+    "test": "npm run generate && npm run validate && npm run test:packages"
   }
 }

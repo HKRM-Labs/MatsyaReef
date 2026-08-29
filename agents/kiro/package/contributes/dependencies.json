@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "kiro-command",
+      "type": "externalCommand",
+      "command": "kiro",
+      "alternatives": [
+        "kiro"
+      ],
+      "required": true,
+      "detect": {
+        "command": "kiro",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Kiro locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

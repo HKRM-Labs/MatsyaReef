@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "kimi",
+  "args": [
+    "acp"
+  ],
+  "adapter": "aionext-kimi"
+}

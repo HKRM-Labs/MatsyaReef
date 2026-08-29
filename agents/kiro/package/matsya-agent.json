@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Local developer assistant agent.",
+  "packageClass": "external-cli",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,6 +20,8 @@
   },
   "runtime": {
     "type": "stdio",
+    "protocol": "stdio",
+    "transport": "stdio",
     "entry": {
       "command": "kiro",
       "args": []
@@ -46,6 +49,16 @@
       }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'kiro' is available.",
+      "Install or enable Kiro using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": []
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -71,6 +84,6 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

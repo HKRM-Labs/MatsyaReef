@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Snow so the 'snow' command is available on PATH."
-  ]
+    "Check whether 'snow' is available.",
+    "Install or enable Snow using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

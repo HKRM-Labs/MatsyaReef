@@ -1,0 +1,34 @@
+{
+  "dependencies": [
+    {
+      "id": "kimi-command",
+      "type": "externalCommand",
+      "command": "kimi",
+      "alternatives": [
+        "kimi",
+        "kimi-cli"
+      ],
+      "required": true,
+      "detect": {
+        "command": "kimi",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Kimi locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "kimi-installer",
+      "type": "externalInstaller",
+      "url": "https://code.kimi.com/install.sh",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Kimi installer, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

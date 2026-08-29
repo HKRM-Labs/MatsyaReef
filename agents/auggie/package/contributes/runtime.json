@@ -1,8 +1,12 @@
 {
-  "type": "stdio",
+  "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
     "command": "auggie",
-    "args": []
+    "args": [
+      "--acp"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

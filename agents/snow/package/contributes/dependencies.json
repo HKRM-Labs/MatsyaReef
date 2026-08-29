@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "snow-command",
+      "type": "externalCommand",
+      "command": "snow",
+      "alternatives": [
+        "snow"
+      ],
+      "required": true,
+      "detect": {
+        "command": "snow",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Snow locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

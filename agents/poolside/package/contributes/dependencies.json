@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    {
+      "id": "poolside-command",
+      "type": "externalCommand",
+      "command": "pool",
+      "alternatives": [
+        "pool",
+        "poolside"
+      ],
+      "required": true,
+      "detect": {
+        "command": "pool",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Poolside locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

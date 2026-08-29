@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "AI agent for codebases and tasks.",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -18,10 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
+    "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
       "command": "auggie",
-      "args": []
+      "args": [
+        "--acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -44,8 +49,33 @@
         "strategy": "user-guided",
         "instructions": "Install Auggie locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "auggie-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@augmentcode/auggie"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'auggie' is available.",
+      "Install or enable Auggie using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": []
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -71,6 +101,8 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie",
+    "adapter": "aionext-auggie",
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

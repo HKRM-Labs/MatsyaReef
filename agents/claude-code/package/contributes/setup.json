@@ -1,6 +1,12 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Claude Code so the 'claude' command is available on PATH."
+    "Check whether 'claude' is available.",
+    "Install or enable Claude Code using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [
+    ".claude/skills"
   ]
 }

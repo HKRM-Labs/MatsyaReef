@@ -1,8 +1,12 @@
 {
-  "type": "stdio",
+  "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
     "command": "qwen-code",
-    "args": []
+    "args": [
+      "--acp"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

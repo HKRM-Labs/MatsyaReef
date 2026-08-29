@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "harn-command",
+      "type": "externalCommand",
+      "command": "harn",
+      "alternatives": [
+        "harn"
+      ],
+      "required": true,
+      "detect": {
+        "command": "harn",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Harn locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

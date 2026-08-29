@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install DeepAgents so the 'deepagents' command is available on PATH."
-  ]
+    "Check whether 'deepagents' is available.",
+    "Install or enable DeepAgents using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

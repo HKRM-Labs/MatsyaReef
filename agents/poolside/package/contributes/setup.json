@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Poolside so the 'pool' command is available on PATH."
-  ]
+    "Check whether 'pool' is available.",
+    "Install or enable Poolside using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

@@ -1,6 +1,11 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Amp so the 'amp-acp' command is available on PATH."
-  ]
+    "Check whether 'amp-acp' is available.",
+    "Install or enable Amp using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [],
+  "notes": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
 }

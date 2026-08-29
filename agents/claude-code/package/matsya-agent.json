@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Anthropic's official CLI agent for coding and tasks.",
+  "packageClass": "sidecar-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -18,7 +19,9 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
+    "type": "sidecar",
+    "protocol": "websocket",
+    "transport": "websocket",
     "entry": {
       "command": "claude",
       "args": []
@@ -44,8 +47,36 @@
         "strategy": "user-guided",
         "instructions": "Install Claude Code locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "claude-code-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@anthropic-ai/claude-code",
+        "@agentclientprotocol/claude-agent-acp"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'claude' is available.",
+      "Install or enable Claude Code using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": [
+      ".claude/skills"
+    ]
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -71,6 +102,8 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
+    "adapter": "aionext-claude",
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

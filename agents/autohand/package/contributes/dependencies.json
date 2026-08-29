@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "autohand-command",
+      "type": "externalCommand",
+      "command": "autohand",
+      "alternatives": [
+        "autohand"
+      ],
+      "required": true,
+      "detect": {
+        "command": "autohand",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Autohand Code locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

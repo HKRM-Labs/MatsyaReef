@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Corust Agent so the 'corust-agent-acp' command is available on PATH."
-  ]
+    "Check whether 'corust-agent-acp' is available.",
+    "Install or enable Corust Agent using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

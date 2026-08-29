@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "kilo-command",
+      "type": "externalCommand",
+      "command": "kilo",
+      "alternatives": [
+        "kilo"
+      ],
+      "required": true,
+      "detect": {
+        "command": "kilo",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Kilo locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

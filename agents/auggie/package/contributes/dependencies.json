@@ -1,0 +1,38 @@
+{
+  "dependencies": [
+    {
+      "id": "auggie-command",
+      "type": "externalCommand",
+      "command": "auggie",
+      "alternatives": [
+        "auggie"
+      ],
+      "required": true,
+      "detect": {
+        "command": "auggie",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Auggie locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "auggie-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@augmentcode/auggie"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
+    }
+  ]
+}

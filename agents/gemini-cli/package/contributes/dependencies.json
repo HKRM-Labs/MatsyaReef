@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    {
+      "id": "gemini-cli-command",
+      "type": "externalCommand",
+      "command": "gemini",
+      "alternatives": [
+        "gemini",
+        "gemini-cli"
+      ],
+      "required": true,
+      "detect": {
+        "command": "gemini",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Gemini CLI locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

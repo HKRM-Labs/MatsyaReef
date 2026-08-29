@@ -1,0 +1,8 @@
+{
+  "kind": "local",
+  "transport": "websocket",
+  "host": "127.0.0.1",
+  "port": "dynamic",
+  "managedBy": "matsya-runtime",
+  "adapterCommand": "bunx @agentclientprotocol/claude-agent-acp"
+}

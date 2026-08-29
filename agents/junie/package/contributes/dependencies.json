@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "junie-command",
+      "type": "externalCommand",
+      "command": "junie",
+      "alternatives": [
+        "junie"
+      ],
+      "required": true,
+      "detect": {
+        "command": "junie",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Junie locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

@@ -4,8 +4,10 @@
   "name": "Claude Code",
   "description": "Anthropic's official CLI agent for coding and tasks.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "sidecar",
+  "protocol": "websocket",
+  "transport": "websocket",
+  "packageClass": "sidecar-adapter",
   "tags": [
     "coding",
     "cli"
@@ -16,6 +18,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "56c1782fd454cf9b51a7a1ad8ff677c9d569f5e3abd4b45bfe0d680dc5ee0614"
+    "sha256": "4c95606783a43d894c43ee2b2e3d36f738866b2dc7ee96b0d11e6732c23495e4"
   }
 }

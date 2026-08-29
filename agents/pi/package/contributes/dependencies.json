@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "pi-command",
+      "type": "externalCommand",
+      "command": "pi",
+      "alternatives": [
+        "pi"
+      ],
+      "required": true,
+      "detect": {
+        "command": "pi",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Pi locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

@@ -1,6 +1,12 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Qwen so the 'qwen-code' command is available on PATH."
+    "Check whether 'qwen-code' is available.",
+    "Install or enable Qwen using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [
+    ".qwen/skills"
   ]
 }

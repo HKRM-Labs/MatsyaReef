@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Qoder so the 'qoder' command is available on PATH."
-  ]
+    "Check whether 'qoder' is available.",
+    "Install or enable Qoder using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

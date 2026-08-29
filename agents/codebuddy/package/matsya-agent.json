@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "AI pair programmer CLI.",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -18,10 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
+    "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
       "command": "codebuddy",
-      "args": []
+      "args": [
+        "--acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -45,8 +50,35 @@
         "strategy": "user-guided",
         "instructions": "Install CodeBuddy locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "codebuddy-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@tencent-ai/codebuddy-code"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'codebuddy' is available.",
+      "Install or enable CodeBuddy using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": [
+      ".codebuddy/skills"
+    ]
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -72,6 +104,8 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy",
+    "adapter": "aionext-codebuddy",
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

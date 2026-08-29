@@ -27,11 +27,30 @@ The repository is intentionally static-first. Matsya can read `index.json`, down
 Each package contains `matsya-agent.json` with:
 
 - Runtime type.
+- Protocol and transport.
 - Entry command.
 - Dependency checks.
+- Agent-local managed package or binary requirements.
 - Health check.
 - Permissions.
 - Assets.
 - Compatibility.
 
+The package also exposes contribution files for the runtime manager:
+
+- `contributes/runtime.json` is the common launch contract.
+- `contributes/dependencies.json` describes external commands, managed packages, managed binaries, and official installers.
+- `contributes/setup.json` describes the user-visible setup flow.
+- `contributes/health.json` describes the readiness probe.
+- `contributes/permissions.json` describes requested capabilities.
+- `contributes/acp.json` is present for ACP transports.
+- `contributes/sidecar.json` is present for locally managed sidecars.
+- `contributes/http.json` is present for locally managed HTTP runtimes.
+
 This lets Matsya install and run agents without hardcoding each agent into the app.
+
+## Profile Sources
+
+`seeds/agents.json` is the 41-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the runtime-specific contract. The eight AionHub-derived profiles retain their reference adapter and installer package information; the remaining agents use Matsya's existing local executable detection and execution behavior until an official managed installer is added.
+
+This distinction is deliberate. A registry package can be downloaded dynamically without claiming ownership of, or redistributing, an upstream agent product.

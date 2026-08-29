@@ -6,6 +6,8 @@
   "latestVersion": "1.0.0",
   "runtimeType": "acp",
   "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
   "tags": [
     "acp",
     "coding",
@@ -20,6 +22,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "853e88fe92caea75ff08265102443fe76b828b43ca9568e85194f4fdd7a0b0b0"
+    "sha256": "43b15295db58061f3989e187ab317af78e078139c0be5eb91f923fe765869ccd"
   }
 }

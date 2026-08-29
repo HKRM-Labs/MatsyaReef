@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Harn so the 'harn' command is available on PATH."
-  ]
+    "Check whether 'harn' is available.",
+    "Install or enable Harn using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

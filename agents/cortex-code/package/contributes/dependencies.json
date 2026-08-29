@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "cortex-code-command",
+      "type": "externalCommand",
+      "command": "cortex",
+      "alternatives": [
+        "cortex"
+      ],
+      "required": true,
+      "detect": {
+        "command": "cortex",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Cortex Code locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

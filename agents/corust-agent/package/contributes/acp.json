@@ -1,0 +1,7 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "corust-agent-acp",
+  "args": [],
+  "adapter": "local-command"
+}

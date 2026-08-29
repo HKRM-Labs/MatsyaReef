@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Kiro so the 'kiro' command is available on PATH."
-  ]
+    "Check whether 'kiro' is available.",
+    "Install or enable Kiro using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

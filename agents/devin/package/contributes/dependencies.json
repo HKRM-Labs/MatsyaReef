@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "devin-command",
+      "type": "externalCommand",
+      "command": "devin",
+      "alternatives": [
+        "devin"
+      ],
+      "required": true,
+      "detect": {
+        "command": "devin",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Devin locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

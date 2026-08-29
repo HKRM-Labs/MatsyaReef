@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Kilo so the 'kilo' command is available on PATH."
-  ]
+    "Check whether 'kilo' is available.",
+    "Install or enable Kilo using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

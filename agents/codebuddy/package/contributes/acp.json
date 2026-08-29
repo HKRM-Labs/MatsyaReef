@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "codebuddy",
+  "args": [
+    "--acp"
+  ],
+  "adapter": "aionext-codebuddy"
+}

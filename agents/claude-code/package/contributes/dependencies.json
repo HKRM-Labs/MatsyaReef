@@ -1,0 +1,39 @@
+{
+  "dependencies": [
+    {
+      "id": "claude-code-command",
+      "type": "externalCommand",
+      "command": "claude",
+      "alternatives": [
+        "claude"
+      ],
+      "required": true,
+      "detect": {
+        "command": "claude",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Claude Code locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "claude-code-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@anthropic-ai/claude-code",
+        "@agentclientprotocol/claude-agent-acp"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
+    }
+  ]
+}

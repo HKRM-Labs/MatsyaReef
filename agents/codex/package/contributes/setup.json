@@ -1,6 +1,12 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Codex CLI so the 'codex' command is available on PATH."
+    "Check whether 'codex' is available.",
+    "Install or enable Codex CLI using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [
+    ".codex/skills"
   ]
 }

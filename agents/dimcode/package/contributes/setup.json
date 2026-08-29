@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install DimCode so the 'dim' command is available on PATH."
-  ]
+    "Check whether 'dim' is available.",
+    "Install or enable DimCode using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

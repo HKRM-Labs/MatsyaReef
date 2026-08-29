@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "stakpak-command",
+      "type": "externalCommand",
+      "command": "stakpak",
+      "alternatives": [
+        "stakpak"
+      ],
+      "required": true,
+      "detect": {
+        "command": "stakpak",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Stakpak locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

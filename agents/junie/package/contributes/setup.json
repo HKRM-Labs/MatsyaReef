@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Junie so the 'junie' command is available on PATH."
-  ]
+    "Check whether 'junie' is available.",
+    "Install or enable Junie using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

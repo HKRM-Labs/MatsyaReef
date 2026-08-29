@@ -1,0 +1,7 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "glm-acp-agent",
+  "args": [],
+  "adapter": "local-command"
+}

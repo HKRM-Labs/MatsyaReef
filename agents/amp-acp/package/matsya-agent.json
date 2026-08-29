@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Sourcegraph Amp agentic coding CLI.",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,6 +20,8 @@
   },
   "runtime": {
     "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
       "command": "amp-acp",
       "args": []
@@ -47,6 +50,17 @@
       }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'amp-acp' is available.",
+      "Install or enable Amp using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": [],
+    "notes": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -72,6 +86,7 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "adapter": "external-command",
+    "note": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
   }
 }

@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    {
+      "id": "corust-agent-command",
+      "type": "externalCommand",
+      "command": "corust-agent-acp",
+      "alternatives": [
+        "corust-agent-acp",
+        "corust-agent"
+      ],
+      "required": true,
+      "detect": {
+        "command": "corust-agent-acp",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Corust Agent locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

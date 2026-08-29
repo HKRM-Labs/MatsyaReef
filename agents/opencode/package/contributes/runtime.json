@@ -1,8 +1,12 @@
 {
   "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
     "command": "opencode",
-    "args": []
+    "args": [
+      "acp"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

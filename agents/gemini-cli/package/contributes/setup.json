@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Gemini CLI so the 'gemini' command is available on PATH."
-  ]
+    "Check whether 'gemini' is available.",
+    "Install or enable Gemini CLI using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

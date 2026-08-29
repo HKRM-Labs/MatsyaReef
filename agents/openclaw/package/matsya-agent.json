@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Open-source AI agent coordinator.",
+  "packageClass": "external-cli",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,6 +20,8 @@
   },
   "runtime": {
     "type": "stdio",
+    "protocol": "stdio",
+    "transport": "stdio",
     "entry": {
       "command": "openclaw",
       "args": []
@@ -48,6 +51,16 @@
       }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'openclaw' is available.",
+      "Install or enable OpenClaw using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": []
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -73,6 +86,6 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

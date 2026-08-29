@@ -1,6 +1,11 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Kimi so the 'kimi' command is available on PATH."
-  ]
+    "Check whether 'kimi' is available.",
+    "Install or enable Kimi using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [],
+  "notes": "The reference package does not support Windows. Keep this restriction visible in the manifest."
 }

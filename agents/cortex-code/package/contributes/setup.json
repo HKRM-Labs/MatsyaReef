@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Cortex Code so the 'cortex' command is available on PATH."
-  ]
+    "Check whether 'cortex' is available.",
+    "Install or enable Cortex Code using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

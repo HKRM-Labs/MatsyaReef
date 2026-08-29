@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Copilot so the 'copilot' command is available on PATH."
-  ]
+    "Check whether 'copilot' is available.",
+    "Install or enable Copilot using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

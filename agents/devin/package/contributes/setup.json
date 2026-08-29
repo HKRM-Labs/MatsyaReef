@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Devin so the 'devin' command is available on PATH."
-  ]
+    "Check whether 'devin' is available.",
+    "Install or enable Devin using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

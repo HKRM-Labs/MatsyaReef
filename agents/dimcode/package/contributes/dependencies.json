@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    {
+      "id": "dimcode-command",
+      "type": "externalCommand",
+      "command": "dim",
+      "alternatives": [
+        "dim",
+        "dimcode"
+      ],
+      "required": true,
+      "detect": {
+        "command": "dim",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install DimCode locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

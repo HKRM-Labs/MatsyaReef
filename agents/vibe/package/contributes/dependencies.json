@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "vibe-command",
+      "type": "externalCommand",
+      "command": "vibe",
+      "alternatives": [
+        "vibe"
+      ],
+      "required": true,
+      "detect": {
+        "command": "vibe",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Vibe locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

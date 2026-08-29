@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Auggie so the 'auggie' command is available on PATH."
-  ]
+    "Check whether 'auggie' is available.",
+    "Install or enable Auggie using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

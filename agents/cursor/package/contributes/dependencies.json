@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "cursor-command",
+      "type": "externalCommand",
+      "command": "cursor",
+      "alternatives": [
+        "cursor"
+      ],
+      "required": true,
+      "detect": {
+        "command": "cursor",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Cursor locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "hermes-command",
+      "type": "externalCommand",
+      "command": "hermes",
+      "alternatives": [
+        "hermes"
+      ],
+      "required": true,
+      "detect": {
+        "command": "hermes",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Hermes locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

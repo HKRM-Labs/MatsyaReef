@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install MiMo Code so the 'mimo' command is available on PATH."
-  ]
+    "Check whether 'mimo' is available.",
+    "Install or enable MiMo Code using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

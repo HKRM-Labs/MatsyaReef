@@ -3,7 +3,7 @@
   "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/agent-manifest.schema.json",
   "title": "Matsya Agent Manifest",
   "type": "object",
-  "required": ["schemaVersion", "id", "name", "version", "description", "runtime", "dependencies", "healthCheck"],
+  "required": ["schemaVersion", "id", "name", "version", "description", "runtime", "dependencies", "setup", "healthCheck", "permissions"],
   "properties": {
     "schemaVersion": { "type": "string" },
     "id": { "type": "string" },
@@ -11,15 +11,45 @@
     "version": { "type": "string" },
     "publisher": { "type": "string" },
     "description": { "type": "string" },
+    "packageClass": { "type": "string" },
+    "compatibility": {
+      "type": "object",
+      "required": ["matsya", "os", "arch"],
+      "properties": {
+        "matsya": { "type": "string" },
+        "os": { "type": "array", "items": { "enum": ["windows", "macos", "linux"] } },
+        "arch": { "type": "array", "items": { "enum": ["x64", "arm64"] } }
+      }
+    },
     "runtime": {
       "type": "object",
-      "required": ["type", "entry"],
+      "required": ["type", "protocol", "transport", "entry"],
       "properties": {
         "type": { "enum": ["builtin", "stdio", "acp", "sidecar", "http"] },
+        "protocol": { "type": "string" },
+        "transport": { "type": "string" },
         "entry": { "type": "object" }
       }
     },
-    "dependencies": { "type": "array" },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "required"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "required": { "type": "boolean" },
+          "command": { "type": "string" },
+          "alternatives": { "type": "array", "items": { "type": "string" } },
+          "packages": { "type": "array", "items": { "type": "string" } },
+          "url": { "type": "string" },
+          "detect": { "type": "object" },
+          "install": { "type": "object" }
+        }
+      }
+    },
+    "setup": { "type": "object" },
     "capabilities": { "type": "object" },
     "healthCheck": { "type": "object" },
     "permissions": { "type": "object" },

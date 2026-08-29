@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Cursor so the 'cursor' command is available on PATH."
-  ]
+    "Check whether 'cursor' is available.",
+    "Install or enable Cursor using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

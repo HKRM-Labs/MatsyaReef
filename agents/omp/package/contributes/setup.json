@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install omp so the 'omp' command is available on PATH."
-  ]
+    "Check whether 'omp' is available.",
+    "Install or enable omp using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

@@ -1,5 +1,7 @@
 {
   "type": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
   "entry": {
     "command": "junie",
     "args": []

@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "nova-command",
+      "type": "externalCommand",
+      "command": "nova",
+      "alternatives": [
+        "nova"
+      ],
+      "required": true,
+      "detect": {
+        "command": "nova",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Nova locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

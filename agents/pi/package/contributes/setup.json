@@ -1,6 +1,11 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Pi so the 'pi' command is available on PATH."
-  ]
+    "Check whether 'pi' is available.",
+    "Install or enable Pi using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [],
+  "notes": "Requires the locally installed pi ACP-compatible command."
 }

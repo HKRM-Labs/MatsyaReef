@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const config = readJson(join(root, 'registry.config.json'))
 const seed = readJson(join(root, 'seeds', 'agents.json'))
+const profileCatalog = readJson(join(root, 'seeds', 'agent-profiles.json'))
 
 for (const agent of seed.agents) {
   generateAgent(agent)
@@ -19,6 +20,12 @@ const index = {
   updatedAt: seed.updatedAt,
   agents: seed.agents.map((agent) => {
     const version = agent.version ?? config.defaultVersion
+    const profile = {
+      ...profileCatalog.defaults,
+      ...(profileCatalog.profiles[agent.id] ?? {}),
+    }
+    const runtimeType = profile.runtimeType ?? agent.runtimeType
+    const protocol = profile.protocol ?? (runtimeType === 'acp' ? 'acp' : runtimeType)
     const packagePath = join(root, 'agents', agent.id, 'versions', version, 'package.tgz')
     const shaPath = join(root, 'agents', agent.id, 'versions', version, 'sha256.txt')
     return {
@@ -26,8 +33,10 @@ const index = {
       name: agent.name,
       description: agent.description,
       latestVersion: version,
-      runtimeType: agent.runtimeType,
-      protocol: agent.runtimeType === 'acp' ? 'acp' : agent.runtimeType,
+      runtimeType,
+      protocol,
+      transport: profile.transport ?? protocol,
+      packageClass: profile.packageClass ?? 'external-cli',
       tags: agent.tags ?? [],
       bundled: Boolean(agent.isBundled),
       installSizeBytes: statSync(packagePath).size,
@@ -48,39 +57,39 @@ function generateAgent(agent) {
   const contributesRoot = join(packageRoot, 'contributes')
   const versionRoot = join(agentRoot, 'versions', version)
   const sourceHashPath = join(versionRoot, 'source.sha256')
+  const profile = {
+    ...profileCatalog.defaults,
+    ...(profileCatalog.profiles[agent.id] ?? {}),
+  }
 
   mkdirSync(contributesRoot, { recursive: true })
   mkdirSync(versionRoot, { recursive: true })
 
-  const primaryCommand = agent.executables?.[0] ?? agent.id
-  const args = agent.runtimeArgs ?? []
-  const dependencyRequired = !agent.isBundled
+  const runtimeType = profile.runtimeType ?? agent.runtimeType
+  const protocol = profile.protocol ?? (runtimeType === 'acp' ? 'acp' : runtimeType)
+  const transport = profile.transport ?? protocol
+  const primaryCommand = profile.entryCommand ?? agent.executables?.[0] ?? agent.id
+  const args = profile.entryArgs ?? agent.runtimeArgs ?? []
+  const dependencyRequired = profile.dependencyStrategy !== 'none' && !agent.isBundled
 
   const runtime = {
-    type: agent.runtimeType,
-    entry: agent.runtimeType === 'builtin'
+    type: runtimeType,
+    protocol,
+    transport,
+    entry: runtimeType === 'builtin'
       ? { builtinId: agent.id }
       : { command: primaryCommand, args },
-    workingDirectory: '${workspace}',
+    workingDirectory: profile.workingDirectory ?? '${workspace}',
   }
 
-  const dependencies = dependencyRequired
-    ? [{
-        id: `${agent.id}-command`,
-        type: 'externalCommand',
+  const dependencies = buildDependencies(agent, profile, primaryCommand, dependencyRequired)
+  const healthCheck = runtimeType === 'builtin'
+    ? { type: 'builtin', id: agent.id }
+    : {
         command: primaryCommand,
-        alternatives: agent.executables ?? [primaryCommand],
-        required: true,
-        detect: {
-          command: primaryCommand,
-          args: ['--version'],
-        },
-        install: {
-          strategy: 'user-guided',
-          instructions: `Install ${agent.name} locally, then click Check Again in Matsya.`,
-        },
-      }]
-    : []
+        args: profile.healthArgs ?? ['--version'],
+        timeoutMs: profile.healthTimeoutMs ?? 5000,
+      }
 
   const manifest = {
     schemaVersion: seed.schemaVersion,
@@ -89,13 +98,15 @@ function generateAgent(agent) {
     version,
     publisher: agent.publisher ?? 'Matsya',
     description: agent.description,
+    packageClass: profile.packageClass ?? 'external-cli',
     compatibility: {
       matsya: '>=0.1.0',
-      os: ['windows', 'macos', 'linux'],
+      os: profile.platforms ?? ['windows', 'macos', 'linux'],
       arch: ['x64', 'arm64'],
     },
     runtime,
     dependencies,
+    setup: buildSetup(agent, profile, primaryCommand, dependencyRequired),
     capabilities: {
       streaming: true,
       tools: true,
@@ -104,13 +115,7 @@ function generateAgent(agent) {
       permissions: true,
     },
     configuration: [],
-    healthCheck: agent.runtimeType === 'builtin'
-      ? { type: 'builtin', id: agent.id }
-      : {
-          command: primaryCommand,
-          args: ['--version'],
-          timeoutMs: 5000,
-        },
+    healthCheck,
     permissions: {
       filesystem: 'workspace',
       network: 'declared',
@@ -121,7 +126,9 @@ function generateAgent(agent) {
     },
     source: {
       copiedFrom: 'Matsya static agent registry',
-      note: 'Initial package generated from Matsya agent metadata. Runtime details can be refined per agent.',
+      reference: profile.source,
+      adapter: profile.adapter,
+      note: profile.notes ?? 'Runtime profile follows Matsya local agent behavior.',
     },
   }
 
@@ -131,8 +138,10 @@ function generateAgent(agent) {
     name: agent.name,
     description: agent.description,
     latestVersion: version,
-    runtimeType: agent.runtimeType,
-    protocol: agent.runtimeType === 'acp' ? 'acp' : agent.runtimeType,
+    runtimeType,
+    protocol,
+    transport,
+    packageClass: profile.packageClass ?? 'external-cli',
     tags: agent.tags ?? [],
     bundled: Boolean(agent.isBundled),
     executables: agent.executables ?? [],
@@ -145,14 +154,30 @@ function generateAgent(agent) {
   writeJson(join(agentRoot, 'manifest.json'), publicManifest)
   writeJson(join(packageRoot, 'matsya-agent.json'), manifest)
   writeJson(join(contributesRoot, 'runtime.json'), runtime)
+  writeJson(join(contributesRoot, 'dependencies.json'), { dependencies })
   writeJson(join(contributesRoot, 'setup.json'), {
-    setupRequired: dependencyRequired,
-    steps: dependencyRequired
-      ? [`Install ${agent.name} so the '${primaryCommand}' command is available on PATH.`]
-      : ['This agent is provided by Matsya and does not require an external command.'],
+    ...buildSetup(agent, profile, primaryCommand, dependencyRequired),
   })
-  writeJson(join(contributesRoot, 'health.json'), manifest.healthCheck)
+  writeJson(join(contributesRoot, 'health.json'), healthCheck)
   writeJson(join(contributesRoot, 'permissions.json'), manifest.permissions)
+  if (protocol === 'acp') {
+    writeJson(join(contributesRoot, 'acp.json'), {
+      protocol: 'acp',
+      transport: 'stdio',
+      command: primaryCommand,
+      args,
+      adapter: profile.adapter ?? 'local-command',
+    })
+  }
+  if (profile.sidecar) {
+    writeJson(join(contributesRoot, 'sidecar.json'), profile.sidecar)
+  }
+  if (protocol === 'http') {
+    writeJson(join(contributesRoot, 'http.json'), profile.http ?? {
+      host: '127.0.0.1',
+      port: 'dynamic',
+    })
+  }
   writeFileSync(join(packageRoot, 'README.md'), packageReadme(agent, primaryCommand), 'utf8')
   writeFileSync(join(packageRoot, 'icon.svg'), iconSvg(agent.name), 'utf8')
   writeFileSync(join(versionRoot, 'changelog.md'), `# ${agent.name} ${version}\n\n- Initial Matsya Reef package generated from Matsya's current agent metadata.\n`, 'utf8')
@@ -175,8 +200,82 @@ function generateAgent(agent) {
   writeJson(join(agentRoot, 'manifest.json'), publicManifest)
 }
 
+function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
+  if (!dependencyRequired) return []
+
+  const dependencies = [{
+    id: `${agent.id}-command`,
+    type: 'externalCommand',
+    command: primaryCommand,
+    alternatives: agent.executables ?? [primaryCommand],
+    required: true,
+    detect: {
+      command: primaryCommand,
+      args: profile.detectArgs ?? ['--version'],
+    },
+    install: {
+      strategy: profile.dependencyStrategy ?? 'user-guided',
+      instructions: `Install ${agent.name} locally, then click Check Again in Matsya.`,
+    },
+  }]
+
+  if (profile.managedPackages?.length) {
+    dependencies.push({
+      id: `${agent.id}-managed-package`,
+      type: 'managedPackage',
+      manager: 'bun',
+      scope: 'agent-local',
+      packages: profile.managedPackages,
+      required: true,
+      install: {
+        strategy: 'agent-local',
+        workingDirectory: '${agentStorage}',
+        command: 'bun install --cwd ${agentStorage} --no-save',
+      },
+    })
+  }
+
+  if (profile.managedBinary) {
+    dependencies.push({
+      id: `${agent.id}-managed-binary`,
+      type: 'managedBinary',
+      required: true,
+      ...profile.managedBinary,
+    })
+  }
+
+  if (profile.installUrl) {
+    dependencies.push({
+      id: `${agent.id}-installer`,
+      type: 'externalInstaller',
+      url: profile.installUrl,
+      required: true,
+      install: {
+        strategy: 'user-guided',
+        instructions: `Follow the official ${agent.name} installer, then click Check Again in Matsya.`,
+      },
+    })
+  }
+
+  return dependencies
+}
+
+function buildSetup(agent, profile, primaryCommand, dependencyRequired) {
+  const steps = dependencyRequired
+    ? [`Check whether '${primaryCommand}' is available.`, `Install or enable ${agent.name} using the declared dependency instructions.`, 'Run the health check and click Continue when it passes.']
+    : ['This agent is provided by Matsya and does not require an external command.']
+
+  return {
+    setupRequired: dependencyRequired || Boolean(profile.sidecar || profile.managedPackages?.length),
+    confirmationRequired: dependencyRequired,
+    steps,
+    skillsDirs: profile.skillsDirs ?? [],
+    notes: profile.notes,
+  }
+}
+
 function packageReadme(agent, primaryCommand) {
-  return `# ${agent.name}\n\nThis is the Matsya Reef integration package for ${agent.name}.\n\nIt is designed for local execution inside Matsya. Matsya installs this package on demand, checks dependencies, and starts the local runtime when the user runs the agent.\n\nPrimary command: \`${primaryCommand}\`\nRuntime type: \`${agent.runtimeType}\`\n`
+  return `# ${agent.name}\n\nThis is the Matsya Reef integration package for ${agent.name}.\n\nIt is designed for local execution inside Matsya. Matsya installs this package on demand, checks dependencies, and starts the local runtime when the user runs the agent.\n\nPrimary command: \`${primaryCommand}\`\nSee \`matsya-agent.json\` and \`contributes/\` for the complete runtime, ACP, sidecar, dependency, setup, health, and permission contract.\n`
 }
 
 function iconSvg(name) {

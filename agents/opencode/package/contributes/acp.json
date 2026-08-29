@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "opencode",
+  "args": [
+    "acp"
+  ],
+  "adapter": "aionext-opencode"
+}

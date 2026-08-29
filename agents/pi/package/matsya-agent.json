@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Pi coding agent through the pi-acp adapter.",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,6 +20,8 @@
   },
   "runtime": {
     "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
       "command": "pi",
       "args": []
@@ -46,6 +49,17 @@
       }
     }
   ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'pi' is available.",
+      "Install or enable Pi using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "skillsDirs": [],
+    "notes": "Requires the locally installed pi ACP-compatible command."
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -71,6 +85,7 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "adapter": "local-command",
+    "note": "Requires the locally installed pi ACP-compatible command."
   }
 }

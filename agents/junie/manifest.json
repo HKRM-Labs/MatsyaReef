@@ -6,6 +6,8 @@
   "latestVersion": "1.0.0",
   "runtimeType": "stdio",
   "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
   "tags": [
     "coding",
     "jetbrains",
@@ -17,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "131204ebf0263d531eb43dad976064188b88d2c8011a432005fc8c0a0b3faf54"
+    "sha256": "8b4ec8e140b46d528c1bd8a022e162d35a96c3bc149032d55953fa839343643c"
   }
 }

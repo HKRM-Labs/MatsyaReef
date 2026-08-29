@@ -1,5 +1,7 @@
 {
-  "type": "stdio",
+  "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
     "command": "codex",
     "args": []

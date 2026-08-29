@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "glm-acp-agent-command",
+      "type": "externalCommand",
+      "command": "glm-acp-agent",
+      "alternatives": [
+        "glm-acp-agent"
+      ],
+      "required": true,
+      "detect": {
+        "command": "glm-acp-agent",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install GLM Agent locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

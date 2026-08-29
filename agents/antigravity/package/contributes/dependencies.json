@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    {
+      "id": "antigravity-command",
+      "type": "externalCommand",
+      "command": "agy",
+      "alternatives": [
+        "agy",
+        "antigravity"
+      ],
+      "required": true,
+      "detect": {
+        "command": "agy",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Antigravity locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

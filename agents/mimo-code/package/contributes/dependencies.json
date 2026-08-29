@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "mimo-code-command",
+      "type": "externalCommand",
+      "command": "mimo",
+      "alternatives": [
+        "mimo"
+      ],
+      "required": true,
+      "detect": {
+        "command": "mimo",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install MiMo Code locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

@@ -4,8 +4,10 @@
   "name": "Kimi",
   "description": "Kimi AI coding assistant CLI.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
   "tags": [
     "coding",
     "cli"
@@ -17,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "411fdc4579413ad73553884fc9503dcf0c512930cab7a21659a8cfe06e51e360"
+    "sha256": "7a00e0de94688d2baea622779c80b32967b97b3a6574c244d81e59610b5a7f3b"
   }
 }

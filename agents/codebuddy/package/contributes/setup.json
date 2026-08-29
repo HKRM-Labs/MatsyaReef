@@ -1,6 +1,12 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install CodeBuddy so the 'codebuddy' command is available on PATH."
+    "Check whether 'codebuddy' is available.",
+    "Install or enable CodeBuddy using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [
+    ".codebuddy/skills"
   ]
 }

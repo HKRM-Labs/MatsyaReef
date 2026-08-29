@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "auggie",
+  "args": [
+    "--acp"
+  ],
+  "adapter": "aionext-auggie"
+}

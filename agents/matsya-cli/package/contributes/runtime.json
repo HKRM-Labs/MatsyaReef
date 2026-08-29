@@ -1,5 +1,7 @@
 {
   "type": "builtin",
+  "protocol": "builtin",
+  "transport": "internal",
   "entry": {
     "builtinId": "matsya-cli"
   },

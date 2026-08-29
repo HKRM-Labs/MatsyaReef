@@ -1,0 +1,43 @@
+{
+  "dependencies": [
+    {
+      "id": "codex-command",
+      "type": "externalCommand",
+      "command": "codex",
+      "alternatives": [
+        "codex",
+        "codex-cli",
+        "codex-code",
+        "openai-codex",
+        "codex-agent"
+      ],
+      "required": true,
+      "detect": {
+        "command": "codex",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Codex CLI locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "codex-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@openai/codex",
+        "@zed-industries/codex-acp"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
+    }
+  ]
+}

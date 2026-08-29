@@ -1,5 +1,7 @@
 {
   "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
     "command": "amp-acp",
     "args": []

@@ -4,8 +4,10 @@
   "name": "Qwen",
   "description": "Alibaba's Qwen-based coding agent.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
   "tags": [
     "coding",
     "cli"
@@ -17,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "fed41de07cda90598874864246262e1d07813338017f81916b368349a3a1c1c4"
+    "sha256": "97895f1635b1c1121c4169285e1d820134cbfd9a0cf14dd541ed648f6a83aa90"
   }
 }

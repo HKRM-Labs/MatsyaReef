@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install siGit Code so the 'sigit' command is available on PATH."
-  ]
+    "Check whether 'sigit' is available.",
+    "Install or enable siGit Code using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

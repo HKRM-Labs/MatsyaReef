@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Nova so the 'nova' command is available on PATH."
-  ]
+    "Check whether 'nova' is available.",
+    "Install or enable Nova using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

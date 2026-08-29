@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "qwen-code",
+  "args": [
+    "--acp"
+  ],
+  "adapter": "aionext-qwen"
+}

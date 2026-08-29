@@ -1,0 +1,30 @@
+{
+  "dependencies": [
+    {
+      "id": "goose-command",
+      "type": "externalCommand",
+      "command": "goose",
+      "alternatives": [
+        "goose"
+      ],
+      "required": true,
+      "detect": {
+        "command": "goose",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Goose locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "goose-managed-binary",
+      "type": "managedBinary",
+      "required": true,
+      "provider": "goose-releases",
+      "platformArtifactsRequired": true
+    }
+  ]
+}

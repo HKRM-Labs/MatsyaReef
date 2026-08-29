@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "dirac-command",
+      "type": "externalCommand",
+      "command": "dirac",
+      "alternatives": [
+        "dirac"
+      ],
+      "required": true,
+      "detect": {
+        "command": "dirac",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Dirac locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

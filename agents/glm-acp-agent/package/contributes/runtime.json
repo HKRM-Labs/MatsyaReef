@@ -1,5 +1,7 @@
 {
   "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
     "command": "glm-acp-agent",
     "args": []

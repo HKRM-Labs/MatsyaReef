@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "omp-command",
+      "type": "externalCommand",
+      "command": "omp",
+      "alternatives": [
+        "omp"
+      ],
+      "required": true,
+      "detect": {
+        "command": "omp",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install omp locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

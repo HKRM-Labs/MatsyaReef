@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Autohand Code so the 'autohand' command is available on PATH."
-  ]
+    "Check whether 'autohand' is available.",
+    "Install or enable Autohand Code using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "goose",
+  "args": [
+    "acp"
+  ],
+  "adapter": "aionext-goose"
+}

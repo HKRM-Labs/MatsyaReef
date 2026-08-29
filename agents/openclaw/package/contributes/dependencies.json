@@ -1,0 +1,25 @@
+{
+  "dependencies": [
+    {
+      "id": "openclaw-command",
+      "type": "externalCommand",
+      "command": "openclaw",
+      "alternatives": [
+        "openclaw",
+        "open-claw",
+        "claw"
+      ],
+      "required": true,
+      "detect": {
+        "command": "openclaw",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install OpenClaw locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

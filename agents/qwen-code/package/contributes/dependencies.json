@@ -1,0 +1,39 @@
+{
+  "dependencies": [
+    {
+      "id": "qwen-code-command",
+      "type": "externalCommand",
+      "command": "qwen-code",
+      "alternatives": [
+        "qwen-code",
+        "qwen"
+      ],
+      "required": true,
+      "detect": {
+        "command": "qwen-code",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Qwen locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "qwen-code-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@qwen-code/qwen-code"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
+    }
+  ]
+}

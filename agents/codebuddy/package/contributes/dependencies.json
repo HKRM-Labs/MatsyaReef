@@ -1,0 +1,39 @@
+{
+  "dependencies": [
+    {
+      "id": "codebuddy-command",
+      "type": "externalCommand",
+      "command": "codebuddy",
+      "alternatives": [
+        "codebuddy",
+        "buddy"
+      ],
+      "required": true,
+      "detect": {
+        "command": "codebuddy",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install CodeBuddy locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "codebuddy-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@tencent-ai/codebuddy-code"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "dependencies": [
+    {
+      "id": "opencode-command",
+      "type": "externalCommand",
+      "command": "opencode",
+      "alternatives": [
+        "opencode",
+        "open-code",
+        "opencl-code"
+      ],
+      "required": true,
+      "detect": {
+        "command": "opencode",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install OpenCode locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "opencode-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "opencode-ai"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun install --cwd ${agentStorage} --no-save"
+      }
+    }
+  ]
+}

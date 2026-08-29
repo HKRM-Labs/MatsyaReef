@@ -6,6 +6,8 @@
   "latestVersion": "1.0.0",
   "runtimeType": "stdio",
   "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
   "tags": [
     "coding",
     "google",
@@ -18,6 +20,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "d360f95836354da93543e28d82cc3c25920d953ae279f5fdb0abd455be5ef008"
+    "sha256": "c4195a413a77f711a32553d1627a64cab368f32f9ea25bc711db57189bfb35a2"
   }
 }

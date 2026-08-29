@@ -18,9 +18,13 @@ MatsyaReef/
         matsya-agent.json
         contributes/
           runtime.json
+          dependencies.json
           setup.json
           health.json
           permissions.json
+          acp.json           # ACP agents only
+          sidecar.json       # sidecar agents only
+          http.json          # HTTP agents only
       versions/
         1.0.0/
           package.tgz
@@ -29,12 +33,14 @@ MatsyaReef/
           changelog.md
   seeds/
     agents.json
+    agent-profiles.json
   schemas/
     registry-index.schema.json
     agent-manifest.schema.json
   scripts/
     generate-registry.mjs
     validate-registry.mjs
+    test-packages.mjs
 ```
 
 ## Agent Package Rule
@@ -43,7 +49,9 @@ One agent gets one dedicated folder under `agents/`.
 
 Most third-party agents are represented by a Matsya integration package, not by redistributing the full third-party product. For example, a Claude Code package can contain Matsya metadata, command detection, setup guidance, health checks, and runtime configuration for the local `claude` command.
 
-If Matsya owns a sidecar or adapter, the package may also include real local runtime files.
+The package can also declare agent-local package dependencies or Matsya-owned adapter/sidecar files. The external agent binary, API key, and model files are not silently copied into the package.
+
+The initial profiles mirror the working Matsya catalog and the available AionHub ACP integrations. A profile is complete when it declares its runtime, transport, command alternatives, dependency checks, setup steps, health check, permissions, and any ACP, sidecar, or HTTP contribution required by that runtime.
 
 ## Local-First Runtime
 
@@ -57,6 +65,8 @@ The expected product flow is:
 6. Matsya checks dependencies.
 7. Matsya guides setup if required.
 8. Matsya starts the agent locally.
+
+The registry is static distribution, not an execution service. `index.json` and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally.
 
 ## Development
 
@@ -77,3 +87,5 @@ Build and validate together:
 ```bash
 npm test
 ```
+
+The package test opens every generated archive and confirms that its runtime, dependency, setup, health, permission, and protocol-specific contribution files are actually present inside the downloadable package.

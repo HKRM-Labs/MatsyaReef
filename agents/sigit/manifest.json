@@ -6,6 +6,8 @@
   "latestVersion": "1.0.0",
   "runtimeType": "stdio",
   "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
   "tags": [
     "coding",
     "git",
@@ -17,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "571bd19c8fcad510f45185c0b14bbc5442309af50e8e610af892da9263749c41"
+    "sha256": "39ceca97950d1bbc1da134935a3bde167ac11005fa0bb1d28b121f8a5666d428"
   }
 }

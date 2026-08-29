@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "defaults": {
+    "transport": "stdio",
+    "entryArgs": [],
+    "detectArgs": ["--version"],
+    "healthArgs": ["--version"],
+    "dependencyStrategy": "user-guided",
+    "dependencyKind": "externalCommand",
+    "packageClass": "external-cli",
+    "workingDirectory": "${workspace}",
+    "healthTimeoutMs": 5000
+  },
+  "profiles": {
+    "matsya-cli": {
+      "runtimeType": "builtin",
+      "protocol": "builtin",
+      "transport": "internal",
+      "packageClass": "builtin",
+      "dependencyStrategy": "none",
+      "dependencyKind": "builtin",
+      "healthCheckType": "builtin"
+    },
+    "amp-acp": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "packageClass": "acp-adapter",
+      "adapter": "external-command",
+      "notes": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
+    },
+    "auggie": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "entryArgs": ["--acp"],
+      "packageClass": "acp-adapter",
+      "managedPackages": ["@augmentcode/auggie"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie",
+      "adapter": "aionext-auggie"
+    },
+    "claude-code": {
+      "runtimeType": "sidecar",
+      "protocol": "websocket",
+      "transport": "websocket",
+      "packageClass": "sidecar-adapter",
+      "entryArgs": [],
+      "sidecar": {
+        "kind": "local",
+        "transport": "websocket",
+        "host": "127.0.0.1",
+        "port": "dynamic",
+        "managedBy": "matsya-runtime",
+        "adapterCommand": "bunx @agentclientprotocol/claude-agent-acp"
+      },
+      "managedPackages": ["@anthropic-ai/claude-code", "@agentclientprotocol/claude-agent-acp"],
+      "skillsDirs": [".claude/skills"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
+      "adapter": "aionext-claude"
+    },
+    "codebuddy": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "entryArgs": ["--acp"],
+      "packageClass": "acp-adapter",
+      "managedPackages": ["@tencent-ai/codebuddy-code"],
+      "skillsDirs": [".codebuddy/skills"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy",
+      "adapter": "aionext-codebuddy"
+    },
+    "codex": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "packageClass": "acp-adapter",
+      "managedPackages": ["@openai/codex", "@zed-industries/codex-acp"],
+      "skillsDirs": [".codex/skills"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex",
+      "adapter": "aionext-codex"
+    },
+    "corust-agent": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "packageClass": "acp-adapter",
+      "adapter": "local-command"
+    },
+    "glm-acp-agent": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "packageClass": "acp-adapter",
+      "adapter": "local-command"
+    },
+    "goose": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "entryArgs": ["acp"],
+      "packageClass": "acp-adapter",
+      "managedBinary": {
+        "provider": "goose-releases",
+        "platformArtifactsRequired": true
+      },
+      "skillsDirs": [".goose/skills"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose",
+      "adapter": "aionext-goose"
+    },
+    "kimi": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "entryArgs": ["acp"],
+      "packageClass": "acp-adapter",
+      "platforms": ["macos", "linux"],
+      "installUrl": "https://code.kimi.com/install.sh",
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/pending/aionext-kimi",
+      "adapter": "aionext-kimi",
+      "notes": "The reference package does not support Windows. Keep this restriction visible in the manifest."
+    },
+    "opencode": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "entryArgs": ["acp"],
+      "packageClass": "acp-adapter",
+      "managedPackages": ["opencode-ai"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode",
+      "adapter": "aionext-opencode"
+    },
+    "pi": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "packageClass": "acp-adapter",
+      "adapter": "local-command",
+      "notes": "Requires the locally installed pi ACP-compatible command."
+    },
+    "qwen-code": {
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "entryArgs": ["--acp"],
+      "packageClass": "acp-adapter",
+      "managedPackages": ["@qwen-code/qwen-code"],
+      "skillsDirs": [".qwen/skills"],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-qwen",
+      "adapter": "aionext-qwen"
+    }
+  }
+}

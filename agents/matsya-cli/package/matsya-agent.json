@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Matsya's built-in CLI agent.",
+  "packageClass": "builtin",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,12 +20,22 @@
   },
   "runtime": {
     "type": "builtin",
+    "protocol": "builtin",
+    "transport": "internal",
     "entry": {
       "builtinId": "matsya-cli"
     },
     "workingDirectory": "${workspace}"
   },
   "dependencies": [],
+  "setup": {
+    "setupRequired": false,
+    "confirmationRequired": false,
+    "steps": [
+      "This agent is provided by Matsya and does not require an external command."
+    ],
+    "skillsDirs": []
+  },
   "capabilities": {
     "streaming": true,
     "tools": true,
@@ -47,6 +58,6 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+    "note": "Runtime profile follows Matsya local agent behavior."
   }
 }

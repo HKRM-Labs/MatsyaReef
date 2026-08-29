@@ -6,12 +6,18 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const index = readJson(join(root, 'index.json'))
+const seed = readJson(join(root, 'seeds', 'agents.json'))
+const profileCatalog = readJson(join(root, 'seeds', 'agent-profiles.json'))
 const seen = new Set()
 
 assert(index.schemaVersion, 'index.schemaVersion is required')
 assert(index.displayName === 'Matsya Reef', 'index.displayName must be Matsya Reef')
 assert(Array.isArray(index.agents), 'index.agents must be an array')
 assert(index.agents.length === 41, `expected 41 agents, found ${index.agents.length}`)
+assert(seed.agents.length === index.agents.length, 'seed and generated agent counts differ')
+
+const seedIds = new Set(seed.agents.map((agent) => agent.id))
+assert(seedIds.size === seed.agents.length, 'seed contains duplicate agent ids')
 
 for (const agent of index.agents) {
   assert(!seen.has(agent.id), `duplicate agent id: ${agent.id}`)
@@ -20,19 +26,55 @@ for (const agent of index.agents) {
   assert(agent.description, `${agent.id} description is required`)
   assert(agent.latestVersion, `${agent.id} latestVersion is required`)
   assert(['builtin', 'stdio', 'acp', 'sidecar', 'http'].includes(agent.runtimeType), `${agent.id} has invalid runtimeType`)
+  assert(typeof agent.protocol === 'string', `${agent.id} protocol is required`)
+  assert(typeof agent.packageClass === 'string', `${agent.id} packageClass is required`)
+
+  const seedAgent = seed.agents.find((candidate) => candidate.id === agent.id)
+  assert(seedAgent, `${agent.id} is missing from seeds/agents.json`)
+  const profile = {
+    ...profileCatalog.defaults,
+    ...(profileCatalog.profiles[agent.id] ?? {}),
+  }
+  assert(profile.packageClass, `${agent.id} has no resolved package class`)
+  assert((profile.runtimeType ?? seedAgent.runtimeType) === agent.runtimeType, `${agent.id} runtimeType profile mismatch`)
 
   const manifestPath = join(root, 'agents', agent.id, 'manifest.json')
   const packageManifestPath = join(root, 'agents', agent.id, 'package', 'matsya-agent.json')
+  const runtimePath = join(root, 'agents', agent.id, 'package', 'contributes', 'runtime.json')
+  const dependenciesPath = join(root, 'agents', agent.id, 'package', 'contributes', 'dependencies.json')
+  const setupPath = join(root, 'agents', agent.id, 'package', 'contributes', 'setup.json')
+  const healthPath = join(root, 'agents', agent.id, 'package', 'contributes', 'health.json')
+  const permissionsPath = join(root, 'agents', agent.id, 'package', 'contributes', 'permissions.json')
   const packagePath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'package.tgz')
   const shaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'sha256.txt')
   const sourceShaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'source.sha256')
 
   assert(existsSync(manifestPath), `${agent.id} manifest.json is missing`)
   assert(existsSync(packageManifestPath), `${agent.id} package matsya-agent.json is missing`)
+  assert(existsSync(runtimePath), `${agent.id} runtime contribution is missing`)
+  assert(existsSync(dependenciesPath), `${agent.id} dependency contribution is missing`)
+  assert(existsSync(setupPath), `${agent.id} setup contribution is missing`)
+  assert(existsSync(healthPath), `${agent.id} health contribution is missing`)
+  assert(existsSync(permissionsPath), `${agent.id} permission contribution is missing`)
   assert(existsSync(packagePath), `${agent.id} package.tgz is missing`)
   assert(existsSync(shaPath), `${agent.id} sha256.txt is missing`)
   assert(existsSync(sourceShaPath), `${agent.id} source.sha256 is missing`)
   assert(statSync(packagePath).size > 0, `${agent.id} package.tgz is empty`)
+
+  const packageManifest = readJson(packageManifestPath)
+  assert(packageManifest.id === agent.id, `${agent.id} package id mismatch`)
+  assert(packageManifest.version === agent.latestVersion, `${agent.id} package version mismatch`)
+  assert(packageManifest.runtime?.type === agent.runtimeType, `${agent.id} package runtime mismatch`)
+  assert(packageManifest.runtime?.protocol === agent.protocol, `${agent.id} package protocol mismatch`)
+  assert(Array.isArray(packageManifest.dependencies), `${agent.id} package dependencies must be an array`)
+  assert(packageManifest.setup && Array.isArray(packageManifest.setup.steps), `${agent.id} package setup is incomplete`)
+
+  if (agent.protocol === 'acp') {
+    assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'acp.json')), `${agent.id} ACP contribution is missing`)
+  }
+  if (agent.runtimeType === 'sidecar') {
+    assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'sidecar.json')), `${agent.id} sidecar contribution is missing`)
+  }
 
   const expectedSha = readFileSync(shaPath, 'utf8').trim()
   const actualSha = sha256File(packagePath)

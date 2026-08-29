@@ -1,5 +1,7 @@
 {
-  "type": "stdio",
+  "type": "sidecar",
+  "protocol": "websocket",
+  "transport": "websocket",
   "entry": {
     "command": "claude",
     "args": []

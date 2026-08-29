@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "vtcode-command",
+      "type": "externalCommand",
+      "command": "vtcode",
+      "alternatives": [
+        "vtcode"
+      ],
+      "required": true,
+      "detect": {
+        "command": "vtcode",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install VT Code locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

@@ -4,8 +4,10 @@
   "name": "Codex CLI",
   "description": "Agentic coding model CLI.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
   "tags": [
     "coding",
     "cli"
@@ -20,6 +22,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "44b87ae7f04e0162733953ce8fd4351c23bd0d909c1aa5f06df60c706c38179f"
+    "sha256": "c3805c80af2e52aafbaebec20f5a1b3a94abebeeb5b6f716c99db3b1e7893bf8"
   }
 }

@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Vibe so the 'vibe' command is available on PATH."
-  ]
+    "Check whether 'vibe' is available.",
+    "Install or enable Vibe using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

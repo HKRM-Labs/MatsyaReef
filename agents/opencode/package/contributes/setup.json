@@ -1,6 +1,10 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install OpenCode so the 'opencode' command is available on PATH."
-  ]
+    "Check whether 'opencode' is available.",
+    "Install or enable OpenCode using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": []
 }

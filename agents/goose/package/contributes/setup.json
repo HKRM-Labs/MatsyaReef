@@ -1,6 +1,12 @@
 {
   "setupRequired": true,
+  "confirmationRequired": true,
   "steps": [
-    "Install Goose so the 'goose' command is available on PATH."
+    "Check whether 'goose' is available.",
+    "Install or enable Goose using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "skillsDirs": [
+    ".goose/skills"
   ]
 }

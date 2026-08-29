@@ -1,0 +1,23 @@
+{
+  "dependencies": [
+    {
+      "id": "qoder-command",
+      "type": "externalCommand",
+      "command": "qoder",
+      "alternatives": [
+        "qoder"
+      ],
+      "required": true,
+      "detect": {
+        "command": "qoder",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Qoder locally, then click Check Again in Matsya."
+      }
+    }
+  ]
+}

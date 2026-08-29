@@ -4,8 +4,10 @@
   "name": "Goose",
   "description": "Autonomous AI agent for developers.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
   "tags": [
     "coding",
     "cli"
@@ -16,6 +18,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "5b3a0e471e3de9f6b41f613debebf86532f49f7b61c79d6f0a8fdeab51598b0a"
+    "sha256": "7dadfb88d0054b59a0c4b66885322fab081aa0f5a685c1da5dd012718e4743d1"
   }
 }
