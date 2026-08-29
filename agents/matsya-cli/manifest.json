@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "matsya-cli",
+  "name": "Matsya CLI",
+  "description": "Matsya's built-in CLI agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "builtin",
+  "protocol": "builtin",
+  "tags": [
+    "built-in",
+    "coding",
+    "local"
+  ],
+  "bundled": true,
+  "executables": [
+    "matsya-cli",
+    "matsya",
+    "matsya-agent",
+    "aion-cli",
+    "jan-cli"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "d37dfed7ddf6c62edb447e6ea766640e372f11e8b2e52ffdf2a82b9760697867"
+  }
+}

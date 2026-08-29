@@ -1,0 +1,8 @@
+{
+  "type": "stdio",
+  "entry": {
+    "command": "omp",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

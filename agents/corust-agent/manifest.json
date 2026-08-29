@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "corust-agent",
+  "name": "Corust Agent",
+  "description": "Rust-native coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "tags": [
+    "acp",
+    "coding",
+    "rust"
+  ],
+  "bundled": false,
+  "executables": [
+    "corust-agent-acp",
+    "corust-agent"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "7679a19533d7a30f36c5587257931cb8e9383ef54a18879779415db671d1ec67"
+  }
+}

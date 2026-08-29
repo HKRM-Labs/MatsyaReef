@@ -1,0 +1,12 @@
+{
+  "name": "matsya-reef",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public Matsya agent registry for on-demand local agent integration packages.",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-registry.mjs",
+    "validate": "node scripts/validate-registry.mjs",
+    "test": "npm run generate && npm run validate"
+  }
+}

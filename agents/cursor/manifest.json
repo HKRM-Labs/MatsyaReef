@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cursor",
+  "name": "Cursor",
+  "description": "Cursor editor CLI integration.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "editor",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "cursor"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "1fbb25538a7a7b8f1365fab3b21c09f1c9de454857a5eed3cbd462201ad8d4dc"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "kilo",
+  "name": "Kilo",
+  "description": "Kilo Code open-source coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "kilo"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "197d128ab130fd1ebd7d8dc10ffe73039e8207fb15c3d10a4c41d691ce0ede40"
+  }
+}

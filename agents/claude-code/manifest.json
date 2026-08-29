@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "claude-code",
+  "name": "Claude Code",
+  "description": "Anthropic's official CLI agent for coding and tasks.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "claude"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "1e6715117db7b23eac20b9bea952670a9f4d9e405821d7db39412dc43117c847"
+  }
+}

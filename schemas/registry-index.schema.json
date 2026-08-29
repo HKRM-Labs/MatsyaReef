@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/registry-index.schema.json",
+  "title": "Matsya Reef Registry Index",
+  "type": "object",
+  "required": ["schemaVersion", "displayName", "updatedAt", "agents"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "displayName": { "type": "string" },
+    "description": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "latestVersion", "runtimeType", "manifestUrl", "packageUrl", "sha256"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "latestVersion": { "type": "string" },
+          "runtimeType": { "type": "string" },
+          "protocol": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "manifestUrl": { "type": "string" },
+          "packageUrl": { "type": "string" },
+          "sha256": { "type": "string" },
+          "installSizeBytes": { "type": "number" },
+          "bundled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

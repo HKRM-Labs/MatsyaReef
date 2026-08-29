@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Kiro so the 'kiro' command is available on PATH."
+  ]
+}

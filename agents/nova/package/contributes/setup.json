@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Nova so the 'nova' command is available on PATH."
+  ]
+}

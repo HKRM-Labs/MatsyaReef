@@ -1,0 +1,7 @@
+{
+  "command": "cortex",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

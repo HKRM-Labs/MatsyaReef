@@ -1,0 +1,7 @@
+{
+  "command": "cursor",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

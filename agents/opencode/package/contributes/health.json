@@ -1,0 +1,7 @@
+{
+  "command": "opencode",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

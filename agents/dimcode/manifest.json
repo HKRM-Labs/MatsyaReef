@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dimcode",
+  "name": "DimCode",
+  "description": "DimCode coding assistant CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "dim",
+    "dimcode"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "22d4cb4d38ab2c1df1a31ff81ab4b08d238d336c168808c7735a3caf777a3fa4"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "command": "openclaw",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

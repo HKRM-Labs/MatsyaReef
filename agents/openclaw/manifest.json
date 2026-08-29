@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "openclaw",
+  "name": "OpenClaw",
+  "description": "Open-source AI agent coordinator.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "agent-coordinator",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "openclaw",
+    "open-claw",
+    "claw"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "649c0af2df5370f159f71d9968f413e078939dee03e3434fed1956a89bc3fec2"
+  }
+}

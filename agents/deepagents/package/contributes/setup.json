@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install DeepAgents so the 'deepagents' command is available on PATH."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "command": "vibe",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

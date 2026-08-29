@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "poolside",
+  "name": "Poolside",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "Poolside AI software engineering agent.",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "stdio",
+    "entry": {
+      "command": "pool",
+      "args": []
+    },
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "poolside-command",
+      "type": "externalCommand",
+      "command": "pool",
+      "alternatives": [
+        "pool",
+        "poolside"
+      ],
+      "required": true,
+      "detect": {
+        "command": "pool",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Poolside locally, then click Check Again in Matsya."
+      }
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "pool",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+  }
+}

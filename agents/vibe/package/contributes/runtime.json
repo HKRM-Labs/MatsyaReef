@@ -1,0 +1,8 @@
+{
+  "type": "stdio",
+  "entry": {
+    "command": "vibe",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

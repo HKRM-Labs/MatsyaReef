@@ -1,0 +1,7 @@
+{
+  "command": "amp-acp",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

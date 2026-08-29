@@ -1,0 +1,7 @@
+{
+  "command": "devin",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

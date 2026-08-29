@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Kimi so the 'kimi' command is available on PATH."
+  ]
+}

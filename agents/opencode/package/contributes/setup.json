@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install OpenCode so the 'opencode' command is available on PATH."
+  ]
+}

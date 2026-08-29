@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Codex CLI so the 'codex' command is available on PATH."
+  ]
+}

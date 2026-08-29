@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Qwen so the 'qwen-code' command is available on PATH."
+  ]
+}

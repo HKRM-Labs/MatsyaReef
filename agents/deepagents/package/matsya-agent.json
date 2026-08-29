@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "deepagents",
+  "name": "DeepAgents",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "Deep research and coding agent.",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "stdio",
+    "entry": {
+      "command": "deepagents",
+      "args": []
+    },
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "deepagents-command",
+      "type": "externalCommand",
+      "command": "deepagents",
+      "alternatives": [
+        "deepagents"
+      ],
+      "required": true,
+      "detect": {
+        "command": "deepagents",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install DeepAgents locally, then click Check Again in Matsya."
+      }
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "deepagents",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+  }
+}

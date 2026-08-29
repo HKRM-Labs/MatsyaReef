@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Poolside so the 'pool' command is available on PATH."
+  ]
+}

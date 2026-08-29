@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install OpenClaw so the 'openclaw' command is available on PATH."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install DimCode so the 'dim' command is available on PATH."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "codebuddy",
+  "name": "CodeBuddy",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "AI pair programmer CLI.",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "stdio",
+    "entry": {
+      "command": "codebuddy",
+      "args": []
+    },
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "codebuddy-command",
+      "type": "externalCommand",
+      "command": "codebuddy",
+      "alternatives": [
+        "codebuddy",
+        "buddy"
+      ],
+      "required": true,
+      "detect": {
+        "command": "codebuddy",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install CodeBuddy locally, then click Check Again in Matsya."
+      }
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "codebuddy",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+  }
+}

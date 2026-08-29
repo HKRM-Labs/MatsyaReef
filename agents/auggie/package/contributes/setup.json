@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Auggie so the 'auggie' command is available on PATH."
+  ]
+}

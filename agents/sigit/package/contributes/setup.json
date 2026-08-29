@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install siGit Code so the 'sigit' command is available on PATH."
+  ]
+}

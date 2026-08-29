@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "droid",
+  "name": "Droid",
+  "description": "AI agent for autonomous tasks.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "automation",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "droid"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "5b4c3afbce2e97c24d6aa180f680d7f346372ab9bdfef1fd4be90b0fcf55f416"
+  }
+}

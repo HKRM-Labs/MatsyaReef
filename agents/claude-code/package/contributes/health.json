@@ -1,0 +1,7 @@
+{
+  "command": "claude",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

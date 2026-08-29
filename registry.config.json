@@ -1,0 +1,8 @@
+{
+  "displayName": "Matsya Reef",
+  "description": "Public Matsya agent registry for on-demand local agent integration packages.",
+  "owner": "astralink-hkrm",
+  "repository": "MatsyaReef",
+  "defaultVersion": "1.0.0",
+  "baseRawUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main"
+}

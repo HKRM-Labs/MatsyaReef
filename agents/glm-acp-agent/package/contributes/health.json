@@ -1,0 +1,7 @@
+{
+  "command": "glm-acp-agent",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

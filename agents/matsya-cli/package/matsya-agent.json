@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "matsya-cli",
+  "name": "Matsya CLI",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "Matsya's built-in CLI agent.",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "builtin",
+    "entry": {
+      "builtinId": "matsya-cli"
+    },
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [],
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "configuration": [],
+  "healthCheck": {
+    "type": "builtin",
+    "id": "matsya-cli"
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "internal"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+  }
+}

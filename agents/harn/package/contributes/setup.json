@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Harn so the 'harn' command is available on PATH."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "antigravity",
+  "name": "Antigravity",
+  "description": "Google Antigravity via the agy CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "agy",
+    "antigravity"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "8bb100dfa0ceccf28e62e1d3a365a601749774dc7e7a348e6747c3361f9a995c"
+  }
+}

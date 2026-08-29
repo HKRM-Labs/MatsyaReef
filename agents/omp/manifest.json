@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "omp",
+  "name": "omp",
+  "description": "Oh-My-Pi coding agent CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "omp"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "bb1a5c95ff2fbf9bedd3fe10e62935e0a1f975b70280d86e6fb13c6d0f3df397"
+  }
+}

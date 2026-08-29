@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dirac",
+  "name": "Dirac",
+  "description": "Dirac agentic development CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "dirac"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "ec970f93fe8cad901c5acbb8071c777ee450c5723b2ac44bb18b0bcc8e1468a0"
+  }
+}

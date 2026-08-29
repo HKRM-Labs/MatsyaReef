@@ -1,0 +1,7 @@
+{
+  "command": "copilot",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

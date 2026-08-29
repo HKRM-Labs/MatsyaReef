@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "copilot",
+  "name": "Copilot",
+  "description": "GitHub Copilot CLI agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "github",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "copilot",
+    "gh-copilot"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "3d97e269529b759a7129757d28cc6b9fda0e8bafe4f5bb49854dc7691016f576"
+  }
+}

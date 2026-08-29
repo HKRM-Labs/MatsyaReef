@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Pi so the 'pi' command is available on PATH."
+  ]
+}

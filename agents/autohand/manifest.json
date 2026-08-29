@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "autohand",
+  "name": "Autohand Code",
+  "description": "Autohand autonomous coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "automation",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "autohand"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "ab1935ead3008066e28ad77563c146cd440380bbfc26f25901f436b65ef66620"
+  }
+}

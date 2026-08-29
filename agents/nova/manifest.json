@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nova",
+  "name": "Nova",
+  "description": "Compass AI Nova coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "nova"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "0f54f8f4553810f282f53da2d4adca40ee66d05b24f858f9ae5626472fe74a3b"
+  }
+}

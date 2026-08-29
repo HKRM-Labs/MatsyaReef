@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hermes",
+  "name": "Hermes",
+  "description": "Autonomous agent for advanced tasks.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "automation",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "hermes"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "5d21f079184965d49537f6fb41d9a8895ae5877aaee4451fb7bd354ab5aba2ee"
+  }
+}

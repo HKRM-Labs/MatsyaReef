@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Gemini CLI so the 'gemini' command is available on PATH."
+  ]
+}

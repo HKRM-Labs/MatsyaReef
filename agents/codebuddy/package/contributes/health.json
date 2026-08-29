@@ -1,0 +1,7 @@
+{
+  "command": "codebuddy",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

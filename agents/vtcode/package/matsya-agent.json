@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vtcode",
+  "name": "VT Code",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "VT Code terminal coding agent.",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "stdio",
+    "entry": {
+      "command": "vtcode",
+      "args": []
+    },
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "vtcode-command",
+      "type": "externalCommand",
+      "command": "vtcode",
+      "alternatives": [
+        "vtcode"
+      ],
+      "required": true,
+      "detect": {
+        "command": "vtcode",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install VT Code locally, then click Check Again in Matsya."
+      }
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "vtcode",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+  }
+}

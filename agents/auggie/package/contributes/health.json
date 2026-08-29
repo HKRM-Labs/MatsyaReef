@@ -1,0 +1,7 @@
+{
+  "command": "auggie",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

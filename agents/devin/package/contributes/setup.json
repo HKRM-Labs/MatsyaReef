@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Devin so the 'devin' command is available on PATH."
+  ]
+}

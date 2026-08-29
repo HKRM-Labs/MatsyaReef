@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Grok Build so the 'grok' command is available on PATH."
+  ]
+}

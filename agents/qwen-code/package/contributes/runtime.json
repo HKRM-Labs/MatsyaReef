@@ -1,0 +1,8 @@
+{
+  "type": "stdio",
+  "entry": {
+    "command": "qwen-code",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

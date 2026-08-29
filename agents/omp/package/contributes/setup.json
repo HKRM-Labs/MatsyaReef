@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install omp so the 'omp' command is available on PATH."
+  ]
+}

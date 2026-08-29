@@ -1,0 +1,7 @@
+{
+  "command": "mimo",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

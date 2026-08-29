@@ -1,0 +1,8 @@
+{
+  "type": "stdio",
+  "entry": {
+    "command": "agy",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

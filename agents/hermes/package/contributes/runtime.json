@@ -1,0 +1,8 @@
+{
+  "type": "stdio",
+  "entry": {
+    "command": "hermes",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

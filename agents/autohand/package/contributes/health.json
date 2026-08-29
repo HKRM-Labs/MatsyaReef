@@ -1,0 +1,7 @@
+{
+  "command": "autohand",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

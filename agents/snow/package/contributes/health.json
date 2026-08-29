@@ -1,0 +1,7 @@
+{
+  "command": "snow",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

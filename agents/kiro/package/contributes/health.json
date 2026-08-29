@@ -1,0 +1,7 @@
+{
+  "command": "kiro",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

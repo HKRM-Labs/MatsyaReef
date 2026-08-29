@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Qoder so the 'qoder' command is available on PATH."
+  ]
+}

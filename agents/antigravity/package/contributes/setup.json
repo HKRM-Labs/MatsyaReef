@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Antigravity so the 'agy' command is available on PATH."
+  ]
+}

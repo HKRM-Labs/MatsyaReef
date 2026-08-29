@@ -1,0 +1,725 @@
+{
+  "schemaVersion": "1.0.0",
+  "displayName": "Matsya Reef",
+  "description": "Public Matsya agent registry for on-demand local agent integration packages.",
+  "updatedAt": "2026-08-29T20:25:32.825Z",
+  "agents": [
+    {
+      "id": "matsya-cli",
+      "name": "Matsya CLI",
+      "description": "Matsya's built-in CLI agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "builtin",
+      "protocol": "builtin",
+      "tags": [
+        "built-in",
+        "coding",
+        "local"
+      ],
+      "bundled": true,
+      "installSizeBytes": 1349,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/matsya-cli/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/matsya-cli/versions/1.0.0/package.tgz",
+      "sha256": "d37dfed7ddf6c62edb447e6ea766640e372f11e8b2e52ffdf2a82b9760697867"
+    },
+    {
+      "id": "amp-acp",
+      "name": "Amp",
+      "description": "Sourcegraph Amp agentic coding CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "tags": [
+        "acp",
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1505,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/amp-acp/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/amp-acp/versions/1.0.0/package.tgz",
+      "sha256": "2d77ba367a5481c920e52cab60d05accfe77a6cc23ae3276f72ef29e8a20646b"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "description": "Google Antigravity via the agy CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1508,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/antigravity/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/antigravity/versions/1.0.0/package.tgz",
+      "sha256": "8bb100dfa0ceccf28e62e1d3a365a601749774dc7e7a348e6747c3361f9a995c"
+    },
+    {
+      "id": "auggie",
+      "name": "Auggie",
+      "description": "AI agent for codebases and tasks.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1494,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/auggie/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/auggie/versions/1.0.0/package.tgz",
+      "sha256": "6c0cb55981846c2b3996b9bb2a2a257cafe99a4dc25dced0b29d26cdf8a9c448"
+    },
+    {
+      "id": "autohand",
+      "name": "Autohand Code",
+      "description": "Autohand autonomous coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "automation",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1503,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/autohand/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/autohand/versions/1.0.0/package.tgz",
+      "sha256": "ab1935ead3008066e28ad77563c146cd440380bbfc26f25901f436b65ef66620"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "description": "Anthropic's official CLI agent for coding and tasks.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1521,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/versions/1.0.0/package.tgz",
+      "sha256": "1e6715117db7b23eac20b9bea952670a9f4d9e405821d7db39412dc43117c847"
+    },
+    {
+      "id": "codebuddy",
+      "name": "CodeBuddy",
+      "description": "AI pair programmer CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1511,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codebuddy/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codebuddy/versions/1.0.0/package.tgz",
+      "sha256": "6503c1ba1ad208b617952662a1d4dca85d4abc35745f652fc91f6780888af26c"
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "description": "Agentic coding model CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1519,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/versions/1.0.0/package.tgz",
+      "sha256": "82ad29f2781c7da4a0d4a5357e4beac88bb4ba600fca451063f4482c116673fc"
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "description": "GitHub Copilot CLI agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "github",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1500,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/copilot/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/copilot/versions/1.0.0/package.tgz",
+      "sha256": "3d97e269529b759a7129757d28cc6b9fda0e8bafe4f5bb49854dc7691016f576"
+    },
+    {
+      "id": "cortex-code",
+      "name": "Cortex Code",
+      "description": "Cortex agentic coding CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1501,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cortex-code/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cortex-code/versions/1.0.0/package.tgz",
+      "sha256": "e3a8e4734a6866ea688b767dbc2db853d8e15255a92ab335a78eaeb0e1592c66"
+    },
+    {
+      "id": "corust-agent",
+      "name": "Corust Agent",
+      "description": "Rust-native coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "tags": [
+        "acp",
+        "coding",
+        "rust"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1505,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/corust-agent/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/corust-agent/versions/1.0.0/package.tgz",
+      "sha256": "7679a19533d7a30f36c5587257931cb8e9383ef54a18879779415db671d1ec67"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "description": "Cursor editor CLI integration.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "editor",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1483,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cursor/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cursor/versions/1.0.0/package.tgz",
+      "sha256": "1fbb25538a7a7b8f1365fab3b21c09f1c9de454857a5eed3cbd462201ad8d4dc"
+    },
+    {
+      "id": "deepagents",
+      "name": "DeepAgents",
+      "description": "Deep research and coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "research",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1505,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/deepagents/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/deepagents/versions/1.0.0/package.tgz",
+      "sha256": "1ad8a62eca2d160e2691d86af3f5bd13338b21707950c33d7af5858e31ed6689"
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "description": "Cognition's autonomous software engineer.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "automation",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1501,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/devin/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/devin/versions/1.0.0/package.tgz",
+      "sha256": "5ffbb9a93d54c71770763476ca7e589544680c19951fcdf86fe75848fc8ef423"
+    },
+    {
+      "id": "dimcode",
+      "name": "DimCode",
+      "description": "DimCode coding assistant CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1498,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dimcode/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dimcode/versions/1.0.0/package.tgz",
+      "sha256": "22d4cb4d38ab2c1df1a31ff81ab4b08d238d336c168808c7735a3caf777a3fa4"
+    },
+    {
+      "id": "dirac",
+      "name": "Dirac",
+      "description": "Dirac agentic development CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1493,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dirac/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dirac/versions/1.0.0/package.tgz",
+      "sha256": "ec970f93fe8cad901c5acbb8071c777ee450c5723b2ac44bb18b0bcc8e1468a0"
+    },
+    {
+      "id": "droid",
+      "name": "Droid",
+      "description": "AI agent for autonomous tasks.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "automation",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1493,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/droid/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/droid/versions/1.0.0/package.tgz",
+      "sha256": "5b4c3afbce2e97c24d6aa180f680d7f346372ab9bdfef1fd4be90b0fcf55f416"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "description": "Google's Gemini CLI tool.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "google",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1504,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/gemini-cli/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/gemini-cli/versions/1.0.0/package.tgz",
+      "sha256": "81494f79bb01331f64faf720a1891aebc2f71fcc2194170b63f6535ecba60478"
+    },
+    {
+      "id": "glm-acp-agent",
+      "name": "GLM Agent",
+      "description": "Zhipu GLM coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "tags": [
+        "acp",
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1499,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/glm-acp-agent/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/glm-acp-agent/versions/1.0.0/package.tgz",
+      "sha256": "0f9764c344181649a70c3e9eddad729881a11898c47aea8179aded74b983a0a9"
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "description": "Autonomous AI agent for developers.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1499,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/goose/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/goose/versions/1.0.0/package.tgz",
+      "sha256": "78a7ef100299b7922f92913ee946d2ff685efba34a54707cb45e36936ace4d5b"
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "description": "xAI's Grok coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1500,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/grok/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/grok/versions/1.0.0/package.tgz",
+      "sha256": "60397f31527e6f3a8ca2763bfdd2b84176c1ca1deee04c8aa14169e3e31aa7b5"
+    },
+    {
+      "id": "harn",
+      "name": "Harn",
+      "description": "Harn agentic development CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1495,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/harn/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/harn/versions/1.0.0/package.tgz",
+      "sha256": "d9c537fb299f77f5386340096274df8a91bf5c863959eddb899de968155e1a16"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "description": "Autonomous agent for advanced tasks.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "automation",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1494,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/hermes/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/hermes/versions/1.0.0/package.tgz",
+      "sha256": "5d21f079184965d49537f6fb41d9a8895ae5877aaee4451fb7bd354ab5aba2ee"
+    },
+    {
+      "id": "junie",
+      "name": "Junie",
+      "description": "JetBrains' Junie coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "jetbrains",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1492,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/junie/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/junie/versions/1.0.0/package.tgz",
+      "sha256": "1f51950c977c8631dcdbb8da1d956cd575cb1e1997cca7bb4914fd6ebb9a505f"
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "description": "Kilo Code open-source coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1499,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kilo/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kilo/versions/1.0.0/package.tgz",
+      "sha256": "197d128ab130fd1ebd7d8dc10ffe73039e8207fb15c3d10a4c41d691ce0ede40"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "description": "Kimi AI coding assistant CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1502,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kimi/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kimi/versions/1.0.0/package.tgz",
+      "sha256": "e81cc9ccd85e27fb8e180eb26fa2a89540a1e4f86559674be1f6bd023e9dd588"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "description": "Local developer assistant agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "local",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1501,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kiro/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kiro/versions/1.0.0/package.tgz",
+      "sha256": "d6b3b8780dd953f47f359d0078fa6499212b64f82d273daa9b5f363ddb4f1010"
+    },
+    {
+      "id": "mimo-code",
+      "name": "MiMo Code",
+      "description": "Xiaomi's MiMo coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1501,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/mimo-code/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/mimo-code/versions/1.0.0/package.tgz",
+      "sha256": "c14881540307a63da7bcaadced3173716277d7baa2726eb20bb89d89dc3308f8"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "description": "Compass AI Nova coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1492,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/nova/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/nova/versions/1.0.0/package.tgz",
+      "sha256": "0f54f8f4553810f282f53da2d4adca40ee66d05b24f858f9ae5626472fe74a3b"
+    },
+    {
+      "id": "omp",
+      "name": "omp",
+      "description": "Oh-My-Pi coding agent CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1487,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/omp/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/omp/versions/1.0.0/package.tgz",
+      "sha256": "bb1a5c95ff2fbf9bedd3fe10e62935e0a1f975b70280d86e6fb13c6d0f3df397"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "description": "Open-source AI agent coordinator.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "agent-coordinator",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1515,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/openclaw/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/openclaw/versions/1.0.0/package.tgz",
+      "sha256": "649c0af2df5370f159f71d9968f413e078939dee03e3434fed1956a89bc3fec2"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "description": "Open source coding assistant CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "tags": [
+        "acp",
+        "coding",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1515,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/versions/1.0.0/package.tgz",
+      "sha256": "9d5bc8c7f3e391a5d53010ececf60ac2e56e876e2a97524ada9ca918d267c6f7"
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "description": "Pi coding agent through the pi-acp adapter.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "tags": [
+        "acp",
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1496,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/pi/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/pi/versions/1.0.0/package.tgz",
+      "sha256": "e92f68b70d1b33656351b1f86ceee21337e6fc321d91caaee9023ee376843336"
+    },
+    {
+      "id": "poolside",
+      "name": "Poolside",
+      "description": "Poolside AI software engineering agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1507,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/poolside/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/poolside/versions/1.0.0/package.tgz",
+      "sha256": "15222a721937164b096ff86242ccb10e043f6a00cdbf49def688e9e47232b591"
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "description": "Qoder coding assistant agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1491,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qoder/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qoder/versions/1.0.0/package.tgz",
+      "sha256": "672ec89ecdf7bfb7a9931c9439e7a8e49842098e3edc1a093c8e76422629ca2f"
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen",
+      "description": "Alibaba's Qwen-based coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1511,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qwen-code/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qwen-code/versions/1.0.0/package.tgz",
+      "sha256": "8975ec7121959cd4bf92697230cdedf07d6446caf786c8dfa6149f9ece2526f2"
+    },
+    {
+      "id": "sigit",
+      "name": "siGit Code",
+      "description": "siGit coding assistant CLI.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "git",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1501,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/sigit/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/sigit/versions/1.0.0/package.tgz",
+      "sha256": "6400de44e2a1c28770d1184e1be084facb3a9323b0102dc0ece36027caa13c23"
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "description": "Next-generation coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1493,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/snow/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/snow/versions/1.0.0/package.tgz",
+      "sha256": "0aaf1f66007a3ee68aa613e50f28bd9c16edc5f677b212556749a190f3b9bad9"
+    },
+    {
+      "id": "stakpak",
+      "name": "Stakpak",
+      "description": "Stakpak DevOps and infrastructure agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "devops",
+        "infrastructure",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1502,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/stakpak/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/stakpak/versions/1.0.0/package.tgz",
+      "sha256": "5bf1d313ed5a42439b43e8b4d30906375611fd57820ca4a76297b296d54eec3f"
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe",
+      "description": "Vibe dev agent for autonomous coding.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1502,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vibe/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vibe/versions/1.0.0/package.tgz",
+      "sha256": "e55e3f050a9e51b64cab031e50be1ec92ecbf78b44e5a38aed0b800dc1eb6185"
+    },
+    {
+      "id": "vtcode",
+      "name": "VT Code",
+      "description": "VT Code terminal coding agent.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "tags": [
+        "coding",
+        "terminal",
+        "cli"
+      ],
+      "bundled": false,
+      "installSizeBytes": 1493,
+      "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vtcode/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vtcode/versions/1.0.0/package.tgz",
+      "sha256": "fb0a19087a4443c7eea4550e9cc74b7185679f91d81b46571fbeffe9d49d5a0c"
+    }
+  ]
+}

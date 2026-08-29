@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "opencode",
+  "name": "OpenCode",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "Open source coding assistant CLI.",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "acp",
+    "entry": {
+      "command": "opencode",
+      "args": []
+    },
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "opencode-command",
+      "type": "externalCommand",
+      "command": "opencode",
+      "alternatives": [
+        "opencode",
+        "open-code",
+        "opencl-code"
+      ],
+      "required": true,
+      "detect": {
+        "command": "opencode",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install OpenCode locally, then click Check Again in Matsya."
+      }
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "opencode",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Initial package generated from Matsya agent metadata. Runtime details can be refined per agent."
+  }
+}

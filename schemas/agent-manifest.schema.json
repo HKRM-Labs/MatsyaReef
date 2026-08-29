@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/agent-manifest.schema.json",
+  "title": "Matsya Agent Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "version", "description", "runtime", "dependencies", "healthCheck"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "publisher": { "type": "string" },
+    "description": { "type": "string" },
+    "runtime": {
+      "type": "object",
+      "required": ["type", "entry"],
+      "properties": {
+        "type": { "enum": ["builtin", "stdio", "acp", "sidecar", "http"] },
+        "entry": { "type": "object" }
+      }
+    },
+    "dependencies": { "type": "array" },
+    "capabilities": { "type": "object" },
+    "healthCheck": { "type": "object" },
+    "permissions": { "type": "object" },
+    "assets": { "type": "object" }
+  }
+}

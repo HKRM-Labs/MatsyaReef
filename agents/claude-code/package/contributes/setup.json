@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Claude Code so the 'claude' command is available on PATH."
+  ]
+}

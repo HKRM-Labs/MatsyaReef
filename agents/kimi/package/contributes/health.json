@@ -1,0 +1,7 @@
+{
+  "command": "kimi",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

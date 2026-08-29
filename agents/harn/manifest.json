@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "harn",
+  "name": "Harn",
+  "description": "Harn agentic development CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "harn"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "d9c537fb299f77f5386340096274df8a91bf5c863959eddb899de968155e1a16"
+  }
+}

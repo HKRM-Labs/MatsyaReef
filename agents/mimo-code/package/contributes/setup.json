@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install MiMo Code so the 'mimo' command is available on PATH."
+  ]
+}

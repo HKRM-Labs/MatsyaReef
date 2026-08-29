@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gemini-cli",
+  "name": "Gemini CLI",
+  "description": "Google's Gemini CLI tool.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "google",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "gemini",
+    "gemini-cli"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "81494f79bb01331f64faf720a1891aebc2f71fcc2194170b63f6535ecba60478"
+  }
+}

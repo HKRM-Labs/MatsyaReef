@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sigit",
+  "name": "siGit Code",
+  "description": "siGit coding assistant CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "git",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "sigit"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "6400de44e2a1c28770d1184e1be084facb3a9323b0102dc0ece36027caa13c23"
+  }
+}

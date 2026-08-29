@@ -1,0 +1,7 @@
+{
+  "command": "omp",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

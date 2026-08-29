@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Vibe so the 'vibe' command is available on PATH."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "command": "hermes",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

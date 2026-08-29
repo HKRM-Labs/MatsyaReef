@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mimo-code",
+  "name": "MiMo Code",
+  "description": "Xiaomi's MiMo coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "mimo"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "c14881540307a63da7bcaadced3173716277d7baa2726eb20bb89d89dc3308f8"
+  }
+}

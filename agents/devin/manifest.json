@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "devin",
+  "name": "Devin",
+  "description": "Cognition's autonomous software engineer.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "automation",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "devin"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "5ffbb9a93d54c71770763476ca7e589544680c19951fcdf86fe75848fc8ef423"
+  }
+}

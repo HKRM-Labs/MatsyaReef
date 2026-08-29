@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "stakpak",
+  "name": "Stakpak",
+  "description": "Stakpak DevOps and infrastructure agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "devops",
+    "infrastructure",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "stakpak"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "5bf1d313ed5a42439b43e8b4d30906375611fd57820ca4a76297b296d54eec3f"
+  }
+}

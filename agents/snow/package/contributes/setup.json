@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Snow so the 'snow' command is available on PATH."
+  ]
+}

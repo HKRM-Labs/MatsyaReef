@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "qwen-code",
+  "name": "Qwen",
+  "description": "Alibaba's Qwen-based coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "qwen-code",
+    "qwen"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "8975ec7121959cd4bf92697230cdedf07d6446caf786c8dfa6149f9ece2526f2"
+  }
+}

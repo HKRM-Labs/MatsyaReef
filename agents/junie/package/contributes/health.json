@@ -1,0 +1,7 @@
+{
+  "command": "junie",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

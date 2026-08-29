@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "kimi",
+  "name": "Kimi",
+  "description": "Kimi AI coding assistant CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "kimi",
+    "kimi-cli"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "e81cc9ccd85e27fb8e180eb26fa2a89540a1e4f86559674be1f6bd023e9dd588"
+  }
+}

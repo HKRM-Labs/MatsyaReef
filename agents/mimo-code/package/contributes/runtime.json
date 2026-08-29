@@ -1,0 +1,8 @@
+{
+  "type": "stdio",
+  "entry": {
+    "command": "mimo",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

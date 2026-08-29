@@ -1,0 +1,8 @@
+{
+  "type": "acp",
+  "entry": {
+    "command": "amp-acp",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

@@ -1,0 +1,7 @@
+{
+  "command": "pi",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

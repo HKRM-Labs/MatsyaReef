@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Corust Agent so the 'corust-agent-acp' command is available on PATH."
+  ]
+}

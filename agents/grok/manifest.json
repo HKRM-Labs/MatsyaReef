@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "grok",
+  "name": "Grok Build",
+  "description": "xAI's Grok coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "grok"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "60397f31527e6f3a8ca2763bfdd2b84176c1ca1deee04c8aa14169e3e31aa7b5"
+  }
+}

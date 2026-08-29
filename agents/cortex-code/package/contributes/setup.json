@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Cortex Code so the 'cortex' command is available on PATH."
+  ]
+}

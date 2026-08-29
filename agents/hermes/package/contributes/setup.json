@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Hermes so the 'hermes' command is available on PATH."
+  ]
+}

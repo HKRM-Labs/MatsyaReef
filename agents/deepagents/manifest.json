@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "deepagents",
+  "name": "DeepAgents",
+  "description": "Deep research and coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "research",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "deepagents"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "1ad8a62eca2d160e2691d86af3f5bd13338b21707950c33d7af5858e31ed6689"
+  }
+}

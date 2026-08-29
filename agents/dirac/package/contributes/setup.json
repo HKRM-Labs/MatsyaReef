@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Dirac so the 'dirac' command is available on PATH."
+  ]
+}

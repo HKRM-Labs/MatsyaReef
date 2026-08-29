@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Copilot so the 'copilot' command is available on PATH."
+  ]
+}

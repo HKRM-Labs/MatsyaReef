@@ -1,0 +1,7 @@
+{
+  "command": "stakpak",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

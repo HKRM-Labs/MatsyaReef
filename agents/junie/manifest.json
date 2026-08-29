@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "junie",
+  "name": "Junie",
+  "description": "JetBrains' Junie coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "jetbrains",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "junie"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "1f51950c977c8631dcdbb8da1d956cd575cb1e1997cca7bb4914fd6ebb9a505f"
+  }
+}

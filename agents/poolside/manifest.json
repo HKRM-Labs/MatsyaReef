@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "poolside",
+  "name": "Poolside",
+  "description": "Poolside AI software engineering agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "pool",
+    "poolside"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "15222a721937164b096ff86242ccb10e043f6a00cdbf49def688e9e47232b591"
+  }
+}

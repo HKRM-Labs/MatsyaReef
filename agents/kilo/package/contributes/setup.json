@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Kilo so the 'kilo' command is available on PATH."
+  ]
+}

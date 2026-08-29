@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "codebuddy",
+  "name": "CodeBuddy",
+  "description": "AI pair programmer CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "codebuddy",
+    "buddy"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "6503c1ba1ad208b617952662a1d4dca85d4abc35745f652fc91f6780888af26c"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "acp",
+  "entry": {
+    "command": "pi",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

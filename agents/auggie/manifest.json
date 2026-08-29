@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "auggie",
+  "name": "Auggie",
+  "description": "AI agent for codebases and tasks.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "auggie"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "6c0cb55981846c2b3996b9bb2a2a257cafe99a4dc25dced0b29d26cdf8a9c448"
+  }
+}

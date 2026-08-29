@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Stakpak so the 'stakpak' command is available on PATH."
+  ]
+}

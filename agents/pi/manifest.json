@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pi",
+  "name": "Pi",
+  "description": "Pi coding agent through the pi-acp adapter.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "tags": [
+    "acp",
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "pi"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "e92f68b70d1b33656351b1f86ceee21337e6fc321d91caaee9023ee376843336"
+  }
+}

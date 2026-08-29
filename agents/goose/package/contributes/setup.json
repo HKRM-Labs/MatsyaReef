@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Goose so the 'goose' command is available on PATH."
+  ]
+}

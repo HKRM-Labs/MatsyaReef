@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "opencode",
+  "name": "OpenCode",
+  "description": "Open source coding assistant CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "tags": [
+    "acp",
+    "coding",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "opencode",
+    "open-code",
+    "opencl-code"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "9d5bc8c7f3e391a5d53010ececf60ac2e56e876e2a97524ada9ca918d267c6f7"
+  }
+}

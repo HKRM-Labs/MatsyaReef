@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Amp so the 'amp-acp' command is available on PATH."
+  ]
+}

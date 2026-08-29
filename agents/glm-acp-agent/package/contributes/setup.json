@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install GLM Agent so the 'glm-acp-agent' command is available on PATH."
+  ]
+}

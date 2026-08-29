@@ -1,0 +1,7 @@
+{
+  "command": "agy",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "amp-acp",
+  "name": "Amp",
+  "description": "Sourcegraph Amp agentic coding CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "tags": [
+    "acp",
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "amp-acp",
+    "amp"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "2d77ba367a5481c920e52cab60d05accfe77a6cc23ae3276f72ef29e8a20646b"
+  }
+}

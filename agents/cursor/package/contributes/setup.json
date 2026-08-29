@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Cursor so the 'cursor' command is available on PATH."
+  ]
+}

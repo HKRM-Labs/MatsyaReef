@@ -1,0 +1,7 @@
+{
+  "command": "gemini",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

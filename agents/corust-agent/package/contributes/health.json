@@ -1,0 +1,7 @@
+{
+  "command": "corust-agent-acp",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

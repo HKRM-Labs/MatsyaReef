@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cortex-code",
+  "name": "Cortex Code",
+  "description": "Cortex agentic coding CLI.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "cortex"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "e3a8e4734a6866ea688b767dbc2db853d8e15255a92ab335a78eaeb0e1592c66"
+  }
+}

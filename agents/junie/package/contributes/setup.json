@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Junie so the 'junie' command is available on PATH."
+  ]
+}

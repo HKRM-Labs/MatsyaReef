@@ -1,0 +1,8 @@
+{
+  "type": "acp",
+  "entry": {
+    "command": "corust-agent-acp",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

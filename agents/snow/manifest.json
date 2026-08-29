@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "snow",
+  "name": "Snow",
+  "description": "Next-generation coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "snow"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "0aaf1f66007a3ee68aa613e50f28bd9c16edc5f677b212556749a190f3b9bad9"
+  }
+}

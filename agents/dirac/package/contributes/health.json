@@ -1,0 +1,7 @@
+{
+  "command": "dirac",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

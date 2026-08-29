@@ -1,0 +1,7 @@
+{
+  "command": "qwen-code",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

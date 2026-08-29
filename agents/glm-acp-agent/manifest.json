@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "glm-acp-agent",
+  "name": "GLM Agent",
+  "description": "Zhipu GLM coding agent.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "tags": [
+    "acp",
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "glm-acp-agent"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "0f9764c344181649a70c3e9eddad729881a11898c47aea8179aded74b983a0a9"
+  }
+}

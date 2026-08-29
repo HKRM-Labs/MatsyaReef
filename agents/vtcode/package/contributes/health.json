@@ -1,0 +1,7 @@
+{
+  "command": "vtcode",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

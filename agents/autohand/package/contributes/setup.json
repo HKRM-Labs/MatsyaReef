@@ -1,0 +1,6 @@
+{
+  "setupRequired": true,
+  "steps": [
+    "Install Autohand Code so the 'autohand' command is available on PATH."
+  ]
+}

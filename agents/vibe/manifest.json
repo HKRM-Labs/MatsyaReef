@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vibe",
+  "name": "Vibe",
+  "description": "Vibe dev agent for autonomous coding.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "tags": [
+    "coding",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "vibe"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "e55e3f050a9e51b64cab031e50be1ec92ecbf78b44e5a38aed0b800dc1eb6185"
+  }
+}

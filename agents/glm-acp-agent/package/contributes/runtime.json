@@ -1,0 +1,8 @@
+{
+  "type": "acp",
+  "entry": {
+    "command": "glm-acp-agent",
+    "args": []
+  },
+  "workingDirectory": "${workspace}"
+}

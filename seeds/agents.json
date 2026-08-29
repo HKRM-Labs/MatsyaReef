@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "agents": [
+    {
+      "id": "matsya-cli",
+      "name": "Matsya CLI",
+      "description": "Matsya's built-in CLI agent.",
+      "runtimeType": "builtin",
+      "executables": ["matsya-cli", "matsya", "matsya-agent", "aion-cli", "jan-cli"],
+      "tags": ["built-in", "coding", "local"],
+      "isBundled": true
+    },
+    {
+      "id": "amp-acp",
+      "name": "Amp",
+      "description": "Sourcegraph Amp agentic coding CLI.",
+      "runtimeType": "acp",
+      "executables": ["amp-acp", "amp"],
+      "tags": ["acp", "coding", "cli"]
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "description": "Google Antigravity via the agy CLI.",
+      "runtimeType": "stdio",
+      "executables": ["agy", "antigravity"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "auggie",
+      "name": "Auggie",
+      "description": "AI agent for codebases and tasks.",
+      "runtimeType": "stdio",
+      "executables": ["auggie"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "autohand",
+      "name": "Autohand Code",
+      "description": "Autohand autonomous coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["autohand"],
+      "tags": ["coding", "automation", "cli"]
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "description": "Anthropic's official CLI agent for coding and tasks.",
+      "runtimeType": "stdio",
+      "executables": ["claude"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "codebuddy",
+      "name": "CodeBuddy",
+      "description": "AI pair programmer CLI.",
+      "runtimeType": "stdio",
+      "executables": ["codebuddy", "buddy"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "description": "Agentic coding model CLI.",
+      "runtimeType": "stdio",
+      "executables": ["codex", "codex-cli", "codex-code", "openai-codex", "codex-agent"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "description": "GitHub Copilot CLI agent.",
+      "runtimeType": "stdio",
+      "executables": ["copilot", "gh-copilot"],
+      "tags": ["coding", "github", "cli"]
+    },
+    {
+      "id": "cortex-code",
+      "name": "Cortex Code",
+      "description": "Cortex agentic coding CLI.",
+      "runtimeType": "stdio",
+      "executables": ["cortex"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "corust-agent",
+      "name": "Corust Agent",
+      "description": "Rust-native coding agent.",
+      "runtimeType": "acp",
+      "executables": ["corust-agent-acp", "corust-agent"],
+      "tags": ["acp", "coding", "rust"]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "description": "Cursor editor CLI integration.",
+      "runtimeType": "stdio",
+      "executables": ["cursor"],
+      "tags": ["coding", "editor", "cli"]
+    },
+    {
+      "id": "deepagents",
+      "name": "DeepAgents",
+      "description": "Deep research and coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["deepagents"],
+      "tags": ["coding", "research", "cli"]
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "description": "Cognition's autonomous software engineer.",
+      "runtimeType": "stdio",
+      "executables": ["devin"],
+      "tags": ["coding", "automation", "cli"]
+    },
+    {
+      "id": "dimcode",
+      "name": "DimCode",
+      "description": "DimCode coding assistant CLI.",
+      "runtimeType": "stdio",
+      "executables": ["dim", "dimcode"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "dirac",
+      "name": "Dirac",
+      "description": "Dirac agentic development CLI.",
+      "runtimeType": "stdio",
+      "executables": ["dirac"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "droid",
+      "name": "Droid",
+      "description": "AI agent for autonomous tasks.",
+      "runtimeType": "stdio",
+      "executables": ["droid"],
+      "tags": ["automation", "cli"]
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "description": "Google's Gemini CLI tool.",
+      "runtimeType": "stdio",
+      "executables": ["gemini", "gemini-cli"],
+      "tags": ["coding", "google", "cli"]
+    },
+    {
+      "id": "glm-acp-agent",
+      "name": "GLM Agent",
+      "description": "Zhipu GLM coding agent.",
+      "runtimeType": "acp",
+      "executables": ["glm-acp-agent"],
+      "tags": ["acp", "coding", "cli"]
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "description": "Autonomous AI agent for developers.",
+      "runtimeType": "stdio",
+      "executables": ["goose"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "description": "xAI's Grok coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["grok"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "harn",
+      "name": "Harn",
+      "description": "Harn agentic development CLI.",
+      "runtimeType": "stdio",
+      "executables": ["harn"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "description": "Autonomous agent for advanced tasks.",
+      "runtimeType": "stdio",
+      "executables": ["hermes"],
+      "tags": ["automation", "cli"]
+    },
+    {
+      "id": "junie",
+      "name": "Junie",
+      "description": "JetBrains' Junie coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["junie"],
+      "tags": ["coding", "jetbrains", "cli"]
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "description": "Kilo Code open-source coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["kilo"],
+      "tags": ["coding", "open-source", "cli"]
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "description": "Kimi AI coding assistant CLI.",
+      "runtimeType": "stdio",
+      "executables": ["kimi", "kimi-cli"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "description": "Local developer assistant agent.",
+      "runtimeType": "stdio",
+      "executables": ["kiro"],
+      "tags": ["coding", "local", "cli"]
+    },
+    {
+      "id": "mimo-code",
+      "name": "MiMo Code",
+      "description": "Xiaomi's MiMo coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["mimo"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "description": "Compass AI Nova coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["nova"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "omp",
+      "name": "omp",
+      "description": "Oh-My-Pi coding agent CLI.",
+      "runtimeType": "stdio",
+      "executables": ["omp"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "description": "Open-source AI agent coordinator.",
+      "runtimeType": "stdio",
+      "executables": ["openclaw", "open-claw", "claw"],
+      "tags": ["agent-coordinator", "open-source", "cli"]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "description": "Open source coding assistant CLI.",
+      "runtimeType": "acp",
+      "executables": ["opencode", "open-code", "opencl-code"],
+      "tags": ["acp", "coding", "open-source", "cli"]
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "description": "Pi coding agent through the pi-acp adapter.",
+      "runtimeType": "acp",
+      "executables": ["pi"],
+      "tags": ["acp", "coding", "cli"]
+    },
+    {
+      "id": "poolside",
+      "name": "Poolside",
+      "description": "Poolside AI software engineering agent.",
+      "runtimeType": "stdio",
+      "executables": ["pool", "poolside"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "description": "Qoder coding assistant agent.",
+      "runtimeType": "stdio",
+      "executables": ["qoder"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen",
+      "description": "Alibaba's Qwen-based coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["qwen-code", "qwen"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "sigit",
+      "name": "siGit Code",
+      "description": "siGit coding assistant CLI.",
+      "runtimeType": "stdio",
+      "executables": ["sigit"],
+      "tags": ["coding", "git", "cli"]
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "description": "Next-generation coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["snow"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "stakpak",
+      "name": "Stakpak",
+      "description": "Stakpak DevOps and infrastructure agent.",
+      "runtimeType": "stdio",
+      "executables": ["stakpak"],
+      "tags": ["devops", "infrastructure", "cli"]
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe",
+      "description": "Vibe dev agent for autonomous coding.",
+      "runtimeType": "stdio",
+      "executables": ["vibe"],
+      "tags": ["coding", "cli"]
+    },
+    {
+      "id": "vtcode",
+      "name": "VT Code",
+      "description": "VT Code terminal coding agent.",
+      "runtimeType": "stdio",
+      "executables": ["vtcode"],
+      "tags": ["coding", "terminal", "cli"]
+    }
+  ]
+}

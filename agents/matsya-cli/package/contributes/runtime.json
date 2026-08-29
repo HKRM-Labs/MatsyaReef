@@ -1,0 +1,7 @@
+{
+  "type": "builtin",
+  "entry": {
+    "builtinId": "matsya-cli"
+  },
+  "workingDirectory": "${workspace}"
+}
