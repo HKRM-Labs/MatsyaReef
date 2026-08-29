@@ -18,6 +18,16 @@
         "strategy": "user-guided",
         "instructions": "Install Autohand Code locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "autohand-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://autohand.ai/install.ps1 | iex",
+        "curl -fsSL https://autohand.ai/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

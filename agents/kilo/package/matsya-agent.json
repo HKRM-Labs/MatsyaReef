@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Kilo Code open-source coding agent.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,12 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
       "command": "kilo",
-      "args": []
+      "args": [
+        "acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -47,6 +49,21 @@
         "strategy": "user-guided",
         "instructions": "Install Kilo locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "kilo-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@kilocode/cli"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save @kilocode/cli"
+      }
     }
   ],
   "setup": {
@@ -57,7 +74,10 @@
       "Install or enable Kilo using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".kilocode/skills"
+    ],
+    "notes": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
   },
   "capabilities": {
     "streaming": true,
@@ -69,7 +89,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -107,6 +127,76 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://kilo.ai/docs/code-with-ai/platforms/cli",
+    "note": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
+  },
+  "research": {
+    "id": "kilo",
+    "status": "verified",
+    "sources": [
+      "https://kilo.ai/docs/code-with-ai/platforms/cli",
+      "https://github.com/Kilo-Org/kilocode/blob/main/packages/kilo-docs/pages/automate/mcp/using-in-cli.md"
+    ],
+    "integration": {
+      "entryCommand": "kilo",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [
+        "@kilocode/cli"
+      ],
+      "commands": [
+        "help",
+        "models",
+        "mcp",
+        "plugins",
+        "resume"
+      ],
+      "modes": [
+        "architect",
+        "ask",
+        "debug",
+        "orchestrator"
+      ],
+      "skillsDirs": [
+        ".kilocode/skills"
+      ],
+      "source": "https://kilo.ai/docs/code-with-ai/platforms/cli",
+      "notes": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "slashCommands",
+        "planUpdates"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

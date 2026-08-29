@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Vibe dev agent for autonomous coding.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,11 +19,11 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
-      "command": "vibe",
+      "command": "vibe-acp",
       "args": []
     },
     "workingDirectory": "${workspace}"
@@ -32,13 +32,13 @@
     {
       "id": "vibe-command",
       "type": "externalCommand",
-      "command": "vibe",
+      "command": "vibe-acp",
       "alternatives": [
         "vibe"
       ],
       "required": true,
       "detect": {
-        "command": "vibe",
+        "command": "vibe-acp",
         "args": [
           "--version"
         ]
@@ -47,17 +47,29 @@
         "strategy": "user-guided",
         "instructions": "Install Vibe locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "vibe-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "uv tool install mistral-vibe"
+      ],
+      "execution": "user-guided"
     }
   ],
   "setup": {
     "setupRequired": true,
     "confirmationRequired": true,
     "steps": [
-      "Check whether 'vibe' is available.",
+      "Check whether 'vibe-acp' is available.",
       "Install or enable Vibe using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".vibe/skills"
+    ],
+    "notes": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
   },
   "capabilities": {
     "streaming": true,
@@ -69,7 +81,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -80,7 +92,7 @@
     ],
     "probes": [
       {
-        "command": "vibe",
+        "command": "vibe-acp",
         "args": [
           "--version"
         ],
@@ -91,7 +103,7 @@
   },
   "configuration": [],
   "healthCheck": {
-    "command": "vibe",
+    "command": "vibe-acp",
     "args": [
       "--version"
     ],
@@ -107,6 +119,71 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions",
+    "note": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
+  },
+  "research": {
+    "id": "vibe",
+    "status": "verified",
+    "sources": [
+      "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+      "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+      "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions"
+    ],
+    "integration": {
+      "entryCommand": "vibe-acp",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [],
+      "installCommands": [
+        "uv tool install mistral-vibe"
+      ],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "accept-edits",
+        "auto-approve"
+      ],
+      "skillsDirs": [
+        ".vibe/skills"
+      ],
+      "source": "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions",
+      "notes": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

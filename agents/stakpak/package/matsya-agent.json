@@ -57,7 +57,10 @@
       "Install or enable Stakpak using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".stakpak/skills"
+    ],
+    "notes": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +110,51 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://github.com/stakpak/agent",
+    "note": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
+  },
+  "research": {
+    "id": "stakpak",
+    "status": "partial",
+    "sources": [
+      "https://github.com/stakpak/agent"
+    ],
+    "integration": {
+      "entryCommand": "stakpak",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "commands": [
+        "help",
+        "mcp",
+        "skills",
+        "resume"
+      ],
+      "skillsDirs": [
+        ".stakpak/skills"
+      ],
+      "source": "https://github.com/stakpak/agent",
+      "notes": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "sessions",
+        "modes"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    }
   }
 }

@@ -1,11 +1,19 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "help",
+    "mcp",
+    "login",
+    "logout",
+    "status",
+    "update",
+    "resume"
+  ],
   "discovery": [
     {
       "method": "command",
-      "command": "cursor",
+      "command": "cursor-agent",
       "args": [
         "--help"
       ],

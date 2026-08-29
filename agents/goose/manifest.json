@@ -8,6 +8,7 @@
   "protocol": "acp",
   "transport": "stdio",
   "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "cli"
@@ -18,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "d6c3e48e3fa58f58b565b923bfd9971a5e6c9cbdee545e384e455ce96065d954"
+    "sha256": "215ce51e50a668e7b0e147c9d69f55ae1ca45c659897a49db4aec9430ca8cec6"
   }
 }

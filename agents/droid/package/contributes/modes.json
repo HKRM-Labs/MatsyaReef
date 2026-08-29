@@ -1,6 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "declared": [],
+  "declared": [
+    "interactive",
+    "headless"
+  ],
   "current": null,
   "canSwitch": "unknown",
   "discovery": [

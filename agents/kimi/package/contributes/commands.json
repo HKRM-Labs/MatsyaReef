@@ -1,7 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "help",
+    "models",
+    "mcp",
+    "plugins",
+    "resume",
+    "web"
+  ],
   "discovery": [
     {
       "method": "initialize/session",

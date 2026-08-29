@@ -6,6 +6,8 @@
     "Install or enable Kimi using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": [],
-  "notes": "The reference package does not support Windows. Keep this restriction visible in the manifest."
+  "skillsDirs": [
+    ".kimi/skills"
+  ],
+  "notes": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
 }

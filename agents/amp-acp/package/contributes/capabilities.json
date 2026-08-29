@@ -3,23 +3,23 @@
   "fields": {
     "streaming": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "tools": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "fileEditing": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "terminal": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "permissions": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "promptImage": {
       "supported": "unknown",
@@ -50,7 +50,7 @@
     },
     "sessions": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "resumeSessions": {
       "supported": "runtime",
@@ -69,16 +69,16 @@
       "source": "runtime"
     },
     "slashCommands": {
-      "supported": "runtime",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "skills": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "mcp": {
-      "supported": "runtime",
-      "source": "protocol"
+      "supported": true,
+      "source": "research"
     },
     "plugins": {
       "supported": "unknown",
@@ -90,7 +90,7 @@
     },
     "auth": {
       "supported": "runtime",
-      "source": "runtime"
+      "source": "research"
     }
   },
   "precedence": [

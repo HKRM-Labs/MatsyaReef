@@ -18,6 +18,21 @@
         "strategy": "user-guided",
         "instructions": "Install Dirac locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "dirac-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "dirac-cli"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save dirac-cli"
+      }
     }
   ]
 }

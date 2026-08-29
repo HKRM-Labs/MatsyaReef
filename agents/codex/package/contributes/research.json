@@ -1,0 +1,60 @@
+{
+  "id": "codex",
+  "status": "verified",
+  "sources": [
+    "https://help.openai.com/en/articles/11096431",
+    "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
+  ],
+  "integration": {
+    "entryCommand": "codex",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [],
+    "managedPackages": [
+      "@openai/codex",
+      "@zed-industries/codex-acp"
+    ],
+    "aionHubExtension": "aionext-codex",
+    "adapter": "aionext-codex",
+    "skillsDirs": [
+      ".codex/skills"
+    ],
+    "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "promptImage",
+      "promptAudio",
+      "sessions",
+      "resumeSessions",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "modes",
+      "planUpdates",
+      "diffPreviews",
+      "cancellation",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "runtime",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

@@ -1,9 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "support": "unknown",
-  "nativeDirectories": [],
+  "support": "declared",
+  "nativeDirectories": [
+    ".autohand/skills"
+  ],
   "discovery": "workspace-and-user-config",
-  "reload": "unknown",
+  "reload": "runtime",
   "fallback": "matsya-prompt-injection",
   "pathSafety": "resolve-and-restrict-to-skill-root"
 }

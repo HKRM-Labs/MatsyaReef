@@ -47,6 +47,16 @@
         "strategy": "user-guided",
         "instructions": "Install Junie locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "junie-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://junie.jetbrains.com/install.ps1 | iex",
+        "curl -fsSL https://junie.jetbrains.com/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ],
   "setup": {
@@ -57,7 +67,10 @@
       "Install or enable Junie using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".junie/skills"
+    ],
+    "notes": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +120,69 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
+  },
+  "research": {
+    "id": "junie",
+    "status": "verified",
+    "sources": [
+      "https://junie.jetbrains.com/docs/junie-cli.html"
+    ],
+    "integration": {
+      "entryCommand": "junie",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "installCommands": [
+        "irm https://junie.jetbrains.com/install.ps1 | iex",
+        "curl -fsSL https://junie.jetbrains.com/install.sh | sh"
+      ],
+      "commands": [
+        "help",
+        "review",
+        "mcp",
+        "skills",
+        "resume"
+      ],
+      "modes": [
+        "classic",
+        "chat",
+        "plan"
+      ],
+      "skillsDirs": [
+        ".junie/skills"
+      ],
+      "notes": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "unknown"
+      }
+    }
   }
 }

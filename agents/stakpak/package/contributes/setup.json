@@ -6,5 +6,8 @@
     "Install or enable Stakpak using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".stakpak/skills"
+  ],
+  "notes": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
 }

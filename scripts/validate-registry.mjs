@@ -8,6 +8,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const index = readJson(join(root, 'index.json'))
 const seed = readJson(join(root, 'seeds', 'agents.json'))
 const profileCatalog = readJson(join(root, 'seeds', 'agent-profiles.json'))
+const researchCatalog = readJson(join(root, 'seeds', 'agent-research.json'))
+const researchById = new Map(researchCatalog.agents.map((record) => [record.id, record]))
 const seen = new Set()
 
 assert(index.schemaVersion, 'index.schemaVersion is required')
@@ -15,9 +17,11 @@ assert(index.displayName === 'Matsya Reef', 'index.displayName must be Matsya Re
 assert(Array.isArray(index.agents), 'index.agents must be an array')
 assert(index.agents.length === 41, `expected 41 agents, found ${index.agents.length}`)
 assert(seed.agents.length === index.agents.length, 'seed and generated agent counts differ')
+assert(researchCatalog.agents.length === seed.agents.length, 'research and seed agent counts differ')
 
 const seedIds = new Set(seed.agents.map((agent) => agent.id))
 assert(seedIds.size === seed.agents.length, 'seed contains duplicate agent ids')
+assert(researchById.size === researchCatalog.agents.length, 'research contains duplicate agent ids')
 
 for (const agent of index.agents) {
   assert(!seen.has(agent.id), `duplicate agent id: ${agent.id}`)
@@ -31,9 +35,17 @@ for (const agent of index.agents) {
 
   const seedAgent = seed.agents.find((candidate) => candidate.id === agent.id)
   assert(seedAgent, `${agent.id} is missing from seeds/agents.json`)
+  const research = researchById.get(agent.id)
+  assert(research, `${agent.id} is missing from seeds/agent-research.json`)
+  assert(['verified', 'partial', 'ambiguous', 'unverified'].includes(research.status), `${agent.id} has invalid research status`)
+  assert(Array.isArray(research.sources) && research.sources.length > 0, `${agent.id} must have at least one research source`)
+  for (const source of research.sources) {
+    assert(/^https?:\/\//.test(source), `${agent.id} has an invalid research source URL`)
+  }
   const profile = {
     ...profileCatalog.defaults,
     ...(profileCatalog.profiles[agent.id] ?? {}),
+    ...(research.integration ?? {}),
   }
   assert(profile.packageClass, `${agent.id} has no resolved package class`)
   assert((profile.runtimeType ?? seedAgent.runtimeType) === agent.runtimeType, `${agent.id} runtimeType profile mismatch`)
@@ -53,6 +65,7 @@ for (const agent of index.agents) {
   const skillsPath = join(root, 'agents', agent.id, 'package', 'contributes', 'skills.json')
   const mcpPath = join(root, 'agents', agent.id, 'package', 'contributes', 'mcp.json')
   const aionUiPath = join(root, 'agents', agent.id, 'package', 'contributes', 'aionui.json')
+  const researchPath = join(root, 'agents', agent.id, 'package', 'contributes', 'research.json')
   const packagePath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'package.tgz')
   const shaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'sha256.txt')
   const sourceShaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'source.sha256')
@@ -73,6 +86,7 @@ for (const agent of index.agents) {
     [skillsPath, 'skill'],
     [mcpPath, 'MCP'],
     [aionUiPath, 'Aion UI'],
+    [researchPath, 'research'],
   ]) {
     assert(existsSync(path), `${agent.id} ${label} contribution is missing`)
   }
@@ -102,6 +116,11 @@ for (const agent of index.agents) {
     assert(typeof aionUi.extension === 'string', `${agent.id} verified Aion UI reference has no extension`)
     assert(existsSync(join(root, 'agents', agent.id, 'package', 'adapters', 'aionhub', aionUi.extension)), `${agent.id} AionHub adapter files are missing`)
   }
+
+  const packageResearch = readJson(researchPath)
+  assert(packageResearch.id === agent.id, `${agent.id} research id mismatch`)
+  assert(packageResearch.status === research.status, `${agent.id} research status mismatch`)
+  assert(packageResearch.sources.length > 0, `${agent.id} packaged research has no sources`)
 
   const expectedSha = readFileSync(shaPath, 'utf8').trim()
   const actualSha = sha256File(packagePath)

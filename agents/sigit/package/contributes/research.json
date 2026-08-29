@@ -1,0 +1,38 @@
+{
+  "id": "sigit",
+  "status": "partial",
+  "sources": [
+    "https://docs.sigit.si/"
+  ],
+  "integration": {
+    "entryCommand": "sigit",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [],
+    "commands": [
+      "help",
+      "models",
+      "resume"
+    ],
+    "source": "https://docs.sigit.si/",
+    "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "sessions",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "modes",
+      "skills",
+      "mcp"
+    ]
+  }
+}

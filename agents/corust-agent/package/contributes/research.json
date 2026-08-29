@@ -1,0 +1,30 @@
+{
+  "id": "corust-agent",
+  "status": "unverified",
+  "sources": [
+    "https://github.com/agentclientprotocol/registry"
+  ],
+  "integration": {
+    "entryCommand": "corust-agent-acp",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "adapter": "local-command",
+    "entryArgs": [],
+    "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
+  },
+  "capabilities": {
+    "runtime": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "models",
+      "modes",
+      "sessions",
+      "mcp",
+      "auth"
+    ]
+  }
+}

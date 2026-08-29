@@ -8,5 +8,9 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "unverified",
+  "sources": [
+    "https://github.com/agentclientprotocol/registry"
+  ]
 }

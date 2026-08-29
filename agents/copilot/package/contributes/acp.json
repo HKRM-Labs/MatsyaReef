@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "copilot",
+  "args": [
+    "--acp"
+  ],
+  "adapter": "local-command"
+}

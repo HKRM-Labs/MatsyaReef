@@ -23,7 +23,7 @@
     "protocol": "acp",
     "transport": "stdio",
     "entry": {
-      "command": "amp-acp",
+      "command": "amp",
       "args": []
     },
     "workingDirectory": "${workspace}"
@@ -32,14 +32,14 @@
     {
       "id": "amp-acp-command",
       "type": "externalCommand",
-      "command": "amp-acp",
+      "command": "amp",
       "alternatives": [
         "amp-acp",
         "amp"
       ],
       "required": true,
       "detect": {
-        "command": "amp-acp",
+        "command": "amp",
         "args": [
           "--version"
         ]
@@ -54,12 +54,12 @@
     "setupRequired": true,
     "confirmationRequired": true,
     "steps": [
-      "Check whether 'amp-acp' is available.",
+      "Check whether 'amp' is available.",
       "Install or enable Amp using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
     "skillsDirs": [],
-    "notes": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
+    "notes": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
   },
   "capabilities": {
     "streaming": true,
@@ -82,7 +82,7 @@
     ],
     "probes": [
       {
-        "command": "amp-acp",
+        "command": "amp",
         "args": [
           "--version"
         ],
@@ -93,7 +93,7 @@
   },
   "configuration": [],
   "healthCheck": {
-    "command": "amp-acp",
+    "command": "amp",
     "args": [
       "--version"
     ],
@@ -109,7 +109,43 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "adapter": "external-command",
-    "note": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
+    "adapter": "local-command",
+    "note": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
+  },
+  "research": {
+    "id": "amp-acp",
+    "status": "partial",
+    "sources": [
+      "https://ampcode.com/manual",
+      "https://github.com/sourcegraph/amp-examples-and-guides"
+    ],
+    "integration": {
+      "entryCommand": "amp",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "adapter": "local-command",
+      "entryArgs": [],
+      "notes": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "slashCommands",
+        "mcp"
+      ],
+      "runtime": [
+        "models",
+        "modes",
+        "skills",
+        "auth"
+      ]
+    },
+    "notes": "Keep installation user-guided until Amp publishes a stable, directly consumable local adapter contract."
   }
 }

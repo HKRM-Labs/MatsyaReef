@@ -4,10 +4,11 @@
   "name": "Kilo",
   "description": "Kilo Code open-source coding agent.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
   "transport": "stdio",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "open-source",
@@ -19,6 +20,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "7bfd574d71b17c0859a5b6f201d6b8142cbebf0596f2ed940f11549d568aa69b"
+    "sha256": "9ac1f80a183dfee50e4b7a66b4e3bfae42b61b47e5f4c6cbdbefa583da930f62"
   }
 }

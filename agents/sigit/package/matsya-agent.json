@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "siGit coding assistant CLI.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,8 +19,8 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
       "command": "sigit",
@@ -57,7 +57,8 @@
       "Install or enable siGit Code using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
   },
   "capabilities": {
     "streaming": true,
@@ -69,7 +70,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -107,6 +108,45 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://docs.sigit.si/",
+    "note": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
+  },
+  "research": {
+    "id": "sigit",
+    "status": "partial",
+    "sources": [
+      "https://docs.sigit.si/"
+    ],
+    "integration": {
+      "entryCommand": "sigit",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "source": "https://docs.sigit.si/",
+      "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "permissions",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ]
+    }
   }
 }

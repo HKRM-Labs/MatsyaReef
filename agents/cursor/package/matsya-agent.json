@@ -23,7 +23,7 @@
     "protocol": "stdio",
     "transport": "stdio",
     "entry": {
-      "command": "cursor",
+      "command": "cursor-agent",
       "args": []
     },
     "workingDirectory": "${workspace}"
@@ -32,13 +32,13 @@
     {
       "id": "cursor-command",
       "type": "externalCommand",
-      "command": "cursor",
+      "command": "cursor-agent",
       "alternatives": [
         "cursor"
       ],
       "required": true,
       "detect": {
-        "command": "cursor",
+        "command": "cursor-agent",
         "args": [
           "--version"
         ]
@@ -47,17 +47,30 @@
         "strategy": "user-guided",
         "instructions": "Install Cursor locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "cursor-installer",
+      "type": "externalInstaller",
+      "url": "https://cursor.com/install",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Cursor installer, then click Check Again in Matsya."
+      }
     }
   ],
   "setup": {
     "setupRequired": true,
     "confirmationRequired": true,
     "steps": [
-      "Check whether 'cursor' is available.",
+      "Check whether 'cursor-agent' is available.",
       "Install or enable Cursor using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".cursor/rules"
+    ],
+    "notes": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
   },
   "capabilities": {
     "streaming": true,
@@ -80,7 +93,7 @@
     ],
     "probes": [
       {
-        "command": "cursor",
+        "command": "cursor-agent",
         "args": [
           "--version"
         ],
@@ -91,7 +104,7 @@
   },
   "configuration": [],
   "healthCheck": {
-    "command": "cursor",
+    "command": "cursor-agent",
     "args": [
       "--version"
     ],
@@ -107,6 +120,65 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
+  },
+  "research": {
+    "id": "cursor",
+    "status": "verified",
+    "sources": [
+      "https://docs.cursor.com/en/cli/overview",
+      "https://docs.cursor.com/en/cli/reference/parameters",
+      "https://docs.cursor.com/en/cli/using"
+    ],
+    "integration": {
+      "entryCommand": "cursor-agent",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "installUrl": "https://cursor.com/install",
+      "commands": [
+        "help",
+        "mcp",
+        "login",
+        "logout",
+        "status",
+        "update",
+        "resume"
+      ],
+      "skillsDirs": [
+        ".cursor/rules"
+      ],
+      "notes": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "modes",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

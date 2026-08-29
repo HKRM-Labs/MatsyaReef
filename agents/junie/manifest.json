@@ -8,6 +8,7 @@
   "protocol": "stdio",
   "transport": "stdio",
   "packageClass": "external-cli",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "jetbrains",
@@ -19,6 +20,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "d3b56d10e39ff902e173e43b39946679b6bb57d65117e1daa95df23153185df4"
+    "sha256": "d2630fc97161e0e500ed8dd6383f2c328539b8aa3efb9ecbc41a9b5cf73b0b79"
   }
 }

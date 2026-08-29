@@ -8,6 +8,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const config = readJson(join(root, 'registry.config.json'))
 const seed = readJson(join(root, 'seeds', 'agents.json'))
 const profileCatalog = readJson(join(root, 'seeds', 'agent-profiles.json'))
+const researchCatalog = readJson(join(root, 'seeds', 'agent-research.json'))
+const researchById = new Map(researchCatalog.agents.map((record) => [record.id, record]))
 
 for (const agent of seed.agents) {
   generateAgent(agent)
@@ -20,10 +22,8 @@ const index = {
   updatedAt: seed.updatedAt,
   agents: seed.agents.map((agent) => {
     const version = agent.version ?? config.defaultVersion
-    const profile = {
-      ...profileCatalog.defaults,
-      ...(profileCatalog.profiles[agent.id] ?? {}),
-    }
+    const research = researchById.get(agent.id) ?? {}
+    const profile = resolveProfile(agent, research)
     const runtimeType = profile.runtimeType ?? agent.runtimeType
     const protocol = profile.protocol ?? (runtimeType === 'acp' ? 'acp' : runtimeType)
     const packagePath = join(root, 'agents', agent.id, 'versions', version, 'package.tgz')
@@ -37,6 +37,7 @@ const index = {
       protocol,
       transport: profile.transport ?? protocol,
       packageClass: profile.packageClass ?? 'external-cli',
+      researchStatus: research.status ?? 'unverified',
       tags: agent.tags ?? [],
       bundled: Boolean(agent.isBundled),
       installSizeBytes: statSync(packagePath).size,
@@ -57,10 +58,8 @@ function generateAgent(agent) {
   const contributesRoot = join(packageRoot, 'contributes')
   const versionRoot = join(agentRoot, 'versions', version)
   const sourceHashPath = join(versionRoot, 'source.sha256')
-  const profile = {
-    ...profileCatalog.defaults,
-    ...(profileCatalog.profiles[agent.id] ?? {}),
-  }
+  const research = researchById.get(agent.id) ?? {}
+  const profile = resolveProfile(agent, research)
 
   mkdirSync(contributesRoot, { recursive: true })
   mkdirSync(versionRoot, { recursive: true })
@@ -83,12 +82,12 @@ function generateAgent(agent) {
   }
 
   const dependencies = buildDependencies(agent, profile, primaryCommand, dependencyRequired)
-  const capabilityContract = buildCapabilities(agent, profile, runtimeType, protocol)
-  const modeContract = buildModes(agent, profile, protocol)
-  const modelContract = buildModels(agent, profile, protocol, primaryCommand)
-  const commandContract = buildCommands(agent, profile, protocol, primaryCommand)
-  const skillContract = buildSkills(agent, profile)
-  const mcpContract = buildMcp(agent, profile, protocol)
+  const capabilityContract = buildCapabilities(agent, profile, runtimeType, protocol, research)
+  const modeContract = buildModes(agent, profile, protocol, research)
+  const modelContract = buildModels(agent, profile, protocol, primaryCommand, research)
+  const commandContract = buildCommands(agent, profile, protocol, primaryCommand, research)
+  const skillContract = buildSkills(agent, profile, research)
+  const mcpContract = buildMcp(agent, profile, protocol, research)
   const discoveryContract = buildDiscovery(protocol, runtimeType, primaryCommand, profile)
   const healthCheck = runtimeType === 'builtin'
     ? { type: 'builtin', id: agent.id }
@@ -138,6 +137,7 @@ function generateAgent(agent) {
       adapter: profile.adapter,
       note: profile.notes ?? 'Runtime profile follows Matsya local agent behavior.',
     },
+    research: research,
   }
 
   const publicManifest = {
@@ -150,6 +150,7 @@ function generateAgent(agent) {
     protocol,
     transport,
     packageClass: profile.packageClass ?? 'external-cli',
+    researchStatus: research.status ?? 'unverified',
     tags: agent.tags ?? [],
     bundled: Boolean(agent.isBundled),
     executables: agent.executables ?? [],
@@ -170,6 +171,7 @@ function generateAgent(agent) {
   writeJson(join(contributesRoot, 'skills.json'), skillContract)
   writeJson(join(contributesRoot, 'mcp.json'), mcpContract)
   writeJson(join(contributesRoot, 'discovery.json'), discoveryContract)
+  writeJson(join(contributesRoot, 'research.json'), research)
   writeJson(join(contributesRoot, 'aionui.json'), {
     source: 'Aion UI / AionHub reference',
     verified: Boolean(profile.aionHubExtension),
@@ -183,12 +185,17 @@ function generateAgent(agent) {
       mcp: 'initialize.agentCapabilities.mcpCapabilities',
       skills: 'native_skills_dirs plus Matsya skill discovery',
     },
+    researchStatus: research.status ?? 'unverified',
+    sources: research.sources ?? [],
   })
   writeJson(join(contributesRoot, 'setup.json'), {
     ...buildSetup(agent, profile, primaryCommand, dependencyRequired),
   })
   writeJson(join(contributesRoot, 'health.json'), healthCheck)
   writeJson(join(contributesRoot, 'permissions.json'), manifest.permissions)
+  for (const optionalFile of ['acp.json', 'sidecar.json', 'http.json']) {
+    rmSync(join(contributesRoot, optionalFile), { force: true })
+  }
   if (protocol === 'acp') {
     writeJson(join(contributesRoot, 'acp.json'), {
       protocol: 'acp',
@@ -255,17 +262,21 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
   }]
 
   if (profile.managedPackages?.length) {
+    const manager = profile.managedPackageManager ?? 'bun'
+    const packages = profile.managedPackages.join(' ')
     dependencies.push({
       id: `${agent.id}-managed-package`,
       type: 'managedPackage',
-      manager: 'bun',
+      manager,
       scope: 'agent-local',
       packages: profile.managedPackages,
       required: true,
       install: {
         strategy: 'agent-local',
         workingDirectory: '${agentStorage}',
-        command: 'bun install --cwd ${agentStorage} --no-save',
+        command: manager === 'npm'
+          ? `npm install --prefix \${agentStorage} --no-save ${packages}`
+          : `bun add --cwd \${agentStorage} --no-save ${packages}`,
       },
     })
   }
@@ -292,6 +303,16 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
     })
   }
 
+  if (profile.installCommands?.length) {
+    dependencies.push({
+      id: `${agent.id}-install-commands`,
+      type: 'installCommands',
+      required: true,
+      commands: profile.installCommands,
+      execution: 'user-guided',
+    })
+  }
+
   return dependencies
 }
 
@@ -313,14 +334,12 @@ function status(supported, source, note) {
   return { supported, source, ...(note ? { note } : {}) }
 }
 
-function buildCapabilities(agent, profile, runtimeType, protocol) {
+function buildCapabilities(agent, profile, runtimeType, protocol, research) {
   const builtin = runtimeType === 'builtin'
   const acp = protocol === 'acp'
   const declared = builtin || acp
   const unknown = status('unknown', 'runtime', 'The local agent must confirm this capability.')
-  return {
-    schemaVersion: '1.0.0',
-    fields: {
+  const fields = {
       streaming: status(declared ? true : 'unknown', acp ? 'protocol' : builtin ? 'matsya' : 'runtime'),
       tools: status(declared ? true : 'unknown', acp ? 'protocol' : builtin ? 'matsya' : 'runtime'),
       fileEditing: status(declared ? true : 'unknown', acp ? 'protocol' : 'runtime'),
@@ -343,15 +362,29 @@ function buildCapabilities(agent, profile, runtimeType, protocol) {
       plugins: status('unknown', 'runtime'),
       contextUsage: status(acp ? 'runtime' : 'unknown', 'runtime'),
       auth: status(acp ? 'runtime' : 'unknown', 'runtime'),
-    },
+  }
+
+  for (const field of research.capabilities?.confirmed ?? []) {
+    if (fields[field]) fields[field] = status(true, 'research')
+  }
+  for (const field of research.capabilities?.runtime ?? []) {
+    if (fields[field]) fields[field] = status('runtime', 'research')
+  }
+  for (const field of research.capabilities?.unsupported ?? []) {
+    if (fields[field]) fields[field] = status(false, 'research')
+  }
+
+  return {
+    schemaVersion: '1.0.0',
+    fields,
     precedence: ['runtime', 'manifest', 'protocol', 'unknown'],
   }
 }
 
-function buildModes(agent, profile, protocol) {
+function buildModes(agent, profile, protocol, research) {
   return {
     schemaVersion: '1.0.0',
-    declared: profile.modes ?? [],
+    declared: profile.modes ?? research.modes ?? [],
     current: null,
     canSwitch: protocol === 'acp' ? 'runtime' : 'unknown',
     discovery: protocol === 'acp'
@@ -361,10 +394,10 @@ function buildModes(agent, profile, protocol) {
   }
 }
 
-function buildModels(agent, profile, protocol, primaryCommand) {
+function buildModels(agent, profile, protocol, primaryCommand, research) {
   return {
     schemaVersion: '1.0.0',
-    declared: profile.models ?? [],
+    declared: profile.models ?? research.models ?? [],
     current: null,
     canSwitch: protocol === 'acp' ? 'runtime' : 'unknown',
     providers: 'runtime',
@@ -376,11 +409,11 @@ function buildModels(agent, profile, protocol, primaryCommand) {
   }
 }
 
-function buildCommands(agent, profile, protocol, primaryCommand) {
+function buildCommands(agent, profile, protocol, primaryCommand, research) {
   return {
     schemaVersion: '1.0.0',
     prefix: '/',
-    declared: profile.commands ?? [],
+    declared: profile.commands ?? research.commands ?? [],
     discovery: protocol === 'acp'
       ? [{ method: 'initialize/session', field: 'available_commands' }, { method: 'notification', field: 'available_commands_update' }]
       : [{ method: 'command', command: primaryCommand, args: ['--help'], parser: 'declared-cli-help' }],
@@ -389,26 +422,26 @@ function buildCommands(agent, profile, protocol, primaryCommand) {
   }
 }
 
-function buildSkills(agent, profile) {
+function buildSkills(agent, profile, research) {
   return {
     schemaVersion: '1.0.0',
-    support: profile.skillsDirs?.length ? 'declared' : 'unknown',
+    support: research.skills?.support ?? (profile.skillsDirs?.length ? 'declared' : 'unknown'),
     nativeDirectories: profile.skillsDirs ?? [],
     discovery: 'workspace-and-user-config',
-    reload: 'unknown',
+    reload: research.skills?.reload ?? 'unknown',
     fallback: 'matsya-prompt-injection',
     pathSafety: 'resolve-and-restrict-to-skill-root',
   }
 }
 
-function buildMcp(agent, profile, protocol) {
+function buildMcp(agent, profile, protocol, research) {
   return {
     schemaVersion: '1.0.0',
-    support: protocol === 'acp' ? 'runtime' : 'unknown',
+    support: research.mcp?.support ?? (protocol === 'acp' ? 'runtime' : 'unknown'),
     transports: {
-      stdio: protocol === 'acp' ? 'runtime' : 'unknown',
-      http: protocol === 'acp' ? 'runtime' : 'unknown',
-      sse: protocol === 'acp' ? 'runtime' : 'unknown',
+      stdio: research.mcp?.transports?.stdio ?? (protocol === 'acp' ? 'runtime' : 'unknown'),
+      http: research.mcp?.transports?.http ?? (protocol === 'acp' ? 'runtime' : 'unknown'),
+      sse: research.mcp?.transports?.sse ?? (protocol === 'acp' ? 'runtime' : 'unknown'),
     },
     discovery: protocol === 'acp'
       ? [{ method: 'initialize', field: 'agentCapabilities.mcpCapabilities' }]
@@ -438,6 +471,14 @@ function buildDiscovery(protocol, runtimeType, primaryCommand, profile) {
 
 function packageReadme(agent, primaryCommand) {
   return `# ${agent.name}\n\nThis is the Matsya Reef integration package for ${agent.name}.\n\nIt is designed for local execution inside Matsya. Matsya installs this package on demand, checks dependencies, and starts the local runtime when the user runs the agent.\n\nPrimary command: \`${primaryCommand}\`\nSee \`matsya-agent.json\` and \`contributes/\` for the complete runtime, ACP, sidecar, dependency, setup, health, and permission contract.\n`
+}
+
+function resolveProfile(agent, research) {
+  return {
+    ...profileCatalog.defaults,
+    ...(profileCatalog.profiles[agent.id] ?? {}),
+    ...(research.integration ?? {}),
+  }
 }
 
 function iconSvg(name) {

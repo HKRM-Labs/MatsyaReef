@@ -1,0 +1,48 @@
+{
+  "id": "openclaw",
+  "status": "partial",
+  "sources": [
+    "https://docs.openclaw.ai/cli/agent",
+    "https://docs.openclaw.ai/cli"
+  ],
+  "integration": {
+    "entryCommand": "openclaw",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [
+      "agent",
+      "exec",
+      "--local"
+    ],
+    "commands": [
+      "agent",
+      "config",
+      "mcp",
+      "sessions",
+      "skills"
+    ],
+    "skillsDirs": [
+      ".openclaw/skills"
+    ],
+    "notes": "OpenClaw is an agent coordinator with gateway/session concepts. Matsya explicitly selects the documented local embedded path and does not provision a gateway."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "sessions",
+      "skills",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "mcp"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  }
+}

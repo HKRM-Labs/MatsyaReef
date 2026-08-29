@@ -6,5 +6,6 @@
     "Install or enable Hermes using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [],
+  "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
 }

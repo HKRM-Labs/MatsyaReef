@@ -1,0 +1,48 @@
+{
+  "id": "pi",
+  "status": "partial",
+  "sources": [
+    "https://pi.dev/docs/latest",
+    "https://pi.dev/docs/latest/rpc"
+  ],
+  "integration": {
+    "entryCommand": "pi",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "managedPackages": [
+      "@earendil-works/pi-coding-agent"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "resume"
+    ],
+    "skillsDirs": [
+      ".pi/skills"
+    ],
+    "source": "https://pi.dev/docs/latest",
+    "notes": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "sessions",
+      "resumeSessions",
+      "skills",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "mcp",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  }
+}

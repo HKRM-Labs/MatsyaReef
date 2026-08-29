@@ -1,0 +1,54 @@
+{
+  "id": "antigravity",
+  "status": "verified",
+  "sources": [
+    "https://www.antigravity.google/docs/cli/using",
+    "https://www.antigravity.google/docs/cli/headless/",
+    "https://antigravity.google/docs/cli-getting-started"
+  ],
+  "integration": {
+    "entryCommand": "agy",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installUrl": "https://antigravity.google/cli/install.ps1",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "commands": [
+      "config",
+      "settings",
+      "permissions",
+      "rewind",
+      "undo",
+      "fork",
+      "clear",
+      "resume"
+    ],
+    "modes": [
+      "plan"
+    ],
+    "notes": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modeSwitching",
+      "slashCommands",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "skills",
+      "mcp"
+    ]
+  }
+}

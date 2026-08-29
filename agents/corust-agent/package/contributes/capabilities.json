@@ -2,24 +2,24 @@
   "schemaVersion": "1.0.0",
   "fields": {
     "streaming": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "tools": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "fileEditing": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "terminal": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "permissions": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "promptImage": {
       "supported": "unknown",
@@ -49,8 +49,8 @@
       "source": "protocol"
     },
     "sessions": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "resumeSessions": {
       "supported": "runtime",
@@ -78,7 +78,7 @@
     },
     "mcp": {
       "supported": "runtime",
-      "source": "protocol"
+      "source": "research"
     },
     "plugins": {
       "supported": "unknown",
@@ -90,7 +90,7 @@
     },
     "auth": {
       "supported": "runtime",
-      "source": "runtime"
+      "source": "research"
     }
   },
   "precedence": [

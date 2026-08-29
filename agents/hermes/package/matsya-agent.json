@@ -47,6 +47,15 @@
         "strategy": "user-guided",
         "instructions": "Install Hermes locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "hermes-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "uv tool install hermes-agent"
+      ],
+      "execution": "user-guided"
     }
   ],
   "setup": {
@@ -57,7 +66,8 @@
       "Install or enable Hermes using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +117,51 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
+  },
+  "research": {
+    "id": "hermes",
+    "status": "partial",
+    "sources": [
+      "https://hermes-agent.nousresearch.com/docs/",
+      "https://github.com/nousresearch/hermes-agent"
+    ],
+    "integration": {
+      "entryCommand": "hermes",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "commands": [
+        "help",
+        "profile",
+        "resume"
+      ],
+      "modes": [
+        "interactive",
+        "yolo"
+      ],
+      "installCommands": [
+        "uv tool install hermes-agent"
+      ],
+      "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ]
+    }
   }
 }

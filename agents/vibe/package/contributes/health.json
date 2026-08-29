@@ -1,5 +1,5 @@
 {
-  "command": "vibe",
+  "command": "vibe-acp",
   "args": [
     "--version"
   ],

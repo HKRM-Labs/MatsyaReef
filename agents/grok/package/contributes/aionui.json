@@ -1,11 +1,17 @@
 {
   "source": "Aion UI / AionHub reference",
   "verified": false,
+  "reference": "https://docs.x.ai/build/overview",
   "mapping": {
     "models": "session/new.available_models or config_options",
     "modes": "session/new.available_modes or config_options",
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "verified",
+  "sources": [
+    "https://docs.x.ai/build/overview",
+    "https://docs.x.ai/build/cli/reference"
+  ]
 }

@@ -1,15 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "support": "runtime",
+  "support": "unknown",
   "transports": {
-    "stdio": "runtime",
-    "http": "runtime",
-    "sse": "runtime"
+    "stdio": "unknown",
+    "http": "unknown",
+    "sse": "unknown"
   },
   "discovery": [
     {
-      "method": "initialize",
-      "field": "agentCapabilities.mcpCapabilities"
+      "method": "manifest",
+      "field": "declared-mcp-config",
+      "optional": true
     }
   ],
   "configuration": {

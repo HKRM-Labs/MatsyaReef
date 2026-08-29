@@ -1,0 +1,73 @@
+{
+  "id": "claude-code",
+  "status": "verified",
+  "sources": [
+    "https://docs.anthropic.com/en/docs/claude-code/cli-usage",
+    "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"
+  ],
+  "integration": {
+    "protocol": "acp",
+    "transport": "stdio",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryCommand": "bunx",
+    "entryArgs": [
+      "@agentclientprotocol/claude-agent-acp"
+    ],
+    "managedPackages": [
+      "@anthropic-ai/claude-code",
+      "@agentclientprotocol/claude-agent-acp"
+    ],
+    "sidecar": null,
+    "aionHubExtension": "aionext-claude",
+    "adapter": "aionext-claude",
+    "skillsDirs": [
+      ".claude/skills"
+    ],
+    "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "slashCommands",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "modes",
+      "planUpdates",
+      "diffPreviews",
+      "cancellation"
+    ]
+  },
+  "commands": [
+    "help",
+    "clear",
+    "compact",
+    "config",
+    "mcp",
+    "memory",
+    "permissions",
+    "resume"
+  ],
+  "skills": {
+    "support": "declared",
+    "reload": "runtime"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

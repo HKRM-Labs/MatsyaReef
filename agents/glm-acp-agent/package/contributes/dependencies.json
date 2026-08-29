@@ -18,6 +18,21 @@
         "strategy": "user-guided",
         "instructions": "Install GLM Agent locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "glm-acp-agent-managed-package",
+      "type": "managedPackage",
+      "manager": "npm",
+      "scope": "agent-local",
+      "packages": [
+        "glm-acp-agent"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "npm install --prefix ${agentStorage} --no-save glm-acp-agent"
+      }
     }
   ]
 }

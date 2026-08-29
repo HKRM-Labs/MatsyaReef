@@ -7,5 +7,9 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "partial",
+  "sources": [
+    "https://cli.devin.ai/reference/commands"
+  ]
 }

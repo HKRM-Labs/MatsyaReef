@@ -2,9 +2,12 @@
   "setupRequired": true,
   "confirmationRequired": true,
   "steps": [
-    "Check whether 'vibe' is available.",
+    "Check whether 'vibe-acp' is available.",
     "Install or enable Vibe using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".vibe/skills"
+  ],
+  "notes": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
 }

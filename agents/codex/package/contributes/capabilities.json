@@ -3,33 +3,31 @@
   "fields": {
     "streaming": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "tools": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "fileEditing": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "terminal": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "permissions": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "promptImage": {
-      "supported": "unknown",
-      "source": "runtime",
-      "note": "The local agent must confirm this capability."
+      "supported": true,
+      "source": "research"
     },
     "promptAudio": {
-      "supported": "unknown",
-      "source": "runtime",
-      "note": "The local agent must confirm this capability."
+      "supported": true,
+      "source": "research"
     },
     "embeddedContext": {
       "supported": "unknown",
@@ -37,24 +35,24 @@
       "note": "The local agent must confirm this capability."
     },
     "planUpdates": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "diffPreviews": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "cancellation": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "sessions": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "resumeSessions": {
-      "supported": "runtime",
-      "source": "protocol"
+      "supported": true,
+      "source": "research"
     },
     "modelSwitching": {
       "supported": "runtime",
@@ -70,15 +68,15 @@
     },
     "slashCommands": {
       "supported": "runtime",
-      "source": "runtime"
+      "source": "research"
     },
     "skills": {
-      "supported": "declared",
-      "source": "manifest"
+      "supported": true,
+      "source": "research"
     },
     "mcp": {
-      "supported": "runtime",
-      "source": "protocol"
+      "supported": true,
+      "source": "research"
     },
     "plugins": {
       "supported": "unknown",
@@ -89,8 +87,8 @@
       "source": "runtime"
     },
     "auth": {
-      "supported": "runtime",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     }
   },
   "precedence": [

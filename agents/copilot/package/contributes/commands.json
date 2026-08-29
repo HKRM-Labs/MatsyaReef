@@ -1,15 +1,24 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "help",
+    "clear",
+    "context",
+    "mcp",
+    "model",
+    "plugin",
+    "resume",
+    "usage"
+  ],
   "discovery": [
     {
-      "method": "command",
-      "command": "copilot",
-      "args": [
-        "--help"
-      ],
-      "parser": "declared-cli-help"
+      "method": "initialize/session",
+      "field": "available_commands"
+    },
+    {
+      "method": "notification",
+      "field": "available_commands_update"
     }
   ],
   "localDirectories": [],

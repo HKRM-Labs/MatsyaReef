@@ -1,0 +1,48 @@
+{
+  "id": "glm-acp-agent",
+  "status": "verified",
+  "sources": [
+    "https://www.npmjs.com/package/glm-acp-agent",
+    "https://github.com/stefandevo/glm-acp-agent"
+  ],
+  "integration": {
+    "entryCommand": "glm-acp-agent",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [],
+    "managedPackages": [
+      "glm-acp-agent"
+    ],
+    "managedPackageManager": "npm",
+    "source": "https://github.com/stefandevo/glm-acp-agent"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "modelSwitching",
+      "modeSwitching",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "slashCommands",
+      "skills"
+    ]
+  },
+  "mcp": {
+    "support": "runtime",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  },
+  "notes": "Requires a Z.AI credential and exposes ACP initialization, authentication, sessions, model/mode selection, streaming, and tool updates."
+}

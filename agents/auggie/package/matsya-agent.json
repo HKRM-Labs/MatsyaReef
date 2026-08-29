@@ -62,7 +62,7 @@
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun install --cwd ${agentStorage} --no-save"
+        "command": "bun add --cwd ${agentStorage} --no-save @augmentcode/auggie"
       }
     }
   ],
@@ -127,5 +127,60 @@
     "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie",
     "adapter": "aionext-auggie",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "auggie",
+    "status": "verified",
+    "sources": [
+      "https://docs.augmentcode.com/cli/reference",
+      "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie"
+    ],
+    "integration": {
+      "entryCommand": "auggie",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@augmentcode/auggie"
+      ],
+      "aionHubExtension": "aionext-auggie",
+      "adapter": "aionext-auggie",
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "planUpdates",
+        "diffPreviews",
+        "cancellation",
+        "sessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "modes",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "runtime"
+    },
+    "mcp": {
+      "support": "runtime",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

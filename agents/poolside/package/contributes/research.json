@@ -1,0 +1,47 @@
+{
+  "id": "poolside",
+  "status": "verified",
+  "sources": [
+    "https://docs.poolside.ai/cli/pool",
+    "https://github.com/poolsideai/pool"
+  ],
+  "integration": {
+    "entryCommand": "pool",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "acp"
+    ],
+    "commands": [
+      "help",
+      "exec",
+      "resume"
+    ],
+    "modes": [
+      "interactive",
+      "headless"
+    ],
+    "source": "https://docs.poolside.ai/cli/pool",
+    "notes": "The official CLI documents pool, pool exec, pool acp, working directory, model, mode, and resume flags."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "modes",
+      "skills",
+      "mcp",
+      "slashCommands"
+    ]
+  }
+}

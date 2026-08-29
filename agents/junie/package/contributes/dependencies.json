@@ -18,6 +18,16 @@
         "strategy": "user-guided",
         "instructions": "Install Junie locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "junie-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://junie.jetbrains.com/install.ps1 | iex",
+        "curl -fsSL https://junie.jetbrains.com/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

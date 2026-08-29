@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Compass AI Nova coding agent.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,8 +19,8 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
       "command": "nova",
@@ -47,6 +47,21 @@
         "strategy": "user-guided",
         "instructions": "Install Nova locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "nova-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@compass-ai/nova"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save @compass-ai/nova"
+      }
     }
   ],
   "setup": {
@@ -57,7 +72,8 @@
       "Install or enable Nova using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
   },
   "capabilities": {
     "streaming": true,
@@ -69,7 +85,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -107,6 +123,50 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://github.com/Compass-Agentic-Platform/nova",
+    "note": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
+  },
+  "research": {
+    "id": "nova",
+    "status": "verified",
+    "sources": [
+      "https://github.com/Compass-Agentic-Platform/nova",
+      "https://github.com/agentclientprotocol/registry"
+    ],
+    "integration": {
+      "entryCommand": "nova",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [],
+      "managedPackages": [
+        "@compass-ai/nova"
+      ],
+      "commands": [
+        "setup",
+        "help",
+        "resume"
+      ],
+      "source": "https://github.com/Compass-Agentic-Platform/nova",
+      "notes": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "modes",
+        "skills",
+        "mcp",
+        "slashCommands"
+      ]
+    }
   }
 }

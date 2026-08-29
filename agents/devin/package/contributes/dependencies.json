@@ -18,6 +18,16 @@
         "strategy": "user-guided",
         "instructions": "Install Devin locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "devin-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://static.devin.ai/cli/setup.ps1 | iex",
+        "curl -fsSL https://cli.devin.ai/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

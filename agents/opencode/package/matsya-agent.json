@@ -64,7 +64,7 @@
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun install --cwd ${agentStorage} --no-save"
+        "command": "bun add --cwd ${agentStorage} --no-save opencode-ai"
       }
     }
   ],
@@ -129,5 +129,56 @@
     "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode",
     "adapter": "aionext-opencode",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "opencode",
+    "status": "verified",
+    "sources": [
+      "https://thdxr.dev.opencode.ai/docs/cli/",
+      "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"
+    ],
+    "integration": {
+      "entryCommand": "opencode",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [
+        "opencode-ai"
+      ],
+      "aionHubExtension": "aionext-opencode",
+      "adapter": "aionext-opencode",
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "skills",
+        "slashCommands"
+      ]
+    },
+    "mcp": {
+      "support": "runtime",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

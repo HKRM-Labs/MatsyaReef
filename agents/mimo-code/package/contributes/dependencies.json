@@ -18,6 +18,21 @@
         "strategy": "user-guided",
         "instructions": "Install MiMo Code locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "mimo-code-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@mimo-ai/cli"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save @mimo-ai/cli"
+      }
     }
   ]
 }

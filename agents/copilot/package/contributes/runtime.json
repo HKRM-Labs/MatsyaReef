@@ -1,10 +1,12 @@
 {
-  "type": "stdio",
-  "protocol": "stdio",
+  "type": "acp",
+  "protocol": "acp",
   "transport": "stdio",
   "entry": {
     "command": "copilot",
-    "args": []
+    "args": [
+      "--acp"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

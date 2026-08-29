@@ -1,6 +1,7 @@
 {
   "source": "Aion UI / AionHub reference",
   "verified": false,
+  "reference": "https://pi.dev/docs/latest",
   "adapter": "local-command",
   "mapping": {
     "models": "session/new.available_models or config_options",
@@ -8,5 +9,10 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "partial",
+  "sources": [
+    "https://pi.dev/docs/latest",
+    "https://pi.dev/docs/latest/rpc"
+  ]
 }

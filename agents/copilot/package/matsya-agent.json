@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "GitHub Copilot CLI agent.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,12 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
       "command": "copilot",
-      "args": []
+      "args": [
+        "--acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -48,6 +50,21 @@
         "strategy": "user-guided",
         "instructions": "Install Copilot locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "copilot-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@github/copilot"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save @github/copilot"
+      }
     }
   ],
   "setup": {
@@ -58,7 +75,9 @@
       "Install or enable Copilot using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".github/skills"
+    ]
   },
   "capabilities": {
     "streaming": true,
@@ -70,7 +89,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -108,6 +127,73 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
+    "reference": "https://github.com/github/copilot-cli",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "copilot",
+    "status": "verified",
+    "sources": [
+      "https://docs.github.com/en/copilot/get-started/cli-quickstart",
+      "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"
+    ],
+    "integration": {
+      "entryCommand": "copilot",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@github/copilot"
+      ],
+      "commands": [
+        "help",
+        "clear",
+        "context",
+        "mcp",
+        "model",
+        "plugin",
+        "resume",
+        "usage"
+      ],
+      "skillsDirs": [
+        ".github/skills"
+      ],
+      "source": "https://github.com/github/copilot-cli"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "modes",
+        "planUpdates"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

@@ -2,10 +2,10 @@
   "setupRequired": true,
   "confirmationRequired": true,
   "steps": [
-    "Check whether 'amp-acp' is available.",
+    "Check whether 'amp' is available.",
     "Install or enable Amp using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
   "skillsDirs": [],
-  "notes": "Uses the locally installed Amp ACP command. Verify the command's current ACP arguments before publishing a managed installer."
+  "notes": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
 }

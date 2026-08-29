@@ -1,7 +1,16 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "config",
+    "settings",
+    "permissions",
+    "rewind",
+    "undo",
+    "fork",
+    "clear",
+    "resume"
+  ],
   "discovery": [
     {
       "method": "command",

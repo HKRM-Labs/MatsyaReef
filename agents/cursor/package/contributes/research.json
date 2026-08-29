@@ -1,0 +1,59 @@
+{
+  "id": "cursor",
+  "status": "verified",
+  "sources": [
+    "https://docs.cursor.com/en/cli/overview",
+    "https://docs.cursor.com/en/cli/reference/parameters",
+    "https://docs.cursor.com/en/cli/using"
+  ],
+  "integration": {
+    "entryCommand": "cursor-agent",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installUrl": "https://cursor.com/install",
+    "commands": [
+      "help",
+      "mcp",
+      "login",
+      "logout",
+      "status",
+      "update",
+      "resume"
+    ],
+    "skillsDirs": [
+      ".cursor/rules"
+    ],
+    "notes": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "modes",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

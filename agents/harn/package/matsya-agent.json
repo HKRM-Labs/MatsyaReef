@@ -57,7 +57,8 @@
       "Install or enable Harn using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +108,34 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
+  },
+  "research": {
+    "id": "harn",
+    "status": "ambiguous",
+    "sources": [
+      "https://github.com/burin-labs/harn",
+      "https://github.com/agentclientprotocol/registry"
+    ],
+    "integration": {
+      "entryCommand": "harn",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
+    },
+    "capabilities": {
+      "runtime": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "models",
+        "modes",
+        "sessions",
+        "mcp",
+        "skills"
+      ]
+    }
   }
 }

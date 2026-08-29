@@ -18,6 +18,15 @@
         "strategy": "user-guided",
         "instructions": "Install DeepAgents locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "deepagents-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "uv tool install deepagents-cli"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

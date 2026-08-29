@@ -4,10 +4,11 @@
   "name": "omp",
   "description": "Oh-My-Pi coding agent CLI.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
   "transport": "stdio",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "cli"
@@ -18,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "9b8d5d5c35c52d030a8da78f2094c4e0fc9e1a773431c076fe481d321251356c"
+    "sha256": "b411c72d457950250fbf4158a34443b2a1bede148a9869133170417e3d21c176"
   }
 }

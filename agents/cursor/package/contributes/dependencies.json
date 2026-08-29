@@ -3,13 +3,13 @@
     {
       "id": "cursor-command",
       "type": "externalCommand",
-      "command": "cursor",
+      "command": "cursor-agent",
       "alternatives": [
         "cursor"
       ],
       "required": true,
       "detect": {
-        "command": "cursor",
+        "command": "cursor-agent",
         "args": [
           "--version"
         ]
@@ -17,6 +17,16 @@
       "install": {
         "strategy": "user-guided",
         "instructions": "Install Cursor locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "cursor-installer",
+      "type": "externalInstaller",
+      "url": "https://cursor.com/install",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Cursor installer, then click Check Again in Matsya."
       }
     }
   ]

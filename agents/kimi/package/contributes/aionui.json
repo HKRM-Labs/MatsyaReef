@@ -1,7 +1,7 @@
 {
   "source": "Aion UI / AionHub reference",
   "verified": false,
-  "reference": "https://github.com/iOfficeAI/AionHub/tree/main/pending/aionext-kimi",
+  "reference": "https://www.kimi.com/code/docs/en/",
   "adapter": "aionext-kimi",
   "mapping": {
     "models": "session/new.available_models or config_options",
@@ -9,5 +9,11 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "verified",
+  "sources": [
+    "https://www.kimi.com/code/docs/en/",
+    "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command",
+    "https://github.com/MoonshotAI/kimi-cli"
+  ]
 }

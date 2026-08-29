@@ -12,7 +12,7 @@
   ],
   "probes": [
     {
-      "command": "amp-acp",
+      "command": "amp",
       "args": [
         "--version"
       ],

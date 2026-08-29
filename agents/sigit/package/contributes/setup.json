@@ -6,5 +6,6 @@
     "Install or enable siGit Code using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [],
+  "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
 }

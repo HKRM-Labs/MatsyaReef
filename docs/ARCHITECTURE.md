@@ -57,6 +57,8 @@ The package also exposes contribution files for the runtime manager:
 - `contributes/mcp.json` describes MCP transport and configuration discovery.
 - `contributes/aionui.json` maps the contract to the Aion UI/AionHub reference
   behavior.
+- `contributes/research.json` carries the per-agent source URLs, verification
+  status, local install/runtime evidence, and known capability boundaries.
 - `contributes/acp.json` is present for ACP transports.
 - `contributes/sidecar.json` is present for locally managed sidecars.
 - `contributes/http.json` is present for locally managed HTTP runtimes.
@@ -85,6 +87,12 @@ backend.
 
 ## Profile Sources
 
-`seeds/agents.json` is the 41-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the runtime-specific contract. The seven AionHub extension profiles currently available in the checked-out AionHub repository retain their reference adapter and installer package information; the remaining agents use Matsya's existing local executable detection and execution behavior until an official managed installer is added.
+`seeds/agents.json` is the 41-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the stable runtime defaults. `seeds/agent-research.json` is the evidence layer that overrides those defaults when official documentation or source confirms a more precise command, protocol, installer, skill location, model/mode behavior, or MCP transport. The seven AionHub extension profiles currently available in the checked-out AionHub repository retain their reference adapter and installer package information; the remaining agents use their documented local executable contract, or an explicit manual/unknown state when evidence is incomplete.
+
+Research status is intentionally part of the public manifest. Matsya should
+show a verified integration as ready for its declared setup flow, while
+partial, ambiguous, and unverified entries should expose only the controls
+that are actually known and require manual confirmation for the rest. This
+prevents a catalog name from becoming a false promise of launchability.
 
 This distinction is deliberate. A registry package can be downloaded dynamically without claiming ownership of, or redistributing, an upstream agent product.

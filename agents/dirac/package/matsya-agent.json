@@ -47,6 +47,21 @@
         "strategy": "user-guided",
         "instructions": "Install Dirac locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "dirac-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "dirac-cli"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save dirac-cli"
+      }
     }
   ],
   "setup": {
@@ -57,7 +72,8 @@
       "Install or enable Dirac using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +123,55 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
+  },
+  "research": {
+    "id": "dirac",
+    "status": "partial",
+    "sources": [
+      "https://dirac.run/docs/cli",
+      "https://github.com/agentclientprotocol/registry"
+    ],
+    "integration": {
+      "entryCommand": "dirac",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "managedPackages": [
+        "dirac-cli"
+      ],
+      "entryArgs": [],
+      "commands": [
+        "help",
+        "plan",
+        "act",
+        "yolo",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "act",
+        "yolo"
+      ],
+      "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "modeSwitching",
+        "slashCommands",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "sessions",
+        "mcp",
+        "skills"
+      ]
+    }
   }
 }

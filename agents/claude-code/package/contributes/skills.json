@@ -5,7 +5,7 @@
     ".claude/skills"
   ],
   "discovery": "workspace-and-user-config",
-  "reload": "unknown",
+  "reload": "runtime",
   "fallback": "matsya-prompt-injection",
   "pathSafety": "resolve-and-restrict-to-skill-root"
 }

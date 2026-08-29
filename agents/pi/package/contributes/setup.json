@@ -6,6 +6,8 @@
     "Install or enable Pi using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": [],
-  "notes": "Requires the locally installed pi ACP-compatible command."
+  "skillsDirs": [
+    ".pi/skills"
+  ],
+  "notes": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."
 }

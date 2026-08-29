@@ -4,7 +4,9 @@
   "transport": "stdio",
   "entry": {
     "command": "cortex",
-    "args": []
+    "args": [
+      "code"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

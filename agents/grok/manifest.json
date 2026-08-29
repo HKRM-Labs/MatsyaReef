@@ -4,10 +4,11 @@
   "name": "Grok Build",
   "description": "xAI's Grok coding agent.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
   "transport": "stdio",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "cli"
@@ -18,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "56be37e4abd9f0fa7675285ea5d2e50cac28acb7638dcd3cf9162c3eb2acc3c7"
+    "sha256": "2e46bbed07ab4545ca97c15e24bec435de50420f9656edf4dff4afc663f14fcd"
   }
 }

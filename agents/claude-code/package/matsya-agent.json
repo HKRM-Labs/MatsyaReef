@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "Anthropic's official CLI agent for coding and tasks.",
-  "packageClass": "sidecar-adapter",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,12 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "sidecar",
-    "protocol": "websocket",
-    "transport": "websocket",
+    "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
     "entry": {
-      "command": "claude",
-      "args": []
+      "command": "bunx",
+      "args": [
+        "@agentclientprotocol/claude-agent-acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -32,13 +34,13 @@
     {
       "id": "claude-code-command",
       "type": "externalCommand",
-      "command": "claude",
+      "command": "bunx",
       "alternatives": [
         "claude"
       ],
       "required": true,
       "detect": {
-        "command": "claude",
+        "command": "bunx",
         "args": [
           "--version"
         ]
@@ -61,7 +63,7 @@
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun install --cwd ${agentStorage} --no-save"
+        "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code @agentclientprotocol/claude-agent-acp"
       }
     }
   ],
@@ -69,7 +71,7 @@
     "setupRequired": true,
     "confirmationRequired": true,
     "steps": [
-      "Check whether 'claude' is available.",
+      "Check whether 'bunx' is available.",
       "Install or enable Claude Code using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
@@ -87,7 +89,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -98,7 +100,7 @@
     ],
     "probes": [
       {
-        "command": "claude",
+        "command": "bunx",
         "args": [
           "--version"
         ],
@@ -109,7 +111,7 @@
   },
   "configuration": [],
   "healthCheck": {
-    "command": "claude",
+    "command": "bunx",
     "args": [
       "--version"
     ],
@@ -128,5 +130,78 @@
     "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
     "adapter": "aionext-claude",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "claude-code",
+    "status": "verified",
+    "sources": [
+      "https://docs.anthropic.com/en/docs/claude-code/cli-usage",
+      "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"
+    ],
+    "integration": {
+      "protocol": "acp",
+      "transport": "stdio",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryCommand": "bunx",
+      "entryArgs": [
+        "@agentclientprotocol/claude-agent-acp"
+      ],
+      "managedPackages": [
+        "@anthropic-ai/claude-code",
+        "@agentclientprotocol/claude-agent-acp"
+      ],
+      "sidecar": null,
+      "aionHubExtension": "aionext-claude",
+      "adapter": "aionext-claude",
+      "skillsDirs": [
+        ".claude/skills"
+      ],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "modes",
+        "planUpdates",
+        "diffPreviews",
+        "cancellation"
+      ]
+    },
+    "commands": [
+      "help",
+      "clear",
+      "compact",
+      "config",
+      "mcp",
+      "memory",
+      "permissions",
+      "resume"
+    ],
+    "skills": {
+      "support": "declared",
+      "reload": "runtime"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

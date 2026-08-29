@@ -1,0 +1,63 @@
+{
+  "id": "junie",
+  "status": "verified",
+  "sources": [
+    "https://junie.jetbrains.com/docs/junie-cli.html"
+  ],
+  "integration": {
+    "entryCommand": "junie",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "irm https://junie.jetbrains.com/install.ps1 | iex",
+      "curl -fsSL https://junie.jetbrains.com/install.sh | sh"
+    ],
+    "commands": [
+      "help",
+      "review",
+      "mcp",
+      "skills",
+      "resume"
+    ],
+    "modes": [
+      "classic",
+      "chat",
+      "plan"
+    ],
+    "skillsDirs": [
+      ".junie/skills"
+    ],
+    "notes": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modeSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "unknown"
+    }
+  }
+}

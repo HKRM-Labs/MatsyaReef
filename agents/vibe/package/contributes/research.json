@@ -1,0 +1,64 @@
+{
+  "id": "vibe",
+  "status": "verified",
+  "sources": [
+    "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+    "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+    "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions"
+  ],
+  "integration": {
+    "entryCommand": "vibe-acp",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [],
+    "installCommands": [
+      "uv tool install mistral-vibe"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "resume"
+    ],
+    "modes": [
+      "plan",
+      "accept-edits",
+      "auto-approve"
+    ],
+    "skillsDirs": [
+      ".vibe/skills"
+    ],
+    "source": "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions",
+    "notes": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modeSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

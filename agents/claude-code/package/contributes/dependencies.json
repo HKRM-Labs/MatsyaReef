@@ -3,13 +3,13 @@
     {
       "id": "claude-code-command",
       "type": "externalCommand",
-      "command": "claude",
+      "command": "bunx",
       "alternatives": [
         "claude"
       ],
       "required": true,
       "detect": {
-        "command": "claude",
+        "command": "bunx",
         "args": [
           "--version"
         ]
@@ -32,7 +32,7 @@
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun install --cwd ${agentStorage} --no-save"
+        "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code @agentclientprotocol/claude-agent-acp"
       }
     }
   ]

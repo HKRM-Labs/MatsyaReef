@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "vtcode",
+  "args": [
+    "acp"
+  ],
+  "adapter": "local-command"
+}

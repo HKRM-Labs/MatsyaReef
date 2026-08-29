@@ -1,0 +1,67 @@
+{
+  "id": "autohand",
+  "status": "verified",
+  "sources": [
+    "https://github.com/autohandai/code-cli/",
+    "https://docs.autohand.ai/working-with-autohand-code/cli"
+  ],
+  "integration": {
+    "entryCommand": "autohand",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "irm https://autohand.ai/install.ps1 | iex",
+      "curl -fsSL https://autohand.ai/install.sh | sh"
+    ],
+    "commands": [
+      "help",
+      "init",
+      "plan",
+      "mcp",
+      "skills",
+      "models",
+      "resume"
+    ],
+    "modes": [
+      "plan",
+      "auto",
+      "yolo"
+    ],
+    "skillsDirs": [
+      ".autohand/skills"
+    ],
+    "notes": "The CLI documents OpenRouter, Ollama, llama.cpp, and MLX providers. Matsya does not run a remote worker."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modeSwitching",
+      "slashCommands",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "models"
+    ]
+  },
+  "skills": {
+    "support": "declared",
+    "reload": "runtime"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "unknown"
+    }
+  }
+}

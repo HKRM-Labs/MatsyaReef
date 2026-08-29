@@ -6,20 +6,20 @@
       "source": "runtime"
     },
     "tools": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "fileEditing": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "terminal": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "permissions": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "promptImage": {
       "supported": "unknown",
@@ -46,8 +46,8 @@
       "source": "runtime"
     },
     "sessions": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "resumeSessions": {
       "supported": "unknown",
@@ -70,12 +70,12 @@
       "source": "runtime"
     },
     "skills": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "mcp": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": "runtime",
+      "source": "research"
     },
     "plugins": {
       "supported": "unknown",

@@ -2,95 +2,92 @@
   "schemaVersion": "1.0.0",
   "fields": {
     "streaming": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "tools": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "fileEditing": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "terminal": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "permissions": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "runtime",
+      "source": "research"
     },
     "promptImage": {
       "supported": "unknown",
-      "source": "runtime",
-      "note": "The local agent must confirm this capability."
+      "source": "runtime"
     },
     "promptAudio": {
       "supported": "unknown",
-      "source": "runtime",
-      "note": "The local agent must confirm this capability."
+      "source": "runtime"
     },
     "embeddedContext": {
       "supported": "unknown",
-      "source": "runtime",
-      "note": "The local agent must confirm this capability."
+      "source": "runtime"
     },
     "planUpdates": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "unknown",
+      "source": "runtime"
     },
     "diffPreviews": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "unknown",
+      "source": "runtime"
     },
     "cancellation": {
-      "supported": true,
-      "source": "protocol"
+      "supported": "unknown",
+      "source": "runtime"
     },
     "sessions": {
       "supported": true,
-      "source": "protocol"
+      "source": "research"
     },
     "resumeSessions": {
-      "supported": "runtime",
-      "source": "protocol"
+      "supported": true,
+      "source": "research"
     },
     "modelSwitching": {
-      "supported": "runtime",
+      "supported": "unknown",
       "source": "runtime"
     },
     "modeSwitching": {
-      "supported": "runtime",
+      "supported": "unknown",
       "source": "runtime"
     },
     "configOptions": {
-      "supported": "runtime",
+      "supported": "unknown",
       "source": "runtime"
     },
     "slashCommands": {
       "supported": "runtime",
-      "source": "runtime"
+      "source": "research"
     },
     "skills": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "mcp": {
       "supported": "runtime",
-      "source": "protocol"
+      "source": "research"
     },
     "plugins": {
       "supported": "unknown",
       "source": "runtime"
     },
     "contextUsage": {
-      "supported": "runtime",
+      "supported": "unknown",
       "source": "runtime"
     },
     "auth": {
-      "supported": "runtime",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     }
   },
   "precedence": [

@@ -6,5 +6,6 @@
     "Install or enable DeepAgents using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [],
+  "notes": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
 }

@@ -8,6 +8,7 @@
   "protocol": "builtin",
   "transport": "internal",
   "packageClass": "builtin",
+  "researchStatus": "verified",
   "tags": [
     "built-in",
     "coding",
@@ -23,6 +24,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "7f3d0664d6abc04d664604f558c9fee9e2511710239d449ae8de633a7c1ba483"
+    "sha256": "6e5b5bd4cd996a2aa8a99efe2f5afc420107cddfc8856e53623b420fbf5ea659"
   }
 }

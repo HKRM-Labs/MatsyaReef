@@ -47,6 +47,15 @@
         "strategy": "user-guided",
         "instructions": "Install DeepAgents locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "deepagents-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "uv tool install deepagents-cli"
+      ],
+      "execution": "user-guided"
     }
   ],
   "setup": {
@@ -57,7 +66,8 @@
       "Install or enable DeepAgents using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +117,49 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
+  },
+  "research": {
+    "id": "deepagents",
+    "status": "partial",
+    "sources": [
+      "https://docs.langchain.com/oss/python/deepagents/overview",
+      "https://github.com/langchain-ai/deepagents"
+    ],
+    "integration": {
+      "entryCommand": "deepagents",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "installCommands": [
+        "uv tool install deepagents-cli"
+      ],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "notes": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "permissions",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ]
+    }
   }
 }

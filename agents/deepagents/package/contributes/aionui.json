@@ -7,5 +7,10 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "partial",
+  "sources": [
+    "https://docs.langchain.com/oss/python/deepagents/overview",
+    "https://github.com/langchain-ai/deepagents"
+  ]
 }

@@ -19,6 +19,16 @@
         "strategy": "user-guided",
         "instructions": "Install Antigravity locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "antigravity-installer",
+      "type": "externalInstaller",
+      "url": "https://antigravity.google/cli/install.ps1",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Antigravity installer, then click Check Again in Matsya."
+      }
     }
   ]
 }

@@ -8,6 +8,7 @@
   "protocol": "stdio",
   "transport": "stdio",
   "packageClass": "external-cli",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "cli"
@@ -18,6 +19,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "01148789680bc609908cd6fd755d2d3256524bb0bb83d3cf05e03e2f7dd1c6fe"
+    "sha256": "e0969e0a9e1797a3baf097ab6b91813aafc42b1e610e1be39a6f606b39ec112b"
   }
 }

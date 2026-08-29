@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "pool",
+  "args": [
+    "acp"
+  ],
+  "adapter": "local-command"
+}

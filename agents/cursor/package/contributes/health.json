@@ -1,5 +1,5 @@
 {
-  "command": "cursor",
+  "command": "cursor-agent",
   "args": [
     "--version"
   ],

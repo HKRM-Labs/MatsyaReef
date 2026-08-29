@@ -35,6 +35,7 @@ for (const agent of index.agents) {
     'contributes/skills.json',
     'contributes/mcp.json',
     'contributes/aionui.json',
+    'contributes/research.json',
   ]) {
     assert(entries.has(required), `${agent.id} archive is missing ${required}`)
   }

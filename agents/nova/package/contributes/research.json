@@ -1,0 +1,43 @@
+{
+  "id": "nova",
+  "status": "verified",
+  "sources": [
+    "https://github.com/Compass-Agentic-Platform/nova",
+    "https://github.com/agentclientprotocol/registry"
+  ],
+  "integration": {
+    "entryCommand": "nova",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [],
+    "managedPackages": [
+      "@compass-ai/nova"
+    ],
+    "commands": [
+      "setup",
+      "help",
+      "resume"
+    ],
+    "source": "https://github.com/Compass-Agentic-Platform/nova",
+    "notes": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "modes",
+      "skills",
+      "mcp",
+      "slashCommands"
+    ]
+  }
+}

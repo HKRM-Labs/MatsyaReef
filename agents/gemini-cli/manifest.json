@@ -4,10 +4,11 @@
   "name": "Gemini CLI",
   "description": "Google's Gemini CLI tool.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
   "transport": "stdio",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "google",
@@ -20,6 +21,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "b52e42650e44a2c392d8d1a5a38ad10c8a8378190afcbb4e275e824ffbada083"
+    "sha256": "a976242285e5c4b42d3c54b011c5ee06ecc4ba7e9abfccd2e44421c99861a500"
   }
 }

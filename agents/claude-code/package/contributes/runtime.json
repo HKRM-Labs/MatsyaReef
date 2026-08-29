@@ -1,10 +1,12 @@
 {
-  "type": "sidecar",
-  "protocol": "websocket",
-  "transport": "websocket",
+  "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
   "entry": {
-    "command": "claude",
-    "args": []
+    "command": "bunx",
+    "args": [
+      "@agentclientprotocol/claude-agent-acp"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

@@ -2,15 +2,16 @@
   "schemaVersion": "1.0.0",
   "declared": [],
   "current": null,
-  "canSwitch": "unknown",
+  "canSwitch": "runtime",
   "discovery": [
     {
-      "method": "command",
-      "command": "claude",
-      "args": [
-        "--help"
-      ],
-      "parser": "declared-cli-help"
+      "method": "session/new",
+      "field": "available_modes"
+    },
+    {
+      "method": "session/new",
+      "field": "config_options",
+      "category": "mode"
     }
   ],
   "ui": {

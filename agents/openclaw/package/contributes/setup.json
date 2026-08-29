@@ -6,5 +6,8 @@
     "Install or enable OpenClaw using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".openclaw/skills"
+  ],
+  "notes": "OpenClaw is an agent coordinator with gateway/session concepts. Matsya explicitly selects the documented local embedded path and does not provision a gateway."
 }

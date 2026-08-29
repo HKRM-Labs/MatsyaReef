@@ -63,7 +63,7 @@
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun install --cwd ${agentStorage} --no-save"
+        "command": "bun add --cwd ${agentStorage} --no-save @tencent-ai/codebuddy-code"
       }
     }
   ],
@@ -130,5 +130,60 @@
     "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy",
     "adapter": "aionext-codebuddy",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "codebuddy",
+    "status": "verified",
+    "sources": [
+      "https://staging-codebuddy.tencent.com/docs/cli/reference",
+      "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy"
+    ],
+    "integration": {
+      "entryCommand": "codebuddy",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@tencent-ai/codebuddy-code"
+      ],
+      "aionHubExtension": "aionext-codebuddy",
+      "adapter": "aionext-codebuddy",
+      "skillsDirs": [
+        ".codebuddy/skills"
+      ],
+      "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "modes",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "runtime",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

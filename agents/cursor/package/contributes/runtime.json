@@ -3,7 +3,7 @@
   "protocol": "stdio",
   "transport": "stdio",
   "entry": {
-    "command": "cursor",
+    "command": "cursor-agent",
     "args": []
   },
   "workingDirectory": "${workspace}"

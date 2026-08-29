@@ -47,6 +47,21 @@
         "strategy": "user-guided",
         "instructions": "Install Snow locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "snow-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "snow-ai"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save snow-ai"
+      }
     }
   ],
   "setup": {
@@ -57,7 +72,8 @@
       "Install or enable Snow using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +123,52 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://snowcli.com/docs",
+    "note": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
+  },
+  "research": {
+    "id": "snow",
+    "status": "partial",
+    "sources": [
+      "https://snowcli.com/",
+      "https://snowcli.com/docs"
+    ],
+    "integration": {
+      "entryCommand": "snow",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "managedPackages": [
+        "snow-ai"
+      ],
+      "commands": [
+        "init",
+        "clear",
+        "resume",
+        "mcp",
+        "yolo",
+        "compact"
+      ],
+      "source": "https://snowcli.com/docs",
+      "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "resumeSessions",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "permissions",
+        "models",
+        "skills",
+        "slashCommands"
+      ]
+    }
   }
 }

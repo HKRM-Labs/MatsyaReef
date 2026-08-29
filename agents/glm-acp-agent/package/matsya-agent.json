@@ -47,6 +47,21 @@
         "strategy": "user-guided",
         "instructions": "Install GLM Agent locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "glm-acp-agent-managed-package",
+      "type": "managedPackage",
+      "manager": "npm",
+      "scope": "agent-local",
+      "packages": [
+        "glm-acp-agent"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "npm install --prefix ${agentStorage} --no-save glm-acp-agent"
+      }
     }
   ],
   "setup": {
@@ -107,7 +122,56 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
+    "reference": "https://github.com/stefandevo/glm-acp-agent",
     "adapter": "local-command",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "glm-acp-agent",
+    "status": "verified",
+    "sources": [
+      "https://www.npmjs.com/package/glm-acp-agent",
+      "https://github.com/stefandevo/glm-acp-agent"
+    ],
+    "integration": {
+      "entryCommand": "glm-acp-agent",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [],
+      "managedPackages": [
+        "glm-acp-agent"
+      ],
+      "managedPackageManager": "npm",
+      "source": "https://github.com/stefandevo/glm-acp-agent"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modelSwitching",
+        "modeSwitching",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "slashCommands",
+        "skills"
+      ]
+    },
+    "mcp": {
+      "support": "runtime",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    },
+    "notes": "Requires a Z.AI credential and exposes ACP initialization, authentication, sessions, model/mode selection, streaming, and tool updates."
   }
 }

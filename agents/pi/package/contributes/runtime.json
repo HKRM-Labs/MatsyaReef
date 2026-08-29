@@ -1,6 +1,6 @@
 {
-  "type": "acp",
-  "protocol": "acp",
+  "type": "stdio",
+  "protocol": "stdio",
   "transport": "stdio",
   "entry": {
     "command": "pi",

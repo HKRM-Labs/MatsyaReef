@@ -18,6 +18,15 @@
         "strategy": "user-guided",
         "instructions": "Install Hermes locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "hermes-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "uv tool install hermes-agent"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

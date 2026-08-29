@@ -58,7 +58,8 @@
       "Install or enable Corust Agent using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
   },
   "capabilities": {
     "streaming": true,
@@ -109,6 +110,36 @@
   "source": {
     "copiedFrom": "Matsya static agent registry",
     "adapter": "local-command",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
+  },
+  "research": {
+    "id": "corust-agent",
+    "status": "unverified",
+    "sources": [
+      "https://github.com/agentclientprotocol/registry"
+    ],
+    "integration": {
+      "entryCommand": "corust-agent-acp",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "adapter": "local-command",
+      "entryArgs": [],
+      "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
+    },
+    "capabilities": {
+      "runtime": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "models",
+        "modes",
+        "sessions",
+        "mcp",
+        "auth"
+      ]
+    }
   }
 }

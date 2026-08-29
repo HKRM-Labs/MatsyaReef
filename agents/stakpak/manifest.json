@@ -8,6 +8,7 @@
   "protocol": "stdio",
   "transport": "stdio",
   "packageClass": "external-cli",
+  "researchStatus": "partial",
   "tags": [
     "devops",
     "infrastructure",
@@ -19,6 +20,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "1bc1b9c832c45d338de90c93d6840f564c718df27b2bf59d6fdae6f3a86d52b9"
+    "sha256": "e9f57d101196ee0785195effb37c8d0ae909f42348262a3e334af4e2db438f11"
   }
 }

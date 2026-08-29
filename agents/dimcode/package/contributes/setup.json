@@ -6,5 +6,7 @@
     "Install or enable DimCode using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".dim/skills"
+  ]
 }

@@ -10,5 +10,11 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "verified",
+  "sources": [
+    "https://block.github.io/goose/index.html",
+    "https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/acp-clients.md",
+    "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose"
+  ]
 }

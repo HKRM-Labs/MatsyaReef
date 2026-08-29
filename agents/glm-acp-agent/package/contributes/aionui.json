@@ -1,6 +1,7 @@
 {
   "source": "Aion UI / AionHub reference",
   "verified": false,
+  "reference": "https://github.com/stefandevo/glm-acp-agent",
   "adapter": "local-command",
   "mapping": {
     "models": "session/new.available_models or config_options",
@@ -8,5 +9,10 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "verified",
+  "sources": [
+    "https://www.npmjs.com/package/glm-acp-agent",
+    "https://github.com/stefandevo/glm-acp-agent"
+  ]
 }

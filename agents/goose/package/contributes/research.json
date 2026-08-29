@@ -1,0 +1,58 @@
+{
+  "id": "goose",
+  "status": "verified",
+  "sources": [
+    "https://block.github.io/goose/index.html",
+    "https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/acp-clients.md",
+    "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose"
+  ],
+  "integration": {
+    "entryCommand": "goose",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "acp"
+    ],
+    "managedBinary": {
+      "provider": "goose-releases",
+      "platformArtifactsRequired": true
+    },
+    "aionHubExtension": "aionext-goose",
+    "adapter": "aionext-goose",
+    "skillsDirs": [
+      ".goose/skills"
+    ],
+    "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose",
+    "notes": "AionHub's installer does not provide a Windows artifact; the package must expose platform availability before download."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "modes",
+      "skills",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "runtime",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

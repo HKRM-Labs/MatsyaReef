@@ -26,6 +26,7 @@ MatsyaReef/
             skills.json
             mcp.json
             aionui.json
+            research.json
             dependencies.json
           setup.json
           health.json
@@ -44,13 +45,18 @@ MatsyaReef/
   seeds/
     agents.json
     agent-profiles.json
+    agent-research.json
   schemas/
     registry-index.schema.json
     agent-manifest.schema.json
+    agent-capability.schema.json
+    agent-research.schema.json
   scripts/
     generate-registry.mjs
     validate-registry.mjs
     test-packages.mjs
+    test-research.mjs
+    probe-agent.mjs
 ```
 
 ## Agent Package Rule
@@ -69,6 +75,14 @@ unknown values remain unknown so the UI does not show controls that the local
 agent cannot support.
 
 The initial profiles mirror the working Matsya catalog and the available AionHub ACP integrations. A profile is complete when it declares its runtime, transport, command alternatives, dependency checks, setup steps, health check, permissions, and any ACP, sidecar, or HTTP contribution required by that runtime.
+
+`seeds/agent-research.json` is the per-agent evidence record. It stores the
+research date, source URLs, verification status, local command, install path,
+protocol, capability evidence, model/mode/command discovery, skills, and MCP
+transport notes. `verified` means the public source supports the declared
+integration shape; `partial`, `ambiguous`, and `unverified` entries remain
+installable only through explicitly gated local/manual paths until the missing
+evidence is added.
 
 The `references/aionhub` directory contains the upstream AionHub extension
 manifests, install scripts, and resources for concrete adapters. They are
@@ -111,3 +125,10 @@ npm test
 ```
 
 The package test opens every generated archive and confirms that its runtime, dependency, setup, health, permission, and protocol-specific contribution files are actually present inside the downloadable package.
+
+To probe an already-installed local agent without starting a session, run
+`npm run probe -- <agent-id>`. The probe uses only the package's safe health
+command, normally `--version`; it never installs a dependency or sends a user
+prompt. `npm run probe -- --all` checks every declared health command and is
+expected to report missing commands on machines where those agents are not
+installed.

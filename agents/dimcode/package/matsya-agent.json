@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "DimCode coding assistant CLI.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,12 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
       "command": "dim",
-      "args": []
+      "args": [
+        "acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -48,6 +50,21 @@
         "strategy": "user-guided",
         "instructions": "Install DimCode locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "dimcode-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "dimcode"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save dimcode"
+      }
     }
   ],
   "setup": {
@@ -58,7 +75,9 @@
       "Install or enable DimCode using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".dim/skills"
+    ]
   },
   "capabilities": {
     "streaming": true,
@@ -70,7 +89,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -108,6 +127,77 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
+    "reference": "https://dimcode.dev/en/docs/cli/",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "research": {
+    "id": "dimcode",
+    "status": "verified",
+    "sources": [
+      "https://dimcode.dev/en/docs/cli/",
+      "https://www.dimcode.dev/en/docs/acp/"
+    ],
+    "integration": {
+      "entryCommand": "dim",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [
+        "dimcode"
+      ],
+      "commands": [
+        "help",
+        "plan",
+        "models",
+        "mcp",
+        "plugins",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "skillsDirs": [
+        ".dim/skills"
+      ],
+      "source": "https://dimcode.dev/en/docs/cli/"
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "promptImage",
+        "promptAudio",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "diffPreviews",
+        "contextUsage"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

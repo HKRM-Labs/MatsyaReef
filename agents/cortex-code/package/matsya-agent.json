@@ -24,7 +24,9 @@
     "transport": "stdio",
     "entry": {
       "command": "cortex",
-      "args": []
+      "args": [
+        "code"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -47,6 +49,16 @@
         "strategy": "user-guided",
         "instructions": "Install Cortex Code locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "cortex-code-installer",
+      "type": "externalInstaller",
+      "url": "https://ai.snowflake.com/static/cc-scripts/install.sh",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Cortex Code installer, then click Check Again in Matsya."
+      }
     }
   ],
   "setup": {
@@ -57,7 +69,8 @@
       "Install or enable Cortex Code using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +120,53 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
+  },
+  "research": {
+    "id": "cortex-code",
+    "status": "verified",
+    "sources": [
+      "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli",
+      "https://snowcli.com/"
+    ],
+    "integration": {
+      "entryCommand": "cortex",
+      "entryArgs": [
+        "code"
+      ],
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "installUrl": "https://ai.snowflake.com/static/cc-scripts/install.sh",
+      "commands": [
+        "help",
+        "mcp",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "notes": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "modes",
+        "slashCommands",
+        "skills",
+        "mcp"
+      ]
+    }
   }
 }

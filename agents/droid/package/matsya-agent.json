@@ -57,7 +57,8 @@
       "Install or enable Droid using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +108,49 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
+  },
+  "research": {
+    "id": "droid",
+    "status": "partial",
+    "sources": [
+      "https://docs.factory.ai/droid-cli/overview",
+      "https://github.com/agentclientprotocol/registry"
+    ],
+    "integration": {
+      "entryCommand": "droid",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "commands": [
+        "help",
+        "exec",
+        "mcp",
+        "skills",
+        "resume"
+      ],
+      "modes": [
+        "interactive",
+        "headless"
+      ],
+      "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "modes"
+      ]
+    }
   }
 }

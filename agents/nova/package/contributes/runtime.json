@@ -1,6 +1,6 @@
 {
-  "type": "stdio",
-  "protocol": "stdio",
+  "type": "acp",
+  "protocol": "acp",
   "transport": "stdio",
   "entry": {
     "command": "nova",

@@ -3,23 +3,23 @@
   "fields": {
     "streaming": {
       "supported": true,
-      "source": "matsya"
+      "source": "research"
     },
     "tools": {
       "supported": true,
-      "source": "matsya"
+      "source": "research"
     },
     "fileEditing": {
       "supported": true,
-      "source": "runtime"
+      "source": "research"
     },
     "terminal": {
       "supported": true,
-      "source": "runtime"
+      "source": "research"
     },
     "permissions": {
       "supported": true,
-      "source": "runtime"
+      "source": "research"
     },
     "promptImage": {
       "supported": "unknown",
@@ -46,36 +46,36 @@
       "source": "runtime"
     },
     "sessions": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "resumeSessions": {
       "supported": "unknown",
       "source": "runtime"
     },
     "modelSwitching": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "modeSwitching": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "configOptions": {
       "supported": "unknown",
       "source": "runtime"
     },
     "slashCommands": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "skills": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "mcp": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     },
     "plugins": {
       "supported": "unknown",
@@ -86,8 +86,8 @@
       "source": "runtime"
     },
     "auth": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "research"
     }
   },
   "precedence": [

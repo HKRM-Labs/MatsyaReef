@@ -7,5 +7,11 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "verified",
+  "sources": [
+    "https://www.antigravity.google/docs/cli/using",
+    "https://www.antigravity.google/docs/cli/headless/",
+    "https://antigravity.google/docs/cli-getting-started"
+  ]
 }

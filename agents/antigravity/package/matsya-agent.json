@@ -48,6 +48,16 @@
         "strategy": "user-guided",
         "instructions": "Install Antigravity locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "antigravity-installer",
+      "type": "externalInstaller",
+      "url": "https://antigravity.google/cli/install.ps1",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Antigravity installer, then click Check Again in Matsya."
+      }
     }
   ],
   "setup": {
@@ -58,7 +68,8 @@
       "Install or enable Antigravity using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
   },
   "capabilities": {
     "streaming": true,
@@ -108,6 +119,60 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
+  },
+  "research": {
+    "id": "antigravity",
+    "status": "verified",
+    "sources": [
+      "https://www.antigravity.google/docs/cli/using",
+      "https://www.antigravity.google/docs/cli/headless/",
+      "https://antigravity.google/docs/cli-getting-started"
+    ],
+    "integration": {
+      "entryCommand": "agy",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "installUrl": "https://antigravity.google/cli/install.ps1",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "commands": [
+        "config",
+        "settings",
+        "permissions",
+        "rewind",
+        "undo",
+        "fork",
+        "clear",
+        "resume"
+      ],
+      "modes": [
+        "plan"
+      ],
+      "notes": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "slashCommands",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "skills",
+        "mcp"
+      ]
+    }
   }
 }

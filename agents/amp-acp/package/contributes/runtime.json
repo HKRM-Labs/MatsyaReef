@@ -3,7 +3,7 @@
   "protocol": "acp",
   "transport": "stdio",
   "entry": {
-    "command": "amp-acp",
+    "command": "amp",
     "args": []
   },
   "workingDirectory": "${workspace}"

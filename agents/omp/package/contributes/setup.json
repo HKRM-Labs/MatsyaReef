@@ -6,5 +6,8 @@
     "Install or enable omp using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".omp/skills"
+  ],
+  "notes": "Oh-My-Pi documents many providers, terminal tools, sessions, ACP, skills, and extensions. Provider credentials remain local configuration."
 }

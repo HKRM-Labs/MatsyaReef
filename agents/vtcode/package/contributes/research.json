@@ -1,0 +1,63 @@
+{
+  "id": "vtcode",
+  "status": "verified",
+  "sources": [
+    "https://github.com/vinhnx/VTCode",
+    "https://github.com/vinhnx/VTCode/blob/main/docs/guides/zed-acp.md"
+  ],
+  "integration": {
+    "entryCommand": "vtcode",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "acp"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "resume"
+    ],
+    "modes": [
+      "plan",
+      "build",
+      "auto"
+    ],
+    "skillsDirs": [
+      ".vtcode/skills"
+    ],
+    "source": "https://github.com/vinhnx/VTCode",
+    "notes": "Rust-native local agent with providers including Ollama/LM Studio/llama.cpp, tools, skills, MCP, ACP, A2A, sessions, and safety controls."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "modeSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

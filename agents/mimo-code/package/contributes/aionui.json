@@ -7,5 +7,10 @@
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "partial",
+  "sources": [
+    "https://mimo.mi.com/docs/en-US/tokenplan/integration/mimo-code",
+    "https://www.npmjs.com/package/@mimo-ai/cli"
+  ]
 }

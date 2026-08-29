@@ -1,0 +1,69 @@
+{
+  "id": "kilo",
+  "status": "verified",
+  "sources": [
+    "https://kilo.ai/docs/code-with-ai/platforms/cli",
+    "https://github.com/Kilo-Org/kilocode/blob/main/packages/kilo-docs/pages/automate/mcp/using-in-cli.md"
+  ],
+  "integration": {
+    "entryCommand": "kilo",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "acp"
+    ],
+    "managedPackages": [
+      "@kilocode/cli"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "mcp",
+      "plugins",
+      "resume"
+    ],
+    "modes": [
+      "architect",
+      "ask",
+      "debug",
+      "orchestrator"
+    ],
+    "skillsDirs": [
+      ".kilocode/skills"
+    ],
+    "source": "https://kilo.ai/docs/code-with-ai/platforms/cli",
+    "notes": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "modeSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "slashCommands",
+      "planUpdates"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

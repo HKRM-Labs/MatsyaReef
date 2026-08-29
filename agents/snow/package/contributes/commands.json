@@ -1,7 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "init",
+    "clear",
+    "resume",
+    "mcp",
+    "yolo",
+    "compact"
+  ],
   "discovery": [
     {
       "method": "command",

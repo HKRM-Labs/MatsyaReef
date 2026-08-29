@@ -18,6 +18,16 @@
         "strategy": "user-guided",
         "instructions": "Install Cortex Code locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "cortex-code-installer",
+      "type": "externalInstaller",
+      "url": "https://ai.snowflake.com/static/cc-scripts/install.sh",
+      "required": true,
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Follow the official Cortex Code installer, then click Check Again in Matsya."
+      }
     }
   ]
 }

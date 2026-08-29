@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "Matsya",
   "description": "xAI's Grok coding agent.",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
@@ -19,12 +19,14 @@
     ]
   },
   "runtime": {
-    "type": "stdio",
-    "protocol": "stdio",
+    "type": "acp",
+    "protocol": "acp",
     "transport": "stdio",
     "entry": {
       "command": "grok",
-      "args": []
+      "args": [
+        "acp"
+      ]
     },
     "workingDirectory": "${workspace}"
   },
@@ -57,7 +59,10 @@
       "Install or enable Grok Build using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [
+      ".grok/skills"
+    ],
+    "notes": "Grok Build supports local CLI, headless, and ACP workflows. Inspect is the preferred runtime discovery path for rules, skills, plugins, hooks, and MCP."
   },
   "capabilities": {
     "streaming": true,
@@ -69,7 +74,7 @@
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
     "identity": "health-check",
-    "capabilities": "manifest-and-safe-cli-probes",
+    "capabilities": "acp-initialize",
     "runtimeSequence": [
       "check-dependencies",
       "start-local-runtime",
@@ -107,6 +112,67 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "reference": "https://docs.x.ai/build/overview",
+    "note": "Grok Build supports local CLI, headless, and ACP workflows. Inspect is the preferred runtime discovery path for rules, skills, plugins, hooks, and MCP."
+  },
+  "research": {
+    "id": "grok",
+    "status": "verified",
+    "sources": [
+      "https://docs.x.ai/build/overview",
+      "https://docs.x.ai/build/cli/reference"
+    ],
+    "integration": {
+      "entryCommand": "grok",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "acp"
+      ],
+      "commands": [
+        "help",
+        "inspect",
+        "models",
+        "mcp",
+        "plugin",
+        "login"
+      ],
+      "skillsDirs": [
+        ".grok/skills"
+      ],
+      "source": "https://docs.x.ai/build/overview",
+      "notes": "Grok Build supports local CLI, headless, and ACP workflows. Inspect is the preferred runtime discovery path for rules, skills, plugins, hooks, and MCP."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "modes",
+        "slashCommands",
+        "contextUsage"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

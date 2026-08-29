@@ -8,5 +8,6 @@
   ],
   "skillsDirs": [
     ".goose/skills"
-  ]
+  ],
+  "notes": "AionHub's installer does not provide a Windows artifact; the package must expose platform availability before download."
 }

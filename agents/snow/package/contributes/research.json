@@ -1,0 +1,45 @@
+{
+  "id": "snow",
+  "status": "partial",
+  "sources": [
+    "https://snowcli.com/",
+    "https://snowcli.com/docs"
+  ],
+  "integration": {
+    "entryCommand": "snow",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "managedPackages": [
+      "snow-ai"
+    ],
+    "commands": [
+      "init",
+      "clear",
+      "resume",
+      "mcp",
+      "yolo",
+      "compact"
+    ],
+    "source": "https://snowcli.com/docs",
+    "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "sessions",
+      "resumeSessions",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "skills",
+      "slashCommands"
+    ]
+  }
+}

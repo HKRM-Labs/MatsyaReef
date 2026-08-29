@@ -6,5 +6,8 @@
     "Install or enable Kiro using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".kiro/skills"
+  ],
+  "notes": "Kiro documents steering, permissions, hooks, MCP, custom agents, and slash commands under the .kiro configuration tree."
 }

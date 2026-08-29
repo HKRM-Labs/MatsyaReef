@@ -4,10 +4,11 @@
   "name": "Poolside",
   "description": "Poolside AI software engineering agent.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
   "transport": "stdio",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "cli"
@@ -19,6 +20,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "66a8af08785a783d7722ee60c571b1bb87af736899d5672bed2e9768981733e8"
+    "sha256": "23d424e8998546af5d408f4a25ba1c72508a69e427baab7a2d017c4e4255aa9e"
   }
 }

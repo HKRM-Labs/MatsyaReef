@@ -1,15 +1,20 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "help",
+    "models",
+    "mcp",
+    "resume"
+  ],
   "discovery": [
     {
-      "method": "command",
-      "command": "gemini",
-      "args": [
-        "--help"
-      ],
-      "parser": "declared-cli-help"
+      "method": "initialize/session",
+      "field": "available_commands"
+    },
+    {
+      "method": "notification",
+      "field": "available_commands_update"
     }
   ],
   "localDirectories": [],

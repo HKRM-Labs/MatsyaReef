@@ -4,7 +4,11 @@
   "transport": "stdio",
   "entry": {
     "command": "openclaw",
-    "args": []
+    "args": [
+      "agent",
+      "exec",
+      "--local"
+    ]
   },
   "workingDirectory": "${workspace}"
 }

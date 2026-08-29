@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "support": "unknown",
+  "support": "runtime",
   "nativeDirectories": [],
   "discovery": "workspace-and-user-config",
   "reload": "unknown",

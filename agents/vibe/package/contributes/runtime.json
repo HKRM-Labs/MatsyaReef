@@ -1,9 +1,9 @@
 {
-  "type": "stdio",
-  "protocol": "stdio",
+  "type": "acp",
+  "protocol": "acp",
   "transport": "stdio",
   "entry": {
-    "command": "vibe",
+    "command": "vibe-acp",
     "args": []
   },
   "workingDirectory": "${workspace}"

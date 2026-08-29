@@ -8,6 +8,7 @@
   "protocol": "stdio",
   "transport": "stdio",
   "packageClass": "external-cli",
+  "researchStatus": "partial",
   "tags": [
     "agent-coordinator",
     "open-source",
@@ -21,6 +22,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "2dc540a90798e597d70e801ec6061c401ff0f59bbb15a977c09b59fdd783225f"
+    "sha256": "ba36f41ef55c1de28adae028a80403db7c393850f64b754f901dcf7029cef91b"
   }
 }

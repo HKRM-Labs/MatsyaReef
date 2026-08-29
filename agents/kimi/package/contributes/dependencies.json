@@ -29,6 +29,16 @@
         "strategy": "user-guided",
         "instructions": "Follow the official Kimi installer, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "kimi-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://code.kimi.com/install.ps1 | iex",
+        "curl -fsSL https://code.kimi.com/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

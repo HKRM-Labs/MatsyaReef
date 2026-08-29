@@ -1,0 +1,59 @@
+{
+  "id": "gemini-cli",
+  "status": "verified",
+  "sources": [
+    "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md"
+  ],
+  "integration": {
+    "entryCommand": "gemini",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "--acp"
+    ],
+    "managedPackages": [
+      "@google/gemini-cli"
+    ],
+    "modes": [
+      "default",
+      "auto_edit",
+      "yolo",
+      "plan"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "mcp",
+      "resume"
+    ],
+    "source": "https://github.com/google-gemini/gemini-cli"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "modelSwitching",
+      "modeSwitching",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "slashCommands",
+      "skills",
+      "planUpdates"
+    ]
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

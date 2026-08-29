@@ -1,0 +1,47 @@
+{
+  "id": "cortex-code",
+  "status": "verified",
+  "sources": [
+    "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli",
+    "https://snowcli.com/"
+  ],
+  "integration": {
+    "entryCommand": "cortex",
+    "entryArgs": [
+      "code"
+    ],
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "installUrl": "https://ai.snowflake.com/static/cc-scripts/install.sh",
+    "commands": [
+      "help",
+      "mcp",
+      "models",
+      "resume"
+    ],
+    "modes": [
+      "plan",
+      "build"
+    ],
+    "notes": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "modes",
+      "slashCommands",
+      "skills",
+      "mcp"
+    ]
+  }
+}

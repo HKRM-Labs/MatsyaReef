@@ -6,5 +6,8 @@
     "Install or enable Kilo using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
-  "skillsDirs": []
+  "skillsDirs": [
+    ".kilocode/skills"
+  ],
+  "notes": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
 }

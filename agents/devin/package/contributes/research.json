@@ -1,0 +1,41 @@
+{
+  "id": "devin",
+  "status": "partial",
+  "sources": [
+    "https://cli.devin.ai/reference/commands"
+  ],
+  "integration": {
+    "entryCommand": "devin",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "installCommands": [
+      "irm https://static.devin.ai/cli/setup.ps1 | iex",
+      "curl -fsSL https://cli.devin.ai/install.sh | sh"
+    ],
+    "commands": [
+      "help",
+      "mcp",
+      "skills",
+      "models",
+      "resume"
+    ],
+    "notes": "Devin for Terminal is a local CLI, but its documented workflows can require Cognition service authentication. Matsya should disclose that network/provider dependency while keeping process execution local."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "modes",
+      "skills",
+      "mcp"
+    ]
+  }
+}

@@ -19,6 +19,21 @@
         "strategy": "user-guided",
         "instructions": "Install DimCode locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "dimcode-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "dimcode"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save dimcode"
+      }
     }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "qoder",
+  "args": [
+    "--acp"
+  ],
+  "adapter": "local-command"
+}

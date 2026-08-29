@@ -4,10 +4,11 @@
   "name": "Copilot",
   "description": "GitHub Copilot CLI agent.",
   "latestVersion": "1.0.0",
-  "runtimeType": "stdio",
-  "protocol": "stdio",
+  "runtimeType": "acp",
+  "protocol": "acp",
   "transport": "stdio",
-  "packageClass": "external-cli",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
   "tags": [
     "coding",
     "github",
@@ -20,6 +21,6 @@
   ],
   "package": {
     "file": "versions/1.0.0/package.tgz",
-    "sha256": "b27c76cc92db5f1a844819de34300ba14cec7e54e0cfee5be7c06034fa7067d2"
+    "sha256": "c3067e1c0c5707a845b093cb50d754cfba74440e73a7858396ddff4b3358085a"
   }
 }

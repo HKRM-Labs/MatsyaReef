@@ -7,7 +7,7 @@
   "discovery": [
     {
       "method": "command",
-      "command": "cursor",
+      "command": "cursor-agent",
       "args": [
         "models"
       ],
@@ -15,7 +15,7 @@
     },
     {
       "method": "command",
-      "command": "cursor",
+      "command": "cursor-agent",
       "args": [
         "--help"
       ],

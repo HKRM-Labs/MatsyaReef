@@ -1,0 +1,63 @@
+{
+  "id": "qoder",
+  "status": "verified",
+  "sources": [
+    "https://docs.qoder.com/cli/overview",
+    "https://docs.qoder.com/cli/cli-reference"
+  ],
+  "integration": {
+    "entryCommand": "qoder",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "--acp"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "mcp",
+      "plugins",
+      "skills",
+      "hooks",
+      "agents",
+      "login",
+      "update",
+      "resume"
+    ],
+    "skillsDirs": [
+      ".qoder/skills"
+    ],
+    "source": "https://docs.qoder.com/cli/cli-reference"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "modes",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

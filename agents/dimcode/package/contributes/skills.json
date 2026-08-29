@@ -1,7 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "support": "unknown",
-  "nativeDirectories": [],
+  "support": "declared",
+  "nativeDirectories": [
+    ".dim/skills"
+  ],
   "discovery": "workspace-and-user-config",
   "reload": "unknown",
   "fallback": "matsya-prompt-injection",

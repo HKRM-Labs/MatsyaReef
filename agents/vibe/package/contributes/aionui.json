@@ -1,11 +1,18 @@
 {
   "source": "Aion UI / AionHub reference",
   "verified": false,
+  "reference": "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions",
   "mapping": {
     "models": "session/new.available_models or config_options",
     "modes": "session/new.available_modes or config_options",
     "commands": "available_commands or available_commands_update",
     "mcp": "initialize.agentCapabilities.mcpCapabilities",
     "skills": "native_skills_dirs plus Matsya skill discovery"
-  }
+  },
+  "researchStatus": "verified",
+  "sources": [
+    "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+    "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+    "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions"
+  ]
 }

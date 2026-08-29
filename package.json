@@ -8,6 +8,8 @@
     "generate": "node scripts/generate-registry.mjs",
     "validate": "node scripts/validate-registry.mjs",
     "test:packages": "node scripts/test-packages.mjs",
-    "test": "npm run generate && npm run validate && npm run test:packages"
+    "test:research": "node scripts/test-research.mjs",
+    "probe": "node scripts/probe-agent.mjs",
+    "test": "npm run generate && npm run validate && npm run test:research && npm run test:packages"
   }
 }

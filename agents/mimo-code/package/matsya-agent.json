@@ -47,6 +47,21 @@
         "strategy": "user-guided",
         "instructions": "Install MiMo Code locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "mimo-code-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@mimo-ai/cli"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save @mimo-ai/cli"
+      }
     }
   ],
   "setup": {
@@ -57,7 +72,8 @@
       "Install or enable MiMo Code using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": []
+    "skillsDirs": [],
+    "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
   },
   "capabilities": {
     "streaming": true,
@@ -107,6 +123,45 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "note": "Runtime profile follows Matsya local agent behavior."
+    "note": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
+  },
+  "research": {
+    "id": "mimo-code",
+    "status": "partial",
+    "sources": [
+      "https://mimo.mi.com/docs/en-US/tokenplan/integration/mimo-code",
+      "https://www.npmjs.com/package/@mimo-ai/cli"
+    ],
+    "integration": {
+      "entryCommand": "mimo",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "managedPackages": [
+        "@mimo-ai/cli"
+      ],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "auth"
+      ],
+      "runtime": [
+        "streaming",
+        "permissions",
+        "models",
+        "sessions",
+        "mcp",
+        "skills"
+      ]
+    }
   }
 }

@@ -18,6 +18,31 @@
         "strategy": "user-guided",
         "instructions": "Install omp locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "omp-managed-package",
+      "type": "managedPackage",
+      "manager": "bun",
+      "scope": "agent-local",
+      "packages": [
+        "@oh-my-pi/pi-coding-agent"
+      ],
+      "required": true,
+      "install": {
+        "strategy": "agent-local",
+        "workingDirectory": "${agentStorage}",
+        "command": "bun add --cwd ${agentStorage} --no-save @oh-my-pi/pi-coding-agent"
+      }
+    },
+    {
+      "id": "omp-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.ps1 | iex",
+        "curl -fsSL https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

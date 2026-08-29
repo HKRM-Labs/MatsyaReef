@@ -3,13 +3,13 @@
     {
       "id": "vibe-command",
       "type": "externalCommand",
-      "command": "vibe",
+      "command": "vibe-acp",
       "alternatives": [
         "vibe"
       ],
       "required": true,
       "detect": {
-        "command": "vibe",
+        "command": "vibe-acp",
         "args": [
           "--version"
         ]
@@ -18,6 +18,15 @@
         "strategy": "user-guided",
         "instructions": "Install Vibe locally, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "vibe-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "uv tool install mistral-vibe"
+      ],
+      "execution": "user-guided"
     }
   ]
 }

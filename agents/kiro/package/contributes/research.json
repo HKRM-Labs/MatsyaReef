@@ -1,0 +1,59 @@
+{
+  "id": "kiro",
+  "status": "verified",
+  "sources": [
+    "https://kiro.dev/docs/",
+    "https://kiro.dev/docs/cli/reference/slash-commands/",
+    "https://kiro.dev/docs/cli/chat/help-agent/"
+  ],
+  "integration": {
+    "entryCommand": "kiro",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "commands": [
+      "help",
+      "agent",
+      "mcp",
+      "hooks",
+      "resume"
+    ],
+    "modes": [
+      "plan",
+      "build"
+    ],
+    "skillsDirs": [
+      ".kiro/skills"
+    ],
+    "notes": "Kiro documents steering, permissions, hooks, MCP, custom agents, and slash commands under the .kiro configuration tree."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "modeSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "unknown"
+    }
+  }
+}

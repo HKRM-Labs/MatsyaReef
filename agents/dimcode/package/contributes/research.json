@@ -1,0 +1,70 @@
+{
+  "id": "dimcode",
+  "status": "verified",
+  "sources": [
+    "https://dimcode.dev/en/docs/cli/",
+    "https://www.dimcode.dev/en/docs/acp/"
+  ],
+  "integration": {
+    "entryCommand": "dim",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "acp"
+    ],
+    "managedPackages": [
+      "dimcode"
+    ],
+    "commands": [
+      "help",
+      "plan",
+      "models",
+      "mcp",
+      "plugins",
+      "resume"
+    ],
+    "modes": [
+      "plan",
+      "build"
+    ],
+    "skillsDirs": [
+      ".dim/skills"
+    ],
+    "source": "https://dimcode.dev/en/docs/cli/"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "promptImage",
+      "promptAudio",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "modeSwitching",
+      "slashCommands",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "diffPreviews",
+      "contextUsage"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

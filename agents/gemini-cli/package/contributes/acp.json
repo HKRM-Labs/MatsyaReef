@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "gemini",
+  "args": [
+    "--acp"
+  ],
+  "adapter": "local-command"
+}

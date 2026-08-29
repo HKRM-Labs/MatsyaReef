@@ -1,0 +1,33 @@
+{
+  "id": "matsya-cli",
+  "status": "verified",
+  "sources": [
+    "https://github.com/astralink-hkrm/Matsya"
+  ],
+  "integration": {
+    "runtimeType": "builtin",
+    "protocol": "builtin",
+    "transport": "internal",
+    "packageClass": "builtin",
+    "dependencyStrategy": "none",
+    "dependencyKind": "builtin",
+    "healthCheckType": "builtin"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "modelSwitching",
+      "modeSwitching",
+      "slashCommands",
+      "skills",
+      "mcp",
+      "auth"
+    ]
+  },
+  "notes": "Matsya's built-in local agent. No external download is needed."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "hermes",
+  "status": "partial",
+  "sources": [
+    "https://hermes-agent.nousresearch.com/docs/",
+    "https://github.com/nousresearch/hermes-agent"
+  ],
+  "integration": {
+    "entryCommand": "hermes",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "commands": [
+      "help",
+      "profile",
+      "resume"
+    ],
+    "modes": [
+      "interactive",
+      "yolo"
+    ],
+    "installCommands": [
+      "uv tool install hermes-agent"
+    ],
+    "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "modes",
+      "skills",
+      "mcp"
+    ]
+  }
+}

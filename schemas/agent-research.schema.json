@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/agent-research.schema.json",
+  "title": "Matsya Reef Agent Research Contract",
+  "type": "object",
+  "required": ["schemaVersion", "researchedAt", "methodology", "localExecutionPolicy", "agents"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "researchedAt": { "type": "string", "format": "date" },
+    "methodology": { "type": "string" },
+    "localExecutionPolicy": { "type": "string" },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "sources"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["verified", "partial", "ambiguous", "unverified"] },
+          "sources": { "type": "array", "items": { "type": "string", "format": "uri" } },
+          "integration": { "type": "object", "additionalProperties": true },
+          "capabilities": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+          "skills": { "type": "object", "additionalProperties": true },
+          "mcp": { "type": "object", "additionalProperties": true },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

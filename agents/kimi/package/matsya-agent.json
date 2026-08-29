@@ -9,6 +9,7 @@
   "compatibility": {
     "matsya": ">=0.1.0",
     "os": [
+      "windows",
       "macos",
       "linux"
     ],
@@ -59,6 +60,16 @@
         "strategy": "user-guided",
         "instructions": "Follow the official Kimi installer, then click Check Again in Matsya."
       }
+    },
+    {
+      "id": "kimi-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "commands": [
+        "irm https://code.kimi.com/install.ps1 | iex",
+        "curl -fsSL https://code.kimi.com/install.sh | sh"
+      ],
+      "execution": "user-guided"
     }
   ],
   "setup": {
@@ -69,8 +80,10 @@
       "Install or enable Kimi using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
-    "skillsDirs": [],
-    "notes": "The reference package does not support Windows. Keep this restriction visible in the manifest."
+    "skillsDirs": [
+      ".kimi/skills"
+    ],
+    "notes": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
   },
   "capabilities": {
     "streaming": true,
@@ -120,8 +133,79 @@
   },
   "source": {
     "copiedFrom": "Matsya static agent registry",
-    "reference": "https://github.com/iOfficeAI/AionHub/tree/main/pending/aionext-kimi",
+    "reference": "https://www.kimi.com/code/docs/en/",
     "adapter": "aionext-kimi",
-    "note": "The reference package does not support Windows. Keep this restriction visible in the manifest."
+    "note": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
+  },
+  "research": {
+    "id": "kimi",
+    "status": "verified",
+    "sources": [
+      "https://www.kimi.com/code/docs/en/",
+      "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command",
+      "https://github.com/MoonshotAI/kimi-cli"
+    ],
+    "integration": {
+      "entryCommand": "kimi",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "acp"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "installCommands": [
+        "irm https://code.kimi.com/install.ps1 | iex",
+        "curl -fsSL https://code.kimi.com/install.sh | sh"
+      ],
+      "commands": [
+        "help",
+        "models",
+        "mcp",
+        "plugins",
+        "resume",
+        "web"
+      ],
+      "skillsDirs": [
+        ".kimi/skills"
+      ],
+      "source": "https://www.kimi.com/code/docs/en/",
+      "notes": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
   }
 }

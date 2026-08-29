@@ -1,0 +1,39 @@
+{
+  "id": "mimo-code",
+  "status": "partial",
+  "sources": [
+    "https://mimo.mi.com/docs/en-US/tokenplan/integration/mimo-code",
+    "https://www.npmjs.com/package/@mimo-ai/cli"
+  ],
+  "integration": {
+    "entryCommand": "mimo",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "managedPackages": [
+      "@mimo-ai/cli"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "resume"
+    ],
+    "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "auth"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "sessions",
+      "mcp",
+      "skills"
+    ]
+  }
+}

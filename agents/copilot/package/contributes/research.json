@@ -1,0 +1,66 @@
+{
+  "id": "copilot",
+  "status": "verified",
+  "sources": [
+    "https://docs.github.com/en/copilot/get-started/cli-quickstart",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"
+  ],
+  "integration": {
+    "entryCommand": "copilot",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "--acp"
+    ],
+    "managedPackages": [
+      "@github/copilot"
+    ],
+    "commands": [
+      "help",
+      "clear",
+      "context",
+      "mcp",
+      "model",
+      "plugin",
+      "resume",
+      "usage"
+    ],
+    "skillsDirs": [
+      ".github/skills"
+    ],
+    "source": "https://github.com/github/copilot-cli"
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "slashCommands",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "modes",
+      "planUpdates"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

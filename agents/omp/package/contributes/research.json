@@ -1,0 +1,62 @@
+{
+  "id": "omp",
+  "status": "verified",
+  "sources": [
+    "https://github.com/can1357/oh-my-pi",
+    "https://github.com/open-horizon-labs/oh-omp"
+  ],
+  "integration": {
+    "entryCommand": "omp",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [],
+    "managedPackages": [
+      "@oh-my-pi/pi-coding-agent"
+    ],
+    "installCommands": [
+      "irm https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.ps1 | iex",
+      "curl -fsSL https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.sh | sh"
+    ],
+    "commands": [
+      "help",
+      "models",
+      "resume"
+    ],
+    "skillsDirs": [
+      ".omp/skills"
+    ],
+    "source": "https://github.com/can1357/oh-my-pi",
+    "notes": "Oh-My-Pi documents many providers, terminal tools, sessions, ACP, skills, and extensions. Provider credentials remain local configuration."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "resumeSessions",
+      "modelSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "modes",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "runtime",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

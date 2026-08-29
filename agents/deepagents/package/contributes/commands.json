@@ -1,7 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "prefix": "/",
-  "declared": [],
+  "declared": [
+    "help",
+    "models",
+    "resume"
+  ],
   "discovery": [
     {
       "method": "command",

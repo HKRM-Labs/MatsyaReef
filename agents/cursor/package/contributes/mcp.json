@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "support": "unknown",
+  "support": "declared",
   "transports": {
-    "stdio": "unknown",
-    "http": "unknown",
-    "sse": "unknown"
+    "stdio": "runtime",
+    "http": "runtime",
+    "sse": "runtime"
   },
   "discovery": [
     {

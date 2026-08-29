@@ -3,14 +3,14 @@
     {
       "id": "amp-acp-command",
       "type": "externalCommand",
-      "command": "amp-acp",
+      "command": "amp",
       "alternatives": [
         "amp-acp",
         "amp"
       ],
       "required": true,
       "detect": {
-        "command": "amp-acp",
+        "command": "amp",
         "args": [
           "--version"
         ]
