@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -16,7 +16,7 @@ const index = {
   schemaVersion: seed.schemaVersion,
   displayName: config.displayName,
   description: config.description,
-  updatedAt: new Date().toISOString(),
+  updatedAt: seed.updatedAt,
   agents: seed.agents.map((agent) => {
     const version = agent.version ?? config.defaultVersion
     const packagePath = join(root, 'agents', agent.id, 'versions', version, 'package.tgz')
@@ -47,6 +47,7 @@ function generateAgent(agent) {
   const packageRoot = join(agentRoot, 'package')
   const contributesRoot = join(packageRoot, 'contributes')
   const versionRoot = join(agentRoot, 'versions', version)
+  const sourceHashPath = join(versionRoot, 'source.sha256')
 
   mkdirSync(contributesRoot, { recursive: true })
   mkdirSync(versionRoot, { recursive: true })
@@ -157,10 +158,17 @@ function generateAgent(agent) {
   writeFileSync(join(versionRoot, 'changelog.md'), `# ${agent.name} ${version}\n\n- Initial Matsya Reef package generated from Matsya's current agent metadata.\n`, 'utf8')
 
   const tgzPath = join(versionRoot, 'package.tgz')
-  if (existsSync(tgzPath)) {
-    rmSync(tgzPath)
+  const sourceHash = hashDirectory(packageRoot)
+  const previousSourceHash = existsSync(sourceHashPath) ? readFileSync(sourceHashPath, 'utf8').trim() : ''
+
+  if (!existsSync(tgzPath) || previousSourceHash !== sourceHash) {
+    if (existsSync(tgzPath)) {
+      rmSync(tgzPath)
+    }
+    execFileSync('tar', ['-czf', tgzPath, '-C', packageRoot, '.'], { stdio: 'ignore' })
+    writeFileSync(sourceHashPath, `${sourceHash}\n`, 'utf8')
   }
-  execFileSync('tar', ['-czf', tgzPath, '-C', packageRoot, '.'], { stdio: 'ignore' })
+
   const sha = sha256File(tgzPath)
   writeFileSync(join(versionRoot, 'sha256.txt'), `${sha}\n`, 'utf8')
   publicManifest.package.sha256 = sha
@@ -192,6 +200,26 @@ function writeJson(path, value) {
 
 function sha256File(path) {
   return createHash('sha256').update(readFileSync(path)).digest('hex')
+}
+
+function hashDirectory(path) {
+  const hash = createHash('sha256')
+  for (const file of listFiles(path)) {
+    hash.update(file.slice(path.length + 1).replaceAll('\\', '/'))
+    hash.update('\0')
+    hash.update(sha256File(file))
+    hash.update('\0')
+  }
+  return hash.digest('hex')
+}
+
+function listFiles(path) {
+  return readdirSync(path, { withFileTypes: true })
+    .flatMap((entry) => {
+      const fullPath = join(path, entry.name)
+      return entry.isDirectory() ? listFiles(fullPath) : [fullPath]
+    })
+    .sort()
 }
 
 function escapeXml(value) {

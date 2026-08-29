@@ -25,6 +25,7 @@ MatsyaReef/
         1.0.0/
           package.tgz
           sha256.txt
+          source.sha256
           changelog.md
   seeds/
     agents.json

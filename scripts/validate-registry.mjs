@@ -25,11 +25,13 @@ for (const agent of index.agents) {
   const packageManifestPath = join(root, 'agents', agent.id, 'package', 'matsya-agent.json')
   const packagePath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'package.tgz')
   const shaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'sha256.txt')
+  const sourceShaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'source.sha256')
 
   assert(existsSync(manifestPath), `${agent.id} manifest.json is missing`)
   assert(existsSync(packageManifestPath), `${agent.id} package matsya-agent.json is missing`)
   assert(existsSync(packagePath), `${agent.id} package.tgz is missing`)
   assert(existsSync(shaPath), `${agent.id} sha256.txt is missing`)
+  assert(existsSync(sourceShaPath), `${agent.id} source.sha256 is missing`)
   assert(statSync(packagePath).size > 0, `${agent.id} package.tgz is empty`)
 
   const expectedSha = readFileSync(shaPath, 'utf8').trim()
