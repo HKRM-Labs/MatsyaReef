@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "prefix": "/",
+  "declared": [],
+  "discovery": [
+    {
+      "method": "command",
+      "command": "junie",
+      "args": [
+        "--help"
+      ],
+      "parser": "declared-cli-help"
+    }
+  ],
+  "localDirectories": [],
+  "ui": {
+    "autocomplete": true,
+    "hideWhenEmpty": true
+  }
+}

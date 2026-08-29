@@ -16,15 +16,25 @@ MatsyaReef/
       manifest.json
       package/
         matsya-agent.json
-        contributes/
-          runtime.json
-          dependencies.json
+          contributes/
+            runtime.json
+            capabilities.json
+            discovery.json
+            modes.json
+            models.json
+            commands.json
+            skills.json
+            mcp.json
+            aionui.json
+            dependencies.json
           setup.json
           health.json
           permissions.json
           acp.json           # ACP agents only
           sidecar.json       # sidecar agents only
-          http.json          # HTTP agents only
+            http.json          # HTTP agents only
+        adapters/
+          aionhub/            # copied AionHub adapter reference, when available
       versions/
         1.0.0/
           package.tgz
@@ -51,7 +61,19 @@ Most third-party agents are represented by a Matsya integration package, not by 
 
 The package can also declare agent-local package dependencies or Matsya-owned adapter/sidecar files. The external agent binary, API key, and model files are not silently copied into the package.
 
+Every package also includes a capability contract. It describes stable facts
+and the exact local discovery steps for models, modes, configuration options,
+slash commands, skills, MCP transports, permissions, sessions, and other
+runtime features. ACP runtime responses take precedence over static metadata;
+unknown values remain unknown so the UI does not show controls that the local
+agent cannot support.
+
 The initial profiles mirror the working Matsya catalog and the available AionHub ACP integrations. A profile is complete when it declares its runtime, transport, command alternatives, dependency checks, setup steps, health check, permissions, and any ACP, sidecar, or HTTP contribution required by that runtime.
+
+The `references/aionhub` directory contains the upstream AionHub extension
+manifests, install scripts, and resources for concrete adapters. They are
+reference assets for the Rust runtime integration, not a replacement for the
+Matsya application and not a license to run arbitrary installer code.
 
 ## Local-First Runtime
 

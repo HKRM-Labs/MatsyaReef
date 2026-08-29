@@ -43,14 +43,48 @@ The package also exposes contribution files for the runtime manager:
 - `contributes/setup.json` describes the user-visible setup flow.
 - `contributes/health.json` describes the readiness probe.
 - `contributes/permissions.json` describes requested capabilities.
+- `contributes/capabilities.json` describes normalized feature support and
+  whether each value is declared, runtime-discovered, unsupported, or unknown.
+- `contributes/discovery.json` describes the local probes and runtime sequence.
+- `contributes/modes.json` describes Plan, Build, Review, and other mode
+  discovery and switching behavior.
+- `contributes/models.json` describes model/provider discovery without storing
+  a volatile model list in the registry.
+- `contributes/commands.json` describes slash-command discovery and local
+  command directories.
+- `contributes/skills.json` describes native skill directories and the Matsya
+  fallback loading strategy.
+- `contributes/mcp.json` describes MCP transport and configuration discovery.
+- `contributes/aionui.json` maps the contract to the Aion UI/AionHub reference
+  behavior.
 - `contributes/acp.json` is present for ACP transports.
 - `contributes/sidecar.json` is present for locally managed sidecars.
 - `contributes/http.json` is present for locally managed HTTP runtimes.
 
 This lets Matsya install and run agents without hardcoding each agent into the app.
 
+## Runtime Discovery
+
+The Rust runtime manager should read the static contribution files, start the
+selected local process, perform ACP `initialize` and `session/new` when ACP is
+available, and cache one normalized capability snapshot for the UI. The
+snapshot should include the actual models, modes, config options, commands,
+MCP transports, authentication methods, sessions, and permissions reported by
+the local agent.
+
+For non-ACP agents, Matsya may run only declared safe probes such as
+`--version`, `--help`, or an optional model-list command. A failed or missing
+probe must produce `unknown`, never an invented capability. The UI should show
+agent controls only when the snapshot says they are available.
+
+The Aion UI reference uses `available_models`, `available_modes`,
+`config_options`, and `available_commands` from ACP session data, and uses
+`agentCapabilities.mcpCapabilities` for MCP transport support. Matsya Reef
+preserves those mappings while keeping execution and permissions in the Rust
+backend.
+
 ## Profile Sources
 
-`seeds/agents.json` is the 41-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the runtime-specific contract. The eight AionHub-derived profiles retain their reference adapter and installer package information; the remaining agents use Matsya's existing local executable detection and execution behavior until an official managed installer is added.
+`seeds/agents.json` is the 41-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the runtime-specific contract. The seven AionHub extension profiles currently available in the checked-out AionHub repository retain their reference adapter and installer package information; the remaining agents use Matsya's existing local executable detection and execution behavior until an official managed installer is added.
 
 This distinction is deliberate. A registry package can be downloaded dynamically without claiming ownership of, or redistributing, an upstream agent product.

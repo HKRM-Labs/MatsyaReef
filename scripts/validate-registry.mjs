@@ -45,6 +45,14 @@ for (const agent of index.agents) {
   const setupPath = join(root, 'agents', agent.id, 'package', 'contributes', 'setup.json')
   const healthPath = join(root, 'agents', agent.id, 'package', 'contributes', 'health.json')
   const permissionsPath = join(root, 'agents', agent.id, 'package', 'contributes', 'permissions.json')
+  const capabilityPath = join(root, 'agents', agent.id, 'package', 'contributes', 'capabilities.json')
+  const discoveryPath = join(root, 'agents', agent.id, 'package', 'contributes', 'discovery.json')
+  const modesPath = join(root, 'agents', agent.id, 'package', 'contributes', 'modes.json')
+  const modelsPath = join(root, 'agents', agent.id, 'package', 'contributes', 'models.json')
+  const commandsPath = join(root, 'agents', agent.id, 'package', 'contributes', 'commands.json')
+  const skillsPath = join(root, 'agents', agent.id, 'package', 'contributes', 'skills.json')
+  const mcpPath = join(root, 'agents', agent.id, 'package', 'contributes', 'mcp.json')
+  const aionUiPath = join(root, 'agents', agent.id, 'package', 'contributes', 'aionui.json')
   const packagePath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'package.tgz')
   const shaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'sha256.txt')
   const sourceShaPath = join(root, 'agents', agent.id, 'versions', agent.latestVersion, 'source.sha256')
@@ -56,6 +64,18 @@ for (const agent of index.agents) {
   assert(existsSync(setupPath), `${agent.id} setup contribution is missing`)
   assert(existsSync(healthPath), `${agent.id} health contribution is missing`)
   assert(existsSync(permissionsPath), `${agent.id} permission contribution is missing`)
+  for (const [path, label] of [
+    [capabilityPath, 'capability'],
+    [discoveryPath, 'discovery'],
+    [modesPath, 'mode'],
+    [modelsPath, 'model'],
+    [commandsPath, 'command'],
+    [skillsPath, 'skill'],
+    [mcpPath, 'MCP'],
+    [aionUiPath, 'Aion UI'],
+  ]) {
+    assert(existsSync(path), `${agent.id} ${label} contribution is missing`)
+  }
   assert(existsSync(packagePath), `${agent.id} package.tgz is missing`)
   assert(existsSync(shaPath), `${agent.id} sha256.txt is missing`)
   assert(existsSync(sourceShaPath), `${agent.id} source.sha256 is missing`)
@@ -68,12 +88,19 @@ for (const agent of index.agents) {
   assert(packageManifest.runtime?.protocol === agent.protocol, `${agent.id} package protocol mismatch`)
   assert(Array.isArray(packageManifest.dependencies), `${agent.id} package dependencies must be an array`)
   assert(packageManifest.setup && Array.isArray(packageManifest.setup.steps), `${agent.id} package setup is incomplete`)
+  assert(packageManifest.capabilityDiscovery?.schemaVersion, `${agent.id} capability discovery is incomplete`)
 
   if (agent.protocol === 'acp') {
     assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'acp.json')), `${agent.id} ACP contribution is missing`)
   }
   if (agent.runtimeType === 'sidecar') {
     assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'sidecar.json')), `${agent.id} sidecar contribution is missing`)
+  }
+
+  const aionUi = readJson(aionUiPath)
+  if (aionUi.verified) {
+    assert(typeof aionUi.extension === 'string', `${agent.id} verified Aion UI reference has no extension`)
+    assert(existsSync(join(root, 'agents', agent.id, 'package', 'adapters', 'aionhub', aionUi.extension)), `${agent.id} AionHub adapter files are missing`)
   }
 
   const expectedSha = readFileSync(shaPath, 'utf8').trim()

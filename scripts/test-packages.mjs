@@ -27,6 +27,14 @@ for (const agent of index.agents) {
     'contributes/setup.json',
     'contributes/health.json',
     'contributes/permissions.json',
+    'contributes/capabilities.json',
+    'contributes/discovery.json',
+    'contributes/modes.json',
+    'contributes/models.json',
+    'contributes/commands.json',
+    'contributes/skills.json',
+    'contributes/mcp.json',
+    'contributes/aionui.json',
   ]) {
     assert(entries.has(required), `${agent.id} archive is missing ${required}`)
   }
@@ -39,6 +47,13 @@ for (const agent of index.agents) {
   }
   if (agent.runtimeType === 'http') {
     assert(entries.has('contributes/http.json'), `${agent.id} archive is missing contributes/http.json`)
+  }
+
+  const aionUiPath = join(root, 'agents', agent.id, 'package', 'contributes', 'aionui.json')
+  const aionUi = readJson(aionUiPath)
+  if (aionUi.verified) {
+    const adapterPrefix = `adapters/aionhub/${aionUi.extension}/`
+    assert([...entries].some((entry) => entry.startsWith(adapterPrefix)), `${agent.id} archive is missing its AionHub adapter reference`)
   }
 }
 

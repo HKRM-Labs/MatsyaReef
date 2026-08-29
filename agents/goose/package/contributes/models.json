@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "declared": [],
+  "current": null,
+  "canSwitch": "runtime",
+  "providers": "runtime",
+  "discovery": [
+    {
+      "method": "session/new",
+      "field": "available_models"
+    },
+    {
+      "method": "session/new",
+      "field": "config_options",
+      "category": "model"
+    }
+  ],
+  "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+  "configurationOptions": []
+}

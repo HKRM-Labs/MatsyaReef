@@ -34,6 +34,7 @@
       "entryArgs": ["--acp"],
       "packageClass": "acp-adapter",
       "managedPackages": ["@augmentcode/auggie"],
+      "aionHubExtension": "aionext-auggie",
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie",
       "adapter": "aionext-auggie"
     },
@@ -52,6 +53,7 @@
         "adapterCommand": "bunx @agentclientprotocol/claude-agent-acp"
       },
       "managedPackages": ["@anthropic-ai/claude-code", "@agentclientprotocol/claude-agent-acp"],
+      "aionHubExtension": "aionext-claude",
       "skillsDirs": [".claude/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
       "adapter": "aionext-claude"
@@ -62,6 +64,7 @@
       "entryArgs": ["--acp"],
       "packageClass": "acp-adapter",
       "managedPackages": ["@tencent-ai/codebuddy-code"],
+      "aionHubExtension": "aionext-codebuddy",
       "skillsDirs": [".codebuddy/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy",
       "adapter": "aionext-codebuddy"
@@ -71,6 +74,7 @@
       "protocol": "acp",
       "packageClass": "acp-adapter",
       "managedPackages": ["@openai/codex", "@zed-industries/codex-acp"],
+      "aionHubExtension": "aionext-codex",
       "skillsDirs": [".codex/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex",
       "adapter": "aionext-codex"
@@ -96,6 +100,7 @@
         "provider": "goose-releases",
         "platformArtifactsRequired": true
       },
+      "aionHubExtension": "aionext-goose",
       "skillsDirs": [".goose/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose",
       "adapter": "aionext-goose"
@@ -117,6 +122,7 @@
       "entryArgs": ["acp"],
       "packageClass": "acp-adapter",
       "managedPackages": ["opencode-ai"],
+      "aionHubExtension": "aionext-opencode",
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode",
       "adapter": "aionext-opencode"
     },
@@ -133,6 +139,7 @@
       "entryArgs": ["--acp"],
       "packageClass": "acp-adapter",
       "managedPackages": ["@qwen-code/qwen-code"],
+      "aionHubExtension": "aionext-qwen",
       "skillsDirs": [".qwen/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-qwen",
       "adapter": "aionext-qwen"

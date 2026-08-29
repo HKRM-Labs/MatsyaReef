@@ -1,0 +1,14 @@
+{
+  "source": "Aion UI / AionHub reference",
+  "verified": true,
+  "extension": "aionext-claude",
+  "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
+  "adapter": "aionext-claude",
+  "mapping": {
+    "models": "session/new.available_models or config_options",
+    "modes": "session/new.available_modes or config_options",
+    "commands": "available_commands or available_commands_update",
+    "mcp": "initialize.agentCapabilities.mcpCapabilities",
+    "skills": "native_skills_dirs plus Matsya skill discovery"
+  }
+}

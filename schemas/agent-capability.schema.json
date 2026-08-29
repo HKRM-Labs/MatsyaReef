@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/agent-capability.schema.json",
+  "title": "Matsya Agent Capability Contract",
+  "type": "object",
+  "required": ["schemaVersion", "fields", "precedence"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["supported", "source"],
+        "properties": {
+          "supported": { "enum": [true, false, "declared", "runtime", "unknown"] },
+          "source": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "precedence": { "type": "array", "items": { "type": "string" } }
+  }
+}

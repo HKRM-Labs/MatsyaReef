@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -83,6 +83,13 @@ function generateAgent(agent) {
   }
 
   const dependencies = buildDependencies(agent, profile, primaryCommand, dependencyRequired)
+  const capabilityContract = buildCapabilities(agent, profile, runtimeType, protocol)
+  const modeContract = buildModes(agent, profile, protocol)
+  const modelContract = buildModels(agent, profile, protocol, primaryCommand)
+  const commandContract = buildCommands(agent, profile, protocol, primaryCommand)
+  const skillContract = buildSkills(agent, profile)
+  const mcpContract = buildMcp(agent, profile, protocol)
+  const discoveryContract = buildDiscovery(protocol, runtimeType, primaryCommand, profile)
   const healthCheck = runtimeType === 'builtin'
     ? { type: 'builtin', id: agent.id }
     : {
@@ -114,7 +121,8 @@ function generateAgent(agent) {
       terminal: true,
       permissions: true,
     },
-    configuration: [],
+    capabilityDiscovery: discoveryContract,
+    configuration: modelContract.configurationOptions,
     healthCheck,
     permissions: {
       filesystem: 'workspace',
@@ -155,6 +163,27 @@ function generateAgent(agent) {
   writeJson(join(packageRoot, 'matsya-agent.json'), manifest)
   writeJson(join(contributesRoot, 'runtime.json'), runtime)
   writeJson(join(contributesRoot, 'dependencies.json'), { dependencies })
+  writeJson(join(contributesRoot, 'capabilities.json'), capabilityContract)
+  writeJson(join(contributesRoot, 'modes.json'), modeContract)
+  writeJson(join(contributesRoot, 'models.json'), modelContract)
+  writeJson(join(contributesRoot, 'commands.json'), commandContract)
+  writeJson(join(contributesRoot, 'skills.json'), skillContract)
+  writeJson(join(contributesRoot, 'mcp.json'), mcpContract)
+  writeJson(join(contributesRoot, 'discovery.json'), discoveryContract)
+  writeJson(join(contributesRoot, 'aionui.json'), {
+    source: 'Aion UI / AionHub reference',
+    verified: Boolean(profile.aionHubExtension),
+    extension: profile.aionHubExtension,
+    reference: profile.source,
+    adapter: profile.adapter,
+    mapping: {
+      models: 'session/new.available_models or config_options',
+      modes: 'session/new.available_modes or config_options',
+      commands: 'available_commands or available_commands_update',
+      mcp: 'initialize.agentCapabilities.mcpCapabilities',
+      skills: 'native_skills_dirs plus Matsya skill discovery',
+    },
+  })
   writeJson(join(contributesRoot, 'setup.json'), {
     ...buildSetup(agent, profile, primaryCommand, dependencyRequired),
   })
@@ -177,6 +206,12 @@ function generateAgent(agent) {
       host: '127.0.0.1',
       port: 'dynamic',
     })
+  }
+  if (profile.aionHubExtension) {
+    const referencePath = join(root, 'references', 'aionhub', 'extensions', profile.aionHubExtension)
+    if (existsSync(referencePath)) {
+      cpSync(referencePath, join(packageRoot, 'adapters', 'aionhub', profile.aionHubExtension), { recursive: true })
+    }
   }
   writeFileSync(join(packageRoot, 'README.md'), packageReadme(agent, primaryCommand), 'utf8')
   writeFileSync(join(packageRoot, 'icon.svg'), iconSvg(agent.name), 'utf8')
@@ -271,6 +306,133 @@ function buildSetup(agent, profile, primaryCommand, dependencyRequired) {
     steps,
     skillsDirs: profile.skillsDirs ?? [],
     notes: profile.notes,
+  }
+}
+
+function status(supported, source, note) {
+  return { supported, source, ...(note ? { note } : {}) }
+}
+
+function buildCapabilities(agent, profile, runtimeType, protocol) {
+  const builtin = runtimeType === 'builtin'
+  const acp = protocol === 'acp'
+  const declared = builtin || acp
+  const unknown = status('unknown', 'runtime', 'The local agent must confirm this capability.')
+  return {
+    schemaVersion: '1.0.0',
+    fields: {
+      streaming: status(declared ? true : 'unknown', acp ? 'protocol' : builtin ? 'matsya' : 'runtime'),
+      tools: status(declared ? true : 'unknown', acp ? 'protocol' : builtin ? 'matsya' : 'runtime'),
+      fileEditing: status(declared ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      terminal: status(declared ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      permissions: status(declared ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      promptImage: acp ? unknown : status('unknown', 'runtime'),
+      promptAudio: acp ? unknown : status('unknown', 'runtime'),
+      embeddedContext: acp ? unknown : status('unknown', 'runtime'),
+      planUpdates: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      diffPreviews: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      cancellation: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      sessions: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      resumeSessions: status(acp ? 'runtime' : 'unknown', acp ? 'protocol' : 'runtime'),
+      modelSwitching: status(acp ? 'runtime' : 'unknown', 'runtime'),
+      modeSwitching: status(acp ? 'runtime' : 'unknown', 'runtime'),
+      configOptions: status(acp ? 'runtime' : 'unknown', 'runtime'),
+      slashCommands: status(acp ? 'runtime' : 'unknown', 'runtime'),
+      skills: status(profile.skillsDirs?.length ? 'declared' : 'unknown', profile.skillsDirs?.length ? 'manifest' : 'runtime'),
+      mcp: status(acp ? 'runtime' : 'unknown', acp ? 'protocol' : 'runtime'),
+      plugins: status('unknown', 'runtime'),
+      contextUsage: status(acp ? 'runtime' : 'unknown', 'runtime'),
+      auth: status(acp ? 'runtime' : 'unknown', 'runtime'),
+    },
+    precedence: ['runtime', 'manifest', 'protocol', 'unknown'],
+  }
+}
+
+function buildModes(agent, profile, protocol) {
+  return {
+    schemaVersion: '1.0.0',
+    declared: profile.modes ?? [],
+    current: null,
+    canSwitch: protocol === 'acp' ? 'runtime' : 'unknown',
+    discovery: protocol === 'acp'
+      ? [{ method: 'session/new', field: 'available_modes' }, { method: 'session/new', field: 'config_options', category: 'mode' }]
+      : [{ method: 'command', command: agent.executables?.[0] ?? agent.id, args: ['--help'], parser: 'declared-cli-help' }],
+    ui: { showSelectorWhen: 'available.length > 0', planMode: 'use-agent-reported-mode-id' },
+  }
+}
+
+function buildModels(agent, profile, protocol, primaryCommand) {
+  return {
+    schemaVersion: '1.0.0',
+    declared: profile.models ?? [],
+    current: null,
+    canSwitch: protocol === 'acp' ? 'runtime' : 'unknown',
+    providers: 'runtime',
+    discovery: protocol === 'acp'
+      ? [{ method: 'session/new', field: 'available_models' }, { method: 'session/new', field: 'config_options', category: 'model' }]
+      : [{ method: 'command', command: primaryCommand, args: ['models'], optional: true }, { method: 'command', command: primaryCommand, args: ['--help'], parser: 'declared-cli-help' }],
+    note: 'Do not hardcode the user\'s model list; it depends on local installation, authentication, and configuration.',
+    configurationOptions: [],
+  }
+}
+
+function buildCommands(agent, profile, protocol, primaryCommand) {
+  return {
+    schemaVersion: '1.0.0',
+    prefix: '/',
+    declared: profile.commands ?? [],
+    discovery: protocol === 'acp'
+      ? [{ method: 'initialize/session', field: 'available_commands' }, { method: 'notification', field: 'available_commands_update' }]
+      : [{ method: 'command', command: primaryCommand, args: ['--help'], parser: 'declared-cli-help' }],
+    localDirectories: profile.commandDirs ?? [],
+    ui: { autocomplete: true, hideWhenEmpty: true },
+  }
+}
+
+function buildSkills(agent, profile) {
+  return {
+    schemaVersion: '1.0.0',
+    support: profile.skillsDirs?.length ? 'declared' : 'unknown',
+    nativeDirectories: profile.skillsDirs ?? [],
+    discovery: 'workspace-and-user-config',
+    reload: 'unknown',
+    fallback: 'matsya-prompt-injection',
+    pathSafety: 'resolve-and-restrict-to-skill-root',
+  }
+}
+
+function buildMcp(agent, profile, protocol) {
+  return {
+    schemaVersion: '1.0.0',
+    support: protocol === 'acp' ? 'runtime' : 'unknown',
+    transports: {
+      stdio: protocol === 'acp' ? 'runtime' : 'unknown',
+      http: protocol === 'acp' ? 'runtime' : 'unknown',
+      sse: protocol === 'acp' ? 'runtime' : 'unknown',
+    },
+    discovery: protocol === 'acp'
+      ? [{ method: 'initialize', field: 'agentCapabilities.mcpCapabilities' }]
+      : [{ method: 'manifest', field: 'declared-mcp-config', optional: true }],
+    configuration: { source: 'matsya-or-agent', scope: ['user', 'workspace', 'session'] },
+    toolPassthrough: 'runtime',
+  }
+}
+
+function buildDiscovery(protocol, runtimeType, primaryCommand, profile) {
+  return {
+    schemaVersion: '1.0.0',
+    identity: runtimeType === 'builtin' ? 'manifest' : 'health-check',
+    capabilities: protocol === 'acp' ? 'acp-initialize' : 'manifest-and-safe-cli-probes',
+    runtimeSequence: [
+      'check-dependencies',
+      'start-local-runtime',
+      'initialize-protocol',
+      'create-or-resume-session',
+      'read-capabilities',
+      'cache-snapshot',
+    ],
+    probes: runtimeType === 'builtin' ? [] : [{ command: primaryCommand, args: profile.detectArgs ?? ['--version'], timeoutMs: profile.healthTimeoutMs ?? 5000 }],
+    unknownPolicy: 'preserve-unknown-and-hide-unsupported-controls',
   }
 }
 

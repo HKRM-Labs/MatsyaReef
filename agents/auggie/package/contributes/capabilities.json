@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "fields": {
+    "streaming": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "tools": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "fileEditing": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "terminal": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "permissions": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "promptImage": {
+      "supported": "unknown",
+      "source": "runtime",
+      "note": "The local agent must confirm this capability."
+    },
+    "promptAudio": {
+      "supported": "unknown",
+      "source": "runtime",
+      "note": "The local agent must confirm this capability."
+    },
+    "embeddedContext": {
+      "supported": "unknown",
+      "source": "runtime",
+      "note": "The local agent must confirm this capability."
+    },
+    "planUpdates": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "diffPreviews": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "cancellation": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "sessions": {
+      "supported": true,
+      "source": "protocol"
+    },
+    "resumeSessions": {
+      "supported": "runtime",
+      "source": "protocol"
+    },
+    "modelSwitching": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "modeSwitching": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "configOptions": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "slashCommands": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "skills": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "mcp": {
+      "supported": "runtime",
+      "source": "protocol"
+    },
+    "plugins": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "contextUsage": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "auth": {
+      "supported": "runtime",
+      "source": "runtime"
+    }
+  },
+  "precedence": [
+    "runtime",
+    "manifest",
+    "protocol",
+    "unknown"
+  ]
+}

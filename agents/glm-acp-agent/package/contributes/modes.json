@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "declared": [],
+  "current": null,
+  "canSwitch": "runtime",
+  "discovery": [
+    {
+      "method": "session/new",
+      "field": "available_modes"
+    },
+    {
+      "method": "session/new",
+      "field": "config_options",
+      "category": "mode"
+    }
+  ],
+  "ui": {
+    "showSelectorWhen": "available.length > 0",
+    "planMode": "use-agent-reported-mode-id"
+  }
+}

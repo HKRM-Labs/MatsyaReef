@@ -66,6 +66,29 @@
     "terminal": true,
     "permissions": true
   },
+  "capabilityDiscovery": {
+    "schemaVersion": "1.0.0",
+    "identity": "health-check",
+    "capabilities": "acp-initialize",
+    "runtimeSequence": [
+      "check-dependencies",
+      "start-local-runtime",
+      "initialize-protocol",
+      "create-or-resume-session",
+      "read-capabilities",
+      "cache-snapshot"
+    ],
+    "probes": [
+      {
+        "command": "glm-acp-agent",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 5000
+      }
+    ],
+    "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+  },
   "configuration": [],
   "healthCheck": {
     "command": "glm-acp-agent",
