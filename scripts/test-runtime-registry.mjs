@@ -17,6 +17,21 @@ for (const agent of runtime.agents) {
   if (!agent.packageUrl || !/^[a-f0-9]{64}$/i.test(agent.sha256)) {
     throw new Error(`Missing package integrity metadata for ${agent.id}.`)
   }
+  const entry = agent.manifest.runtime.entry
+  if (agent.protocol === 'acp' && entry.resolve === 'agent-local-bin') {
+    if (!entry.command.includes('${agentStorage}/node_modules/.bin/')) {
+      throw new Error(`Local ACP entry is not agent-local for ${agent.id}.`)
+    }
+    if (!entry.package) throw new Error(`Local ACP entry has no package for ${agent.id}.`)
+    const managed = agent.manifest.dependencies?.find((dependency) => dependency.type === 'managedPackage')
+    if (!managed) throw new Error(`Local ACP entry has no managed packages for ${agent.id}.`)
+    if (!managed.packages.every((value) => /^(?:@[^/]+\/[^@]+|[^@]+)@[^@]+$/.test(value))) {
+      throw new Error(`Managed packages are not pinned for ${agent.id}.`)
+    }
+    if (!managed.integrity || Object.keys(managed.integrity).length !== managed.packages.length) {
+      throw new Error(`Managed package integrity metadata is incomplete for ${agent.id}.`)
+    }
+  }
 }
 
 console.log(`Tested ${runtime.agents.length} runtime registry entries.`)

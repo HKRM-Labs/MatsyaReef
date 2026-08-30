@@ -12,7 +12,7 @@
   ],
   "probes": [
     {
-      "command": "codex",
+      "command": "codex-acp",
       "args": [
         "--version"
       ],

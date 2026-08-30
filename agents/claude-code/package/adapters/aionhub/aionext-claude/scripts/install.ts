@@ -8,7 +8,7 @@ if (!dir) {
   process.exit(1);
 }
 
-const PKGS = ["@anthropic-ai/claude-code", "@agentclientprotocol/claude-agent-acp"];
+const PKGS = ["@anthropic-ai/claude-code@2.1.251", "@agentclientprotocol/claude-agent-acp@0.70.0"];
 
 const registries: { name: string; url: string }[] = [
   { name: "npm 官方源", url: "https://registry.npmjs.org" },

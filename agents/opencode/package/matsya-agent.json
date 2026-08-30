@@ -23,10 +23,12 @@
     "protocol": "acp",
     "transport": "stdio",
     "entry": {
-      "command": "opencode",
+      "command": "${agentStorage}/node_modules/.bin/opencode",
       "args": [
         "acp"
-      ]
+      ],
+      "resolve": "agent-local-bin",
+      "package": "opencode-ai"
     },
     "prompt": {
       "mode": "stdin",
@@ -37,39 +39,21 @@
   },
   "dependencies": [
     {
-      "id": "opencode-command",
-      "type": "externalCommand",
-      "command": "opencode",
-      "alternatives": [
-        "opencode",
-        "open-code",
-        "opencl-code"
-      ],
-      "required": true,
-      "detect": {
-        "command": "opencode",
-        "args": [
-          "--version"
-        ]
-      },
-      "install": {
-        "strategy": "user-guided",
-        "instructions": "Install OpenCode locally, then click Check Again in Matsya."
-      }
-    },
-    {
       "id": "opencode-managed-package",
       "type": "managedPackage",
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "opencode-ai"
+        "opencode-ai@1.18.25"
       ],
       "required": true,
+      "integrity": {
+        "opencode-ai@1.18.25": "sha512-pS4RKJ9eKwU7Dp5G5pdj1rhMnpG5APixXzfTKNoFqv9aFVI36Rnza2jESvKifxyPZlsA65MQB03WCArY0EK6mg=="
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save opencode-ai"
+        "command": "bun add --cwd ${agentStorage} --no-save opencode-ai@1.18.25"
       }
     }
   ],
@@ -130,10 +114,11 @@
   },
   "configuration": [],
   "healthCheck": {
-    "command": "opencode",
+    "command": "${agentStorage}/node_modules/.bin/opencode",
     "args": [
       "--version"
     ],
+    "resolve": "agent-local-bin",
     "timeoutMs": 5000
   },
   "auth": null,
@@ -417,9 +402,17 @@
       "entryArgs": [
         "acp"
       ],
+      "managedOnly": true,
       "managedPackages": [
-        "opencode-ai"
+        "opencode-ai@1.18.25"
       ],
+      "localLauncher": {
+        "binary": "opencode",
+        "package": "opencode-ai",
+        "args": [
+          "acp"
+        ]
+      },
       "aionHubExtension": "aionext-opencode",
       "adapter": "aionext-opencode",
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"

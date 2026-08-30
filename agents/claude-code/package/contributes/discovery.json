@@ -12,7 +12,7 @@
   ],
   "probes": [
     {
-      "command": "bunx",
+      "command": "claude-agent-acp",
       "args": [
         "--version"
       ],

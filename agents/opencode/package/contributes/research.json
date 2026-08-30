@@ -13,9 +13,17 @@
     "entryArgs": [
       "acp"
     ],
+    "managedOnly": true,
     "managedPackages": [
-      "opencode-ai"
+      "opencode-ai@1.18.25"
     ],
+    "localLauncher": {
+      "binary": "opencode",
+      "package": "opencode-ai",
+      "args": [
+        "acp"
+      ]
+    },
     "aionHubExtension": "aionext-opencode",
     "adapter": "aionext-opencode",
     "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"

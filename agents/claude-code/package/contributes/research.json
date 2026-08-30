@@ -10,14 +10,17 @@
     "transport": "stdio",
     "runtimeType": "acp",
     "packageClass": "acp-adapter",
-    "entryCommand": "bunx",
-    "entryArgs": [
-      "@agentclientprotocol/claude-agent-acp"
-    ],
+    "entryCommand": "claude-agent-acp",
+    "entryArgs": [],
+    "managedOnly": true,
     "managedPackages": [
-      "@anthropic-ai/claude-code",
-      "@agentclientprotocol/claude-agent-acp"
+      "@anthropic-ai/claude-code@2.1.251",
+      "@agentclientprotocol/claude-agent-acp@0.70.0"
     ],
+    "localLauncher": {
+      "binary": "claude-agent-acp",
+      "package": "@agentclientprotocol/claude-agent-acp"
+    },
     "sidecar": null,
     "aionHubExtension": "aionext-claude",
     "adapter": "aionext-claude",

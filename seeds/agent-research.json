@@ -49,7 +49,7 @@
       "id": "claude-code",
       "status": "verified",
       "sources": ["https://docs.anthropic.com/en/docs/claude-code/cli-usage", "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"],
-      "integration": {"protocol": "acp", "transport": "stdio", "runtimeType": "acp", "packageClass": "acp-adapter", "entryCommand": "bunx", "entryArgs": ["@agentclientprotocol/claude-agent-acp"], "managedPackages": ["@anthropic-ai/claude-code", "@agentclientprotocol/claude-agent-acp"], "sidecar": null, "aionHubExtension": "aionext-claude", "adapter": "aionext-claude", "skillsDirs": [".claude/skills"], "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"},
+      "integration": {"protocol": "acp", "transport": "stdio", "runtimeType": "acp", "packageClass": "acp-adapter", "entryCommand": "claude-agent-acp", "entryArgs": [], "managedOnly": true, "managedPackages": ["@anthropic-ai/claude-code@2.1.251", "@agentclientprotocol/claude-agent-acp@0.70.0"], "localLauncher": {"binary": "claude-agent-acp", "package": "@agentclientprotocol/claude-agent-acp"}, "sidecar": null, "aionHubExtension": "aionext-claude", "adapter": "aionext-claude", "skillsDirs": [".claude/skills"], "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"},
       "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "permissions", "sessions", "resumeSessions", "slashCommands", "skills", "mcp", "auth"], "runtime": ["models", "modes", "planUpdates", "diffPreviews", "cancellation"]},
       "commands": ["help", "clear", "compact", "config", "mcp", "memory", "permissions", "resume"],
       "skills": {"support": "declared", "reload": "runtime"},
@@ -68,7 +68,7 @@
       "id": "codex",
       "status": "verified",
       "sources": ["https://help.openai.com/en/articles/11096431", "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"],
-      "integration": {"entryCommand": "codex", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": [], "managedPackages": ["@openai/codex", "@zed-industries/codex-acp"], "aionHubExtension": "aionext-codex", "adapter": "aionext-codex", "skillsDirs": [".codex/skills"], "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"},
+      "integration": {"entryCommand": "codex-acp", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": [], "managedOnly": true, "managedPackageManager": "npm", "managedPackages": ["@openai/codex@0.151.0", "@agentclientprotocol/codex-acp@1.7.0"], "localLauncher": {"binary": "codex-acp", "package": "@agentclientprotocol/codex-acp"}, "aionHubExtension": "aionext-codex", "adapter": "aionext-codex", "skillsDirs": [".codex/skills"], "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"},
       "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "permissions", "promptImage", "promptAudio", "sessions", "resumeSessions", "skills", "mcp", "auth"], "runtime": ["models", "modes", "planUpdates", "diffPreviews", "cancellation", "slashCommands"]},
       "skills": {"support": "declared"},
       "mcp": {"support": "runtime", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
@@ -262,7 +262,7 @@
       "id": "opencode",
       "status": "verified",
       "sources": ["https://thdxr.dev.opencode.ai/docs/cli/", "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"],
-      "integration": {"entryCommand": "opencode", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": ["acp"], "managedPackages": ["opencode-ai"], "aionHubExtension": "aionext-opencode", "adapter": "aionext-opencode", "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"},
+      "integration": {"entryCommand": "opencode", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": ["acp"], "managedOnly": true, "managedPackages": ["opencode-ai@1.18.25"], "localLauncher": {"binary": "opencode", "package": "opencode-ai", "args": ["acp"]}, "aionHubExtension": "aionext-opencode", "adapter": "aionext-opencode", "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"},
       "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "permissions", "sessions", "resumeSessions", "modelSwitching", "modeSwitching", "mcp", "auth"], "runtime": ["models", "skills", "slashCommands"]},
       "mcp": {"support": "runtime", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
     },

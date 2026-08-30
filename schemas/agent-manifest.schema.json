@@ -28,7 +28,15 @@
         "type": { "enum": ["builtin", "stdio", "acp", "sidecar", "http"] },
         "protocol": { "type": "string" },
         "transport": { "type": "string" },
-        "entry": { "type": "object" }
+        "entry": {
+          "type": "object",
+          "properties": {
+            "command": { "type": "string" },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "resolve": { "enum": ["agent-local-bin"] },
+            "package": { "type": "string" }
+          }
+        }
       }
     },
     "dependencies": {

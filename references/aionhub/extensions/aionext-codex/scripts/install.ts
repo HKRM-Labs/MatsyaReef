@@ -8,7 +8,7 @@ if (!dir) {
   process.exit(1);
 }
 
-const PKGS = ["@openai/codex", "@zed-industries/codex-acp"];
+const PKGS = ["@openai/codex@0.151.0", "@agentclientprotocol/codex-acp@1.7.0"];
 
 const registries: { name: string; url: string }[] = [
   { name: "npm 官方源", url: "https://registry.npmjs.org" },

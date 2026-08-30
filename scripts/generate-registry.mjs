@@ -84,13 +84,22 @@ function generateAgent(agent) {
   const promptArgs = profile.promptArgs ?? (runtimeType === 'builtin' ? ['chat'] : [])
   const dependencyRequired = profile.dependencyStrategy !== 'none' && !agent.isBundled
 
+  const runtimeEntry = runtimeType === 'builtin'
+    ? { builtinId: agent.id }
+    : profile.localLauncher
+      ? {
+          command: '${agentStorage}/node_modules/.bin/' + profile.localLauncher.binary,
+          args: profile.localLauncher.args ?? args,
+          resolve: 'agent-local-bin',
+          package: profile.localLauncher.package,
+        }
+      : { command: primaryCommand, args }
+
   const runtime = {
     type: runtimeType,
     protocol,
     transport,
-    entry: runtimeType === 'builtin'
-      ? { builtinId: agent.id }
-      : { command: primaryCommand, args },
+    entry: runtimeEntry,
     prompt: { mode: promptMode, args: promptArgs },
     outputFormat: profile.outputFormat ?? 'text',
     workingDirectory: profile.workingDirectory ?? '${workspace}',
@@ -107,8 +116,11 @@ function generateAgent(agent) {
   const healthCheck = runtimeType === 'builtin'
     ? { type: 'builtin', id: agent.id }
     : {
-        command: primaryCommand,
+        command: profile.localLauncher
+          ? '${agentStorage}/node_modules/.bin/' + profile.localLauncher.binary
+          : primaryCommand,
         args: profile.healthArgs ?? ['--version'],
+        ...(profile.localLauncher ? { resolve: 'agent-local-bin' } : {}),
         timeoutMs: profile.healthTimeoutMs ?? 5000,
       }
 
@@ -272,7 +284,8 @@ function generateAgent(agent) {
 function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
   if (!dependencyRequired) return []
 
-  const dependencies = [{
+  const dependencies = []
+  if (!profile.managedOnly) dependencies.push({
     id: `${agent.id}-command`,
     type: 'externalCommand',
     command: primaryCommand,
@@ -286,7 +299,7 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
       strategy: profile.dependencyStrategy ?? 'user-guided',
       instructions: `Install ${agent.name} locally, then click Check Again in Matsya.`,
     },
-  }]
+  })
 
   if (profile.managedPackages?.length) {
     const manager = profile.managedPackageManager ?? 'bun'
@@ -298,6 +311,7 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
       scope: 'agent-local',
       packages: profile.managedPackages,
       required: true,
+      ...(profile.managedPackageIntegrity ? { integrity: profile.managedPackageIntegrity } : {}),
       install: {
         strategy: 'agent-local',
         workingDirectory: '${agentStorage}',

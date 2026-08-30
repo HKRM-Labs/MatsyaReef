@@ -3,10 +3,12 @@
   "protocol": "acp",
   "transport": "stdio",
   "entry": {
-    "command": "opencode",
+    "command": "${agentStorage}/node_modules/.bin/opencode",
     "args": [
       "acp"
-    ]
+    ],
+    "resolve": "agent-local-bin",
+    "package": "opencode-ai"
   },
   "prompt": {
     "mode": "stdin",

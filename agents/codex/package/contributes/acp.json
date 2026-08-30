@@ -1,7 +1,7 @@
 {
   "protocol": "acp",
   "transport": "stdio",
-  "command": "codex",
+  "command": "codex-acp",
   "args": [],
   "adapter": "aionext-codex"
 }

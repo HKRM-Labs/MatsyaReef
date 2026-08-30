@@ -1,9 +1,7 @@
 {
   "protocol": "acp",
   "transport": "stdio",
-  "command": "bunx",
-  "args": [
-    "@agentclientprotocol/claude-agent-acp"
-  ],
+  "command": "claude-agent-acp",
+  "args": [],
   "adapter": "aionext-claude"
 }

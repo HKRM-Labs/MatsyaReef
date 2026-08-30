@@ -22,27 +22,30 @@ if (!all && ids.length !== 1) {
   } else {
     const results = await Promise.all(agents.map((agent) => probe(agent)))
     for (const result of results) {
-      console.log(`${result.ok ? 'PASS' : 'SKIP'} ${result.id}${result.detail ? `: ${result.detail}` : ''}`)
+      console.log(`${result.status} ${result.id}${result.detail ? `: ${result.detail}` : ''}`)
     }
-    if (results.some((result) => !result.ok)) process.exitCode = 1
+    if (results.some((result) => result.status === 'FAIL')) process.exitCode = 1
   }
 }
 
 function probe(agent) {
-  if (agent.runtimeType === 'builtin') return Promise.resolve({ id: agent.id, ok: true, detail: 'built-in runtime' })
+  if (agent.runtimeType === 'builtin') return Promise.resolve({ id: agent.id, status: 'PASS', detail: 'built-in runtime' })
   const manifest = readJson(join(root, 'agents', agent.id, 'package', 'matsya-agent.json'))
   const health = manifest.healthCheck
   if (!health?.command || !Array.isArray(health.args)) {
-    return Promise.resolve({ id: agent.id, ok: false, detail: 'no safe health command declared' })
+    return Promise.resolve({ id: agent.id, status: 'FAIL', detail: 'no safe health command declared' })
+  }
+  if (health.command.includes('${agentStorage}')) {
+    return Promise.resolve({ id: agent.id, status: 'SKIP', detail: 'agent-local setup required' })
   }
 
   return new Promise((resolveResult) => {
     execFile(health.command, health.args, { timeout: health.timeoutMs ?? 5000, windowsHide: true }, (error, stdout, stderr) => {
       if (error) {
-        resolveResult({ id: agent.id, ok: false, detail: error.code === 'ENOENT' ? 'not installed' : (stderr || error.message).trim() })
+        resolveResult({ id: agent.id, status: error.code === 'ENOENT' ? 'SKIP' : 'FAIL', detail: error.code === 'ENOENT' ? 'not installed' : (stderr || error.message).trim() })
         return
       }
-      resolveResult({ id: agent.id, ok: true, detail: (stdout || stderr || 'health check passed').trim().split(/\r?\n/)[0] })
+      resolveResult({ id: agent.id, status: 'PASS', detail: (stdout || stderr || 'health check passed').trim().split(/\r?\n/)[0] })
     })
   })
 }

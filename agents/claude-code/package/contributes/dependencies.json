@@ -1,38 +1,23 @@
 {
   "dependencies": [
     {
-      "id": "claude-code-command",
-      "type": "externalCommand",
-      "command": "bunx",
-      "alternatives": [
-        "claude"
-      ],
-      "required": true,
-      "detect": {
-        "command": "bunx",
-        "args": [
-          "--version"
-        ]
-      },
-      "install": {
-        "strategy": "user-guided",
-        "instructions": "Install Claude Code locally, then click Check Again in Matsya."
-      }
-    },
-    {
       "id": "claude-code-managed-package",
       "type": "managedPackage",
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@anthropic-ai/claude-code",
-        "@agentclientprotocol/claude-agent-acp"
+        "@anthropic-ai/claude-code@2.1.251",
+        "@agentclientprotocol/claude-agent-acp@0.70.0"
       ],
       "required": true,
+      "integrity": {
+        "@anthropic-ai/claude-code@2.1.251": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ==",
+        "@agentclientprotocol/claude-agent-acp@0.70.0": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code @agentclientprotocol/claude-agent-acp"
+        "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code@2.1.251 @agentclientprotocol/claude-agent-acp@0.70.0"
       }
     }
   ]

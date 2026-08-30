@@ -1,0 +1,66 @@
+# Matsya Reef Client Contract
+
+Matsya Reef is a read-only distribution API for local agent integrations. It
+does not execute an agent or host a model.
+
+## Registry
+
+Matsya consumes `runtime-registry.json` from the repository raw URL. The
+registry contains `schemaVersion`, display metadata, and one `agents` entry per
+agent. Each entry contains the stable agent ID, latest package version, runtime
+protocol, package URL, and SHA-256 checksum, plus the complete embedded
+`matsya-agent.json` manifest.
+
+Matsya must validate the registry before replacing its embedded or cached
+registry. An invalid remote response is ignored and the last validated cache,
+then the embedded registry, is used.
+
+## Package
+
+Each package URL is a gzip tar archive. Matsya must verify the declared SHA-256
+before extraction and reject absolute paths, parent traversal, symbolic links,
+and hard links. The archive contains the integration contract and adapter
+assets. It is not a copy of the third-party agent's credentials or model data.
+
+## Runtime
+
+`runtime.entry.resolve: agent-local-bin` means the command is a path template
+under the agent's local installation directory. Matsya resolves the platform
+launcher (`.exe`, `.cmd`, or `.ps1` on Windows) without invoking a shell. Other
+entries are user-managed local commands.
+
+The protocol determines the connection lifecycle:
+
+- `builtin`: Matsya-owned runtime.
+- `stdio`: local command with the manifest's input/output contract.
+- `acp`: local JSON-RPC process; Matsya sends `initialize`, then
+  `session/new`, then session messages.
+- `sidecar`: local managed process with a declared readiness and shutdown
+  contract.
+- `http`: local or user-configured endpoint with a declared health and request
+  contract.
+- `sdk`: a future typed local SDK contract; it must not be emitted until an
+  implementation and fixture exist.
+
+Existing installations that predate `agent-local-bin` must be treated as
+legacy. Matsya must ignore their old global ACP command for connection, remove
+only the matching agent/version Reef directory when its archive checksum
+changes, and run setup again. User-installed CLI commands remain untouched.
+
+## Setup
+
+`dependencies` is declarative. Only typed, allowlisted operations may be
+executed by Matsya. `managedPackage` supports the declared package manager and
+installs into the agent-local directory. External installers and arbitrary
+shell strings remain user-guided until a platform-specific implementation and
+test are published.
+
+The ready state means the package checksum, dependency setup, launcher health,
+and protocol handshake have all succeeded. Authentication is a separate state.
+
+## Capability discovery
+
+Static contributions describe only verified facts. Runtime responses take
+precedence for models, modes, commands, MCP capabilities, skills, and optional
+features. Unknown values remain unknown and must not produce an enabled UI
+control.

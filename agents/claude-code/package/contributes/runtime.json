@@ -3,10 +3,10 @@
   "protocol": "acp",
   "transport": "stdio",
   "entry": {
-    "command": "bunx",
-    "args": [
-      "@agentclientprotocol/claude-agent-acp"
-    ]
+    "command": "${agentStorage}/node_modules/.bin/claude-agent-acp",
+    "args": [],
+    "resolve": "agent-local-bin",
+    "package": "@agentclientprotocol/claude-agent-acp"
   },
   "prompt": {
     "mode": "stdin",

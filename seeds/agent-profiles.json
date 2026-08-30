@@ -48,9 +48,15 @@
       "protocol": "acp",
       "transport": "stdio",
       "packageClass": "acp-adapter",
-      "entryCommand": "bunx",
-      "entryArgs": ["@agentclientprotocol/claude-agent-acp"],
-      "managedPackages": ["@anthropic-ai/claude-code", "@agentclientprotocol/claude-agent-acp"],
+      "entryCommand": "claude-agent-acp",
+      "entryArgs": [],
+      "managedOnly": true,
+      "managedPackages": ["@anthropic-ai/claude-code@2.1.251", "@agentclientprotocol/claude-agent-acp@0.70.0"],
+      "managedPackageIntegrity": {
+        "@anthropic-ai/claude-code@2.1.251": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ==",
+        "@agentclientprotocol/claude-agent-acp@0.70.0": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
+      },
+      "localLauncher": { "binary": "claude-agent-acp", "package": "@agentclientprotocol/claude-agent-acp" },
       "aionHubExtension": "aionext-claude",
       "skillsDirs": [".claude/skills"],
       "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude",
@@ -93,7 +99,15 @@
       "runtimeType": "acp",
       "protocol": "acp",
       "packageClass": "acp-adapter",
-      "managedPackages": ["@openai/codex", "@zed-industries/codex-acp"],
+      "entryCommand": "codex-acp",
+      "managedOnly": true,
+      "managedPackageManager": "npm",
+      "managedPackages": ["@openai/codex@0.151.0", "@agentclientprotocol/codex-acp@1.7.0"],
+      "managedPackageIntegrity": {
+        "@openai/codex@0.151.0": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA==",
+        "@agentclientprotocol/codex-acp@1.7.0": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
+      },
+      "localLauncher": { "binary": "codex-acp", "package": "@agentclientprotocol/codex-acp" },
       "modes": [
         { "value": "read-only", "label": "Read Only", "args": ["--read-only"] },
         { "value": "default", "label": "Default", "args": [] },
@@ -177,8 +191,13 @@
       "runtimeType": "acp",
       "protocol": "acp",
       "entryArgs": ["acp"],
+      "managedOnly": true,
       "packageClass": "acp-adapter",
-      "managedPackages": ["opencode-ai"],
+      "managedPackages": ["opencode-ai@1.18.25"],
+      "managedPackageIntegrity": {
+        "opencode-ai@1.18.25": "sha512-pS4RKJ9eKwU7Dp5G5pdj1rhMnpG5APixXzfTKNoFqv9aFVI36Rnza2jESvKifxyPZlsA65MQB03WCArY0EK6mg=="
+      },
+      "localLauncher": { "binary": "opencode", "package": "opencode-ai", "args": ["acp"] },
       "modes": [
         { "value": "build", "label": "Build", "description": "Full build mode", "args": ["--agent", "build"] },
         { "value": "plan", "label": "Plan", "description": "Planning mode", "args": ["--agent", "plan"] },

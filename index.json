@@ -122,10 +122,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7151,
+      "installSizeBytes": 7392,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/versions/1.0.0/package.tgz",
-      "sha256": "9bfb2c790892611d33612b24f984c8ed18aeecbc9b8f69ac4e592d41213ec99e"
+      "sha256": "93258f2b110d85ac89a3033ef79b02a81b74502f3b654197b0f6de5988cf1c64"
     },
     {
       "id": "codebuddy",
@@ -162,10 +162,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6214,
+      "installSizeBytes": 6446,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/versions/1.0.0/package.tgz",
-      "sha256": "9159a49b2ef483401a2f775a6d679f41f131a60031929dc9884e795e7fdb7422"
+      "sha256": "eb2891a7869db559668f58bd375014f3f9d39fca24d2d44f6e504a5ff1c135ab"
     },
     {
       "id": "copilot",
@@ -655,10 +655,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 5928,
+      "installSizeBytes": 6060,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/versions/1.0.0/package.tgz",
-      "sha256": "094c75e5ecbf2345d8b96087c871ddff607d290d9f9a396be5449abb7e9a5fca"
+      "sha256": "c033437701e532d8c31cf9ad4d90b10410116ac5b535082ad98e13dd77e1f415"
     },
     {
       "id": "pi",

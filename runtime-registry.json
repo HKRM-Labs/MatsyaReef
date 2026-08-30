@@ -2207,10 +2207,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7151,
+      "installSizeBytes": 7392,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/versions/1.0.0/package.tgz",
-      "sha256": "9bfb2c790892611d33612b24f984c8ed18aeecbc9b8f69ac4e592d41213ec99e",
+      "sha256": "93258f2b110d85ac89a3033ef79b02a81b74502f3b654197b0f6de5988cf1c64",
       "executables": [
         "claude"
       ],
@@ -2239,10 +2239,10 @@
           "protocol": "acp",
           "transport": "stdio",
           "entry": {
-            "command": "bunx",
-            "args": [
-              "@agentclientprotocol/claude-agent-acp"
-            ]
+            "command": "${agentStorage}/node_modules/.bin/claude-agent-acp",
+            "args": [],
+            "resolve": "agent-local-bin",
+            "package": "@agentclientprotocol/claude-agent-acp"
           },
           "prompt": {
             "mode": "stdin",
@@ -2253,38 +2253,23 @@
         },
         "dependencies": [
           {
-            "id": "claude-code-command",
-            "type": "externalCommand",
-            "command": "bunx",
-            "alternatives": [
-              "claude"
-            ],
-            "required": true,
-            "detect": {
-              "command": "bunx",
-              "args": [
-                "--version"
-              ]
-            },
-            "install": {
-              "strategy": "user-guided",
-              "instructions": "Install Claude Code locally, then click Check Again in Matsya."
-            }
-          },
-          {
             "id": "claude-code-managed-package",
             "type": "managedPackage",
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@anthropic-ai/claude-code",
-              "@agentclientprotocol/claude-agent-acp"
+              "@anthropic-ai/claude-code@2.1.251",
+              "@agentclientprotocol/claude-agent-acp@0.70.0"
             ],
             "required": true,
+            "integrity": {
+              "@anthropic-ai/claude-code@2.1.251": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ==",
+              "@agentclientprotocol/claude-agent-acp@0.70.0": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code @agentclientprotocol/claude-agent-acp"
+              "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code@2.1.251 @agentclientprotocol/claude-agent-acp@0.70.0"
             }
           }
         ],
@@ -2322,7 +2307,7 @@
           "setupRequired": true,
           "confirmationRequired": true,
           "steps": [
-            "Check whether 'bunx' is available.",
+            "Check whether 'claude-agent-acp' is available.",
             "Install or enable Claude Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
@@ -2352,7 +2337,7 @@
           ],
           "probes": [
             {
-              "command": "bunx",
+              "command": "claude-agent-acp",
               "args": [
                 "--version"
               ],
@@ -2363,10 +2348,11 @@
         },
         "configuration": [],
         "healthCheck": {
-          "command": "bunx",
+          "command": "${agentStorage}/node_modules/.bin/claude-agent-acp",
           "args": [
             "--version"
           ],
+          "resolve": "agent-local-bin",
           "timeoutMs": 5000
         },
         "auth": {
@@ -2645,7 +2631,7 @@
             ],
             "probes": [
               {
-                "command": "bunx",
+                "command": "claude-agent-acp",
                 "args": [
                   "--version"
                 ],
@@ -2681,14 +2667,17 @@
             "transport": "stdio",
             "runtimeType": "acp",
             "packageClass": "acp-adapter",
-            "entryCommand": "bunx",
-            "entryArgs": [
-              "@agentclientprotocol/claude-agent-acp"
-            ],
+            "entryCommand": "claude-agent-acp",
+            "entryArgs": [],
+            "managedOnly": true,
             "managedPackages": [
-              "@anthropic-ai/claude-code",
-              "@agentclientprotocol/claude-agent-acp"
+              "@anthropic-ai/claude-code@2.1.251",
+              "@agentclientprotocol/claude-agent-acp@0.70.0"
             ],
+            "localLauncher": {
+              "binary": "claude-agent-acp",
+              "package": "@agentclientprotocol/claude-agent-acp"
+            },
             "sidecar": null,
             "aionHubExtension": "aionext-claude",
             "adapter": "aionext-claude",
@@ -3231,10 +3220,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6214,
+      "installSizeBytes": 6446,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/versions/1.0.0/package.tgz",
-      "sha256": "9159a49b2ef483401a2f775a6d679f41f131a60031929dc9884e795e7fdb7422",
+      "sha256": "eb2891a7869db559668f58bd375014f3f9d39fca24d2d44f6e504a5ff1c135ab",
       "executables": [
         "codex",
         "codex-cli",
@@ -3267,8 +3256,10 @@
           "protocol": "acp",
           "transport": "stdio",
           "entry": {
-            "command": "codex",
-            "args": []
+            "command": "${agentStorage}/node_modules/.bin/codex-acp",
+            "args": [],
+            "resolve": "agent-local-bin",
+            "package": "@agentclientprotocol/codex-acp"
           },
           "prompt": {
             "mode": "stdin",
@@ -3279,42 +3270,23 @@
         },
         "dependencies": [
           {
-            "id": "codex-command",
-            "type": "externalCommand",
-            "command": "codex",
-            "alternatives": [
-              "codex",
-              "codex-cli",
-              "codex-code",
-              "openai-codex",
-              "codex-agent"
-            ],
-            "required": true,
-            "detect": {
-              "command": "codex",
-              "args": [
-                "--version"
-              ]
-            },
-            "install": {
-              "strategy": "user-guided",
-              "instructions": "Install Codex CLI locally, then click Check Again in Matsya."
-            }
-          },
-          {
             "id": "codex-managed-package",
             "type": "managedPackage",
-            "manager": "bun",
+            "manager": "npm",
             "scope": "agent-local",
             "packages": [
-              "@openai/codex",
-              "@zed-industries/codex-acp"
+              "@openai/codex@0.151.0",
+              "@agentclientprotocol/codex-acp@1.7.0"
             ],
             "required": true,
+            "integrity": {
+              "@openai/codex@0.151.0": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA==",
+              "@agentclientprotocol/codex-acp@1.7.0": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @openai/codex @zed-industries/codex-acp"
+              "command": "npm install --prefix ${agentStorage} --no-save @openai/codex@0.151.0 @agentclientprotocol/codex-acp@1.7.0"
             }
           }
         ],
@@ -3336,7 +3308,7 @@
           "setupRequired": true,
           "confirmationRequired": true,
           "steps": [
-            "Check whether 'codex' is available.",
+            "Check whether 'codex-acp' is available.",
             "Install or enable Codex CLI using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
@@ -3366,7 +3338,7 @@
           ],
           "probes": [
             {
-              "command": "codex",
+              "command": "codex-acp",
               "args": [
                 "--version"
               ],
@@ -3377,10 +3349,11 @@
         },
         "configuration": [],
         "healthCheck": {
-          "command": "codex",
+          "command": "${agentStorage}/node_modules/.bin/codex-acp",
           "args": [
             "--version"
           ],
+          "resolve": "agent-local-bin",
           "timeoutMs": 5000
         },
         "auth": null,
@@ -3616,7 +3589,7 @@
             ],
             "probes": [
               {
-                "command": "codex",
+                "command": "codex-acp",
                 "args": [
                   "--version"
                 ],
@@ -3648,15 +3621,21 @@
             "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
           ],
           "integration": {
-            "entryCommand": "codex",
+            "entryCommand": "codex-acp",
             "protocol": "acp",
             "runtimeType": "acp",
             "packageClass": "acp-adapter",
             "entryArgs": [],
+            "managedOnly": true,
+            "managedPackageManager": "npm",
             "managedPackages": [
-              "@openai/codex",
-              "@zed-industries/codex-acp"
+              "@openai/codex@0.151.0",
+              "@agentclientprotocol/codex-acp@1.7.0"
             ],
+            "localLauncher": {
+              "binary": "codex-acp",
+              "package": "@agentclientprotocol/codex-acp"
+            },
             "aionHubExtension": "aionext-codex",
             "adapter": "aionext-codex",
             "skillsDirs": [
@@ -14221,10 +14200,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 5928,
+      "installSizeBytes": 6060,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/versions/1.0.0/package.tgz",
-      "sha256": "094c75e5ecbf2345d8b96087c871ddff607d290d9f9a396be5449abb7e9a5fca",
+      "sha256": "c033437701e532d8c31cf9ad4d90b10410116ac5b535082ad98e13dd77e1f415",
       "executables": [
         "opencode",
         "open-code",
@@ -14255,10 +14234,12 @@
           "protocol": "acp",
           "transport": "stdio",
           "entry": {
-            "command": "opencode",
+            "command": "${agentStorage}/node_modules/.bin/opencode",
             "args": [
               "acp"
-            ]
+            ],
+            "resolve": "agent-local-bin",
+            "package": "opencode-ai"
           },
           "prompt": {
             "mode": "stdin",
@@ -14269,39 +14250,21 @@
         },
         "dependencies": [
           {
-            "id": "opencode-command",
-            "type": "externalCommand",
-            "command": "opencode",
-            "alternatives": [
-              "opencode",
-              "open-code",
-              "opencl-code"
-            ],
-            "required": true,
-            "detect": {
-              "command": "opencode",
-              "args": [
-                "--version"
-              ]
-            },
-            "install": {
-              "strategy": "user-guided",
-              "instructions": "Install OpenCode locally, then click Check Again in Matsya."
-            }
-          },
-          {
             "id": "opencode-managed-package",
             "type": "managedPackage",
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "opencode-ai"
+              "opencode-ai@1.18.25"
             ],
             "required": true,
+            "integrity": {
+              "opencode-ai@1.18.25": "sha512-pS4RKJ9eKwU7Dp5G5pdj1rhMnpG5APixXzfTKNoFqv9aFVI36Rnza2jESvKifxyPZlsA65MQB03WCArY0EK6mg=="
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save opencode-ai"
+              "command": "bun add --cwd ${agentStorage} --no-save opencode-ai@1.18.25"
             }
           }
         ],
@@ -14362,10 +14325,11 @@
         },
         "configuration": [],
         "healthCheck": {
-          "command": "opencode",
+          "command": "${agentStorage}/node_modules/.bin/opencode",
           "args": [
             "--version"
           ],
+          "resolve": "agent-local-bin",
           "timeoutMs": 5000
         },
         "auth": null,
@@ -14649,9 +14613,17 @@
             "entryArgs": [
               "acp"
             ],
+            "managedOnly": true,
             "managedPackages": [
-              "opencode-ai"
+              "opencode-ai@1.18.25"
             ],
+            "localLauncher": {
+              "binary": "opencode",
+              "package": "opencode-ai",
+              "args": [
+                "acp"
+              ]
+            },
             "aionHubExtension": "aionext-opencode",
             "adapter": "aionext-opencode",
             "source": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"

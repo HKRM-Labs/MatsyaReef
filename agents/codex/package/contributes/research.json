@@ -6,15 +6,21 @@
     "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
   ],
   "integration": {
-    "entryCommand": "codex",
+    "entryCommand": "codex-acp",
     "protocol": "acp",
     "runtimeType": "acp",
     "packageClass": "acp-adapter",
     "entryArgs": [],
+    "managedOnly": true,
+    "managedPackageManager": "npm",
     "managedPackages": [
-      "@openai/codex",
-      "@zed-industries/codex-acp"
+      "@openai/codex@0.151.0",
+      "@agentclientprotocol/codex-acp@1.7.0"
     ],
+    "localLauncher": {
+      "binary": "codex-acp",
+      "package": "@agentclientprotocol/codex-acp"
+    },
     "aionHubExtension": "aionext-codex",
     "adapter": "aionext-codex",
     "skillsDirs": [

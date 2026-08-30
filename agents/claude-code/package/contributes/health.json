@@ -1,7 +1,8 @@
 {
-  "command": "bunx",
+  "command": "${agentStorage}/node_modules/.bin/claude-agent-acp",
   "args": [
     "--version"
   ],
+  "resolve": "agent-local-bin",
   "timeoutMs": 5000
 }

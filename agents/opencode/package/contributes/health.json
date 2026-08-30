@@ -1,7 +1,8 @@
 {
-  "command": "opencode",
+  "command": "${agentStorage}/node_modules/.bin/opencode",
   "args": [
     "--version"
   ],
+  "resolve": "agent-local-bin",
   "timeoutMs": 5000
 }

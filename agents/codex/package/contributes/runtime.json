@@ -3,8 +3,10 @@
   "protocol": "acp",
   "transport": "stdio",
   "entry": {
-    "command": "codex",
-    "args": []
+    "command": "${agentStorage}/node_modules/.bin/codex-acp",
+    "args": [],
+    "resolve": "agent-local-bin",
+    "package": "@agentclientprotocol/codex-acp"
   },
   "prompt": {
     "mode": "stdin",

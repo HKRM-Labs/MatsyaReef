@@ -2,7 +2,7 @@
   "setupRequired": true,
   "confirmationRequired": true,
   "steps": [
-    "Check whether 'codex' is available.",
+    "Check whether 'codex-acp' is available.",
     "Install or enable Codex CLI using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],

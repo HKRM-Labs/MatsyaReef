@@ -2,7 +2,7 @@
   "setupRequired": true,
   "confirmationRequired": true,
   "steps": [
-    "Check whether 'bunx' is available.",
+    "Check whether 'claude-agent-acp' is available.",
     "Install or enable Claude Code using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],

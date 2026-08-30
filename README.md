@@ -59,6 +59,7 @@ MatsyaReef/
     test-packages.mjs
     test-research.mjs
     probe-agent.mjs
+    test-local-runtime.mjs
 ```
 
 ## Agent Package Rule
@@ -106,6 +107,8 @@ The expected product flow is:
 
 The registry is static distribution, not an execution service. `index.json`, `runtime-registry.json`, and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally. Packages never run install scripts automatically, and external binaries remain user-managed local dependencies.
 
+The stable client contract is documented in `docs/reef-client-contract.md`.
+
 ## Development
 
 Generate the registry after editing `seeds/agents.json`:
@@ -134,3 +137,9 @@ command, normally `--version`; it never installs a dependency or sends a user
 prompt. `npm run probe -- --all` checks every declared health command and is
 expected to report missing commands on machines where those agents are not
 installed.
+
+For an isolated setup and ACP handshake test, use `npm run test:local --
+--setup --acp <agent-id>`. It installs only into a temporary directory, sends
+`initialize` and `session/new`, never sends a prompt, and removes the temporary
+directory when finished. Use `npm run test:local -- --dry-run --all` to inspect
+all plans without downloading or changing files.

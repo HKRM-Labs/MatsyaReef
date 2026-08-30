@@ -23,8 +23,10 @@
     "protocol": "acp",
     "transport": "stdio",
     "entry": {
-      "command": "codex",
-      "args": []
+      "command": "${agentStorage}/node_modules/.bin/codex-acp",
+      "args": [],
+      "resolve": "agent-local-bin",
+      "package": "@agentclientprotocol/codex-acp"
     },
     "prompt": {
       "mode": "stdin",
@@ -35,42 +37,23 @@
   },
   "dependencies": [
     {
-      "id": "codex-command",
-      "type": "externalCommand",
-      "command": "codex",
-      "alternatives": [
-        "codex",
-        "codex-cli",
-        "codex-code",
-        "openai-codex",
-        "codex-agent"
-      ],
-      "required": true,
-      "detect": {
-        "command": "codex",
-        "args": [
-          "--version"
-        ]
-      },
-      "install": {
-        "strategy": "user-guided",
-        "instructions": "Install Codex CLI locally, then click Check Again in Matsya."
-      }
-    },
-    {
       "id": "codex-managed-package",
       "type": "managedPackage",
-      "manager": "bun",
+      "manager": "npm",
       "scope": "agent-local",
       "packages": [
-        "@openai/codex",
-        "@zed-industries/codex-acp"
+        "@openai/codex@0.151.0",
+        "@agentclientprotocol/codex-acp@1.7.0"
       ],
       "required": true,
+      "integrity": {
+        "@openai/codex@0.151.0": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA==",
+        "@agentclientprotocol/codex-acp@1.7.0": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @openai/codex @zed-industries/codex-acp"
+        "command": "npm install --prefix ${agentStorage} --no-save @openai/codex@0.151.0 @agentclientprotocol/codex-acp@1.7.0"
       }
     }
   ],
@@ -92,7 +75,7 @@
     "setupRequired": true,
     "confirmationRequired": true,
     "steps": [
-      "Check whether 'codex' is available.",
+      "Check whether 'codex-acp' is available.",
       "Install or enable Codex CLI using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
@@ -122,7 +105,7 @@
     ],
     "probes": [
       {
-        "command": "codex",
+        "command": "codex-acp",
         "args": [
           "--version"
         ],
@@ -133,10 +116,11 @@
   },
   "configuration": [],
   "healthCheck": {
-    "command": "codex",
+    "command": "${agentStorage}/node_modules/.bin/codex-acp",
     "args": [
       "--version"
     ],
+    "resolve": "agent-local-bin",
     "timeoutMs": 5000
   },
   "auth": null,
@@ -372,7 +356,7 @@
       ],
       "probes": [
         {
-          "command": "codex",
+          "command": "codex-acp",
           "args": [
             "--version"
           ],
@@ -404,15 +388,21 @@
       "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
     ],
     "integration": {
-      "entryCommand": "codex",
+      "entryCommand": "codex-acp",
       "protocol": "acp",
       "runtimeType": "acp",
       "packageClass": "acp-adapter",
       "entryArgs": [],
+      "managedOnly": true,
+      "managedPackageManager": "npm",
       "managedPackages": [
-        "@openai/codex",
-        "@zed-industries/codex-acp"
+        "@openai/codex@0.151.0",
+        "@agentclientprotocol/codex-acp@1.7.0"
       ],
+      "localLauncher": {
+        "binary": "codex-acp",
+        "package": "@agentclientprotocol/codex-acp"
+      },
       "aionHubExtension": "aionext-codex",
       "adapter": "aionext-codex",
       "skillsDirs": [

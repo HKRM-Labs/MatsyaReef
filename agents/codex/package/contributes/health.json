@@ -1,7 +1,8 @@
 {
-  "command": "codex",
+  "command": "${agentStorage}/node_modules/.bin/codex-acp",
   "args": [
     "--version"
   ],
+  "resolve": "agent-local-bin",
   "timeoutMs": 5000
 }
