@@ -45,6 +45,10 @@
         "buddy"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "codebuddy",
         "args": [
@@ -62,13 +66,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@tencent-ai/codebuddy-code"
+        "@tencent-ai/codebuddy-code@2.142.0"
       ],
       "required": true,
+      "integrity": {
+        "@tencent-ai/codebuddy-code@2.142.0": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@tencent-ai/codebuddy-code",
+            "version": "2.142.0",
+            "integrity": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @tencent-ai/codebuddy-code"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @tencent-ai/codebuddy-code@2.142.0"
       }
     }
   ],
@@ -94,6 +116,27 @@
       "Install or enable CodeBuddy using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [
       ".codebuddy/skills"
     ],
@@ -389,6 +432,23 @@
     "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy",
     "adapter": "aionext-codebuddy",
     "note": "Runtime profile follows Matsya local agent behavior."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "codebuddy",

@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "kilo-command",
@@ -8,6 +26,10 @@
         "kilo"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "kilo",
         "args": [
@@ -25,13 +47,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@kilocode/cli"
+        "@kilocode/cli@7.5.6"
       ],
       "required": true,
+      "integrity": {
+        "@kilocode/cli@7.5.6": "sha512-hdMYemk8732iILsYKUR1TijKv4IjUsJKMYOytUm2bE9m29Lsl+u3txs6aK9x6w2MhTp3HaVjq/O9s7j8IMfLZg=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@kilocode/cli",
+            "version": "7.5.6",
+            "integrity": "sha512-hdMYemk8732iILsYKUR1TijKv4IjUsJKMYOytUm2bE9m29Lsl+u3txs6aK9x6w2MhTp3HaVjq/O9s7j8IMfLZg=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @kilocode/cli"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @kilocode/cli@7.5.6"
       }
     }
   ]

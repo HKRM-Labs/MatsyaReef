@@ -1,0 +1,23 @@
+{
+  "protocol": "stdio",
+  "transport": "stdio",
+  "command": "openclaw",
+  "args": [
+    "agent",
+    "exec",
+    "--local"
+  ],
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
+  "lifecycle": [
+    "start",
+    "stdin",
+    "stdout",
+    "stderr",
+    "exit",
+    "shutdown"
+  ]
+}

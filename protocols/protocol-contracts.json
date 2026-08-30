@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "supported": {
+    "builtin": {
+      "runtimeType": "builtin",
+      "transport": "internal",
+      "lifecycle": ["initialize", "session", "prompt", "cancel", "shutdown"]
+    },
+    "stdio": {
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "lifecycle": ["start", "stdin", "stdout", "stderr", "exit", "shutdown"]
+    },
+    "acp": {
+      "runtimeType": "acp",
+      "transport": "stdio",
+      "lifecycle": ["initialize", "session/new", "prompt", "cancel", "shutdown"]
+    }
+  },
+  "reserved": {
+    "sidecar": {
+      "reason": "No catalog agent currently provides a reviewed local sidecar implementation.",
+      "requiredLifecycle": ["start", "readiness", "request", "logs", "shutdown"]
+    },
+    "http": {
+      "reason": "No catalog agent currently provides a reviewed local HTTP implementation.",
+      "requiredLifecycle": ["start", "health", "request", "stream", "shutdown"]
+    },
+    "sdk": {
+      "reason": "No catalog agent currently provides a reviewed SDK entrypoint.",
+      "requiredLifecycle": ["initialize", "session", "prompt", "cancel", "shutdown"]
+    }
+  }
+}

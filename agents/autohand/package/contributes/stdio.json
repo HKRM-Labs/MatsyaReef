@@ -1,0 +1,19 @@
+{
+  "protocol": "stdio",
+  "transport": "stdio",
+  "command": "autohand",
+  "args": [],
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
+  "lifecycle": [
+    "start",
+    "stdin",
+    "stdout",
+    "stderr",
+    "exit",
+    "shutdown"
+  ]
+}

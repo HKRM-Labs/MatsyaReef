@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "dimcode-command",
@@ -9,6 +27,10 @@
         "dimcode"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "dim",
         "args": [
@@ -26,13 +48,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "dimcode"
+        "dimcode@0.3.22"
       ],
       "required": true,
+      "integrity": {
+        "dimcode@0.3.22": "sha512-6JAs+EDTlSDZaCwG0ylU79pWL4Iom0JDCgcDauwrynFLufCp3w2Q2h6S0eXlPfkI1RXXnM7UZ2BirPnqIWvAHg=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "dimcode",
+            "version": "0.3.22",
+            "integrity": "sha512-6JAs+EDTlSDZaCwG0ylU79pWL4Iom0JDCgcDauwrynFLufCp3w2Q2h6S0eXlPfkI1RXXnM7UZ2BirPnqIWvAHg=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save dimcode"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save dimcode@0.3.22"
       }
     }
   ]

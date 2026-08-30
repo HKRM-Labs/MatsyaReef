@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "claude-code-managed-package",
@@ -14,10 +32,30 @@
         "@anthropic-ai/claude-code@2.1.251": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ==",
         "@agentclientprotocol/claude-agent-acp@0.70.0": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
       },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@anthropic-ai/claude-code",
+            "version": "2.1.251",
+            "integrity": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ=="
+          },
+          {
+            "name": "@agentclientprotocol/claude-agent-acp",
+            "version": "0.70.0",
+            "integrity": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code@2.1.251 @agentclientprotocol/claude-agent-acp@0.70.0"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @anthropic-ai/claude-code@2.1.251 @agentclientprotocol/claude-agent-acp@0.70.0"
       }
     }
   ]

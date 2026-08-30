@@ -11,6 +11,9 @@ The repository is intentionally static-first. Matsya can read `index.json`, down
 - `manifest.json` is the public per-agent metadata.
 - `package/` contains files that are packed into the downloadable agent package.
 - `versions/{version}/package.tgz` is immutable after release.
+- `seeds/dependency-lock.json` pins direct managed packages and registry integrity.
+- `seeds/npm-lock.json` records the transitive npm dependency graph.
+- `protocols/protocol-contracts.json` is the lifecycle fixture source for emitted protocols.
 - Matsya runs agents locally.
 - Matsya does not download every package at startup.
 
@@ -35,6 +38,10 @@ Each package contains `matsya-agent.json` with:
 - Permissions.
 - Assets.
 - Compatibility.
+
+The setup contract also declares the allowlisted operations, atomic state file,
+retry/cancellation behavior, and network confirmation policy. Managed package
+operations always use exact locked versions and disable lifecycle scripts.
 
 The package also exposes contribution files for the runtime manager:
 

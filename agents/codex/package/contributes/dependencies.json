@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "codex-managed-package",
@@ -14,10 +32,30 @@
         "@openai/codex@0.151.0": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA==",
         "@agentclientprotocol/codex-acp@1.7.0": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
       },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "npm",
+        "minimumTool": ">=10.0.0",
+        "packages": [
+          {
+            "name": "@openai/codex",
+            "version": "0.151.0",
+            "integrity": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA=="
+          },
+          {
+            "name": "@agentclientprotocol/codex-acp",
+            "version": "1.7.0",
+            "integrity": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "npm install --prefix ${agentStorage} --no-save @openai/codex@0.151.0 @agentclientprotocol/codex-acp@1.7.0"
+        "operation": "install-official-package",
+        "command": "npm install --prefix ${agentStorage} --ignore-scripts --no-save @openai/codex@0.151.0 @agentclientprotocol/codex-acp@1.7.0"
       }
     }
   ]

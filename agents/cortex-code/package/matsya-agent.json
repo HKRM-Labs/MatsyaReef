@@ -44,6 +44,10 @@
         "cortex"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "cortex",
         "args": [
@@ -60,6 +64,11 @@
       "type": "externalInstaller",
       "url": "https://ai.snowflake.com/static/cc-scripts/install.sh",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Cortex Code",
+        "reason": "External installer remains user-controlled."
+      },
       "install": {
         "strategy": "user-guided",
         "instructions": "Follow the official Cortex Code installer, then click Check Again in Matsya."
@@ -88,6 +97,27 @@
       "Install or enable Cortex Code using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [],
     "commandDirs": [],
     "notes": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
@@ -376,6 +406,23 @@
   "source": {
     "copiedFrom": "Matsya static agent registry",
     "note": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "cortex-code",

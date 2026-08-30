@@ -9,6 +9,7 @@ const config = readJson(join(root, 'registry.config.json'))
 const seed = readJson(join(root, 'seeds', 'agents.json'))
 const profileCatalog = readJson(join(root, 'seeds', 'agent-profiles.json'))
 const researchCatalog = readJson(join(root, 'seeds', 'agent-research.json'))
+const dependencyLock = readJson(join(root, 'seeds', 'dependency-lock.json'))
 const researchById = new Map(researchCatalog.agents.map((record) => [record.id, record]))
 
 for (const agent of seed.agents) {
@@ -176,6 +177,14 @@ function generateAgent(agent) {
       adapter: profile.adapter,
       note: profile.notes ?? 'Runtime profile follows Matsya local agent behavior.',
     },
+    dependencyPolicy: {
+      schemaVersion: dependencyLock.schemaVersion,
+      sources: ['reefArtifact', 'officialRegistry', 'externalCommand', 'userGuided'],
+      minimumTools: dependencyLock.policy.minimumTools,
+      installScripts: dependencyLock.policy.installScripts,
+      lockfile: dependencyLock.policy.lockfile,
+      transitiveLockfile: dependencyLock.policy.transitiveLockfile,
+    },
     research: research,
   }
 
@@ -202,7 +211,11 @@ function generateAgent(agent) {
   writeJson(join(agentRoot, 'manifest.json'), publicManifest)
   writeJson(join(packageRoot, 'matsya-agent.json'), manifest)
   writeJson(join(contributesRoot, 'runtime.json'), runtime)
-  writeJson(join(contributesRoot, 'dependencies.json'), { dependencies })
+  writeJson(join(contributesRoot, 'dependencies.json'), {
+    schemaVersion: dependencyLock.schemaVersion,
+    policy: manifest.dependencyPolicy,
+    dependencies,
+  })
   writeJson(join(contributesRoot, 'capabilities.json'), capabilityContract)
   writeJson(join(contributesRoot, 'modes.json'), modeContract)
   writeJson(join(contributesRoot, 'models.json'), modelContract)
@@ -232,8 +245,26 @@ function generateAgent(agent) {
   })
   writeJson(join(contributesRoot, 'health.json'), healthCheck)
   writeJson(join(contributesRoot, 'permissions.json'), manifest.permissions)
-  for (const optionalFile of ['acp.json', 'sidecar.json', 'http.json']) {
+  for (const optionalFile of ['builtin.json', 'stdio.json', 'acp.json', 'sidecar.json', 'http.json', 'sdk.json']) {
     rmSync(join(contributesRoot, optionalFile), { force: true })
+  }
+  if (runtimeType === 'builtin') {
+    writeJson(join(contributesRoot, 'builtin.json'), {
+      runtimeType: 'builtin',
+      builtinId: agent.id,
+      lifecycle: ['initialize', 'session', 'prompt', 'cancel', 'shutdown'],
+    })
+  }
+  if (protocol === 'stdio') {
+    writeJson(join(contributesRoot, 'stdio.json'), {
+      protocol: 'stdio',
+      transport: 'stdio',
+      command: runtimeEntry.command,
+      args: runtimeEntry.args ?? [],
+      prompt: runtime.prompt,
+      outputFormat: runtime.outputFormat,
+      lifecycle: ['start', 'stdin', 'stdout', 'stderr', 'exit', 'shutdown'],
+    })
   }
   if (protocol === 'acp') {
     writeJson(join(contributesRoot, 'acp.json'), {
@@ -242,6 +273,12 @@ function generateAgent(agent) {
       command: primaryCommand,
       args,
       adapter: profile.adapter ?? 'local-command',
+    })
+  }
+  if (runtimeType === 'sdk' || protocol === 'sdk') {
+    writeJson(join(contributesRoot, 'sdk.json'), profile.sdk ?? {
+      protocol: 'sdk',
+      lifecycle: ['initialize', 'session', 'prompt', 'cancel', 'shutdown'],
     })
   }
   if (profile.sidecar) {
@@ -291,6 +328,7 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
     command: primaryCommand,
     alternatives: agent.executables ?? [primaryCommand],
     required: true,
+    source: { kind: 'externalCommand', ownership: 'user-managed' },
     detect: {
       command: primaryCommand,
       args: profile.detectArgs ?? ['--version'],
@@ -303,21 +341,31 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
 
   if (profile.managedPackages?.length) {
     const manager = profile.managedPackageManager ?? 'bun'
-    const packages = profile.managedPackages.join(' ')
+    const lockedPackages = profile.managedPackages.map((specifier) => resolveLockedPackage(specifier))
+    const packages = lockedPackages.map((entry) => entry.specifier).join(' ')
     dependencies.push({
       id: `${agent.id}-managed-package`,
       type: 'managedPackage',
       manager,
       scope: 'agent-local',
-      packages: profile.managedPackages,
+      packages: lockedPackages.map((entry) => entry.specifier),
       required: true,
-      ...(profile.managedPackageIntegrity ? { integrity: profile.managedPackageIntegrity } : {}),
+      integrity: Object.fromEntries(lockedPackages.map((entry) => [entry.specifier, entry.lock.integrity])),
+      source: {
+        kind: 'officialRegistry',
+        registry: dependencyLock.policy.registry,
+        manager,
+        minimumTool: dependencyLock.policy.minimumTools[manager],
+        packages: lockedPackages.map((entry) => ({ name: entry.name, version: entry.lock.version, integrity: entry.lock.integrity })),
+        lockfile: dependencyLock.policy.lockfile,
+      },
       install: {
         strategy: 'agent-local',
         workingDirectory: '${agentStorage}',
+        operation: 'install-official-package',
         command: manager === 'npm'
-          ? `npm install --prefix \${agentStorage} --no-save ${packages}`
-          : `bun add --cwd \${agentStorage} --no-save ${packages}`,
+          ? `npm install --prefix \${agentStorage} --ignore-scripts --no-save ${packages}`
+          : `bun add --cwd \${agentStorage} --ignore-scripts --no-save ${packages}`,
       },
     })
   }
@@ -327,6 +375,11 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
       id: `${agent.id}-managed-binary`,
       type: 'managedBinary',
       required: true,
+      source: {
+        kind: 'userGuided',
+        provider: profile.managedBinary.provider ?? 'external-vendor',
+        reason: 'Reef does not redistribute this third-party binary.',
+      },
       ...profile.managedBinary,
     })
   }
@@ -337,6 +390,7 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
       type: 'externalInstaller',
       url: profile.installUrl,
       required: true,
+      source: { kind: 'userGuided', provider: agent.name, reason: 'External installer remains user-controlled.' },
       install: {
         strategy: 'user-guided',
         instructions: `Follow the official ${agent.name} installer, then click Check Again in Matsya.`,
@@ -349,6 +403,7 @@ function buildDependencies(agent, profile, primaryCommand, dependencyRequired) {
       id: `${agent.id}-install-commands`,
       type: 'installCommands',
       required: true,
+      source: { kind: 'userGuided', provider: agent.name, reason: 'Shell commands require explicit user execution.' },
       commands: profile.installCommands,
       execution: 'user-guided',
     })
@@ -366,10 +421,38 @@ function buildSetup(agent, profile, primaryCommand, dependencyRequired) {
     setupRequired: dependencyRequired || Boolean(profile.sidecar || profile.managedPackages?.length),
     confirmationRequired: dependencyRequired,
     steps,
+    operations: ['check-dependencies', 'download', 'verify-sha256', 'extract', 'install-allowlisted-dependency', 'health-check', 'record-state'],
+    state: {
+      file: '${agentStorage}/.matsya/setup-state.json',
+      successMarker: 'setup-complete',
+      atomicWrite: true,
+      removeOnFailure: true,
+    },
+    retry: {
+      matchingState: 'reuse-without-reinstall',
+      failedState: 'remove-partial-state-and-retry',
+      cancellation: 'remove-partial-state-and-cleanup',
+    },
+    network: dependencyRequired ? 'user-confirmed' : 'none',
     skillsDirs: profile.skillsDirs ?? [],
     commandDirs: profile.commandDirs ?? [],
     notes: profile.notes,
   }
+}
+
+function resolveLockedPackage(specifier) {
+  const name = specifier.startsWith('@')
+    ? specifier.slice(1).split('@')[0].replace(/^/, '@')
+    : specifier.split('@')[0]
+  const requestedVersion = specifier.startsWith('@')
+    ? specifier.slice(name.length + 1)
+    : specifier.includes('@') ? specifier.slice(name.length + 1) : ''
+  const lock = dependencyLock.packages[name]
+  if (!lock) throw new Error(`${name} is missing from seeds/dependency-lock.json`)
+  if (requestedVersion && requestedVersion !== lock.version) {
+    throw new Error(`${name} requests ${requestedVersion}, but dependency-lock.json pins ${lock.version}`)
+  }
+  return { name, specifier: `${name}@${lock.version}`, lock }
 }
 
 function status(supported, source, note) {

@@ -44,6 +44,10 @@
         "goose"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "goose",
         "args": [
@@ -59,6 +63,11 @@
       "id": "goose-managed-binary",
       "type": "managedBinary",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "goose-releases",
+        "reason": "Reef does not redistribute this third-party binary."
+      },
       "provider": "goose-releases",
       "platformArtifactsRequired": true
     }
@@ -89,6 +98,27 @@
       "Install or enable Goose using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [
       ".goose/skills"
     ],
@@ -383,6 +413,23 @@
     "reference": "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose",
     "adapter": "aionext-goose",
     "note": "AionHub's installer does not provide a Windows artifact; the package must expose platform availability before download."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "goose",

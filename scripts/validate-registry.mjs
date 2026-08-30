@@ -9,6 +9,9 @@ const index = readJson(join(root, 'index.json'))
 const seed = readJson(join(root, 'seeds', 'agents.json'))
 const profileCatalog = readJson(join(root, 'seeds', 'agent-profiles.json'))
 const researchCatalog = readJson(join(root, 'seeds', 'agent-research.json'))
+const dependencyLock = readJson(join(root, 'seeds', 'dependency-lock.json'))
+const npmLock = readJson(join(root, 'seeds', 'npm-lock.json'))
+const protocolContracts = readJson(join(root, 'protocols', 'protocol-contracts.json'))
 const researchById = new Map(researchCatalog.agents.map((record) => [record.id, record]))
 const seen = new Set()
 
@@ -18,6 +21,13 @@ assert(Array.isArray(index.agents), 'index.agents must be an array')
 assert(index.agents.length === 41, `expected 41 agents, found ${index.agents.length}`)
 assert(seed.agents.length === index.agents.length, 'seed and generated agent counts differ')
 assert(researchCatalog.agents.length === seed.agents.length, 'research and seed agent counts differ')
+assert(dependencyLock.schemaVersion, 'dependency lock schemaVersion is required')
+assert(dependencyLock.policy?.registry, 'dependency lock registry is required')
+assert(dependencyLock.policy?.minimumTools?.node, 'dependency lock minimum Node version is required')
+assert(dependencyLock.policy?.installScripts === 'disabled', 'managed install scripts must be disabled')
+assert(dependencyLock.policy?.transitiveLockfile === 'seeds/npm-lock.json', 'transitive npm lockfile is required')
+assert(npmLock.lockfileVersion === 3 && npmLock.packages?.[''], 'committed npm lockfile is incomplete')
+assert(Object.keys(protocolContracts.supported ?? {}).length > 0, 'supported protocol contracts are required')
 
 const seedIds = new Set(seed.agents.map((agent) => agent.id))
 assert(seedIds.size === seed.agents.length, 'seed contains duplicate agent ids')
@@ -32,6 +42,7 @@ for (const agent of index.agents) {
   assert(['builtin', 'stdio', 'acp', 'sidecar', 'http'].includes(agent.runtimeType), `${agent.id} has invalid runtimeType`)
   assert(typeof agent.protocol === 'string', `${agent.id} protocol is required`)
   assert(typeof agent.packageClass === 'string', `${agent.id} packageClass is required`)
+  assert(protocolContracts.supported[agent.protocol], `${agent.id} uses a protocol without a supported contract`)
 
   const seedAgent = seed.agents.find((candidate) => candidate.id === agent.id)
   assert(seedAgent, `${agent.id} is missing from seeds/agents.json`)
@@ -103,10 +114,29 @@ for (const agent of index.agents) {
   assert(Array.isArray(packageManifest.dependencies), `${agent.id} package dependencies must be an array`)
   assert(packageManifest.setup && Array.isArray(packageManifest.setup.steps), `${agent.id} package setup is incomplete`)
   assert(packageManifest.capabilityDiscovery?.schemaVersion, `${agent.id} capability discovery is incomplete`)
+  assert(packageManifest.dependencyPolicy?.schemaVersion === dependencyLock.schemaVersion, `${agent.id} dependency policy schema mismatch`)
+  assert(packageManifest.setup?.state?.atomicWrite === true, `${agent.id} setup state must be atomic`)
+  assert(packageManifest.setup?.state?.removeOnFailure === true, `${agent.id} setup state must be failure-safe`)
+  for (const dependency of packageManifest.dependencies) {
+    assert(['reefArtifact', 'officialRegistry', 'externalCommand', 'userGuided'].includes(dependency.source?.kind), `${agent.id}/${dependency.id} has invalid dependency source`)
+    if (dependency.type !== 'managedPackage') continue
+    assert(dependency.source.kind === 'officialRegistry', `${agent.id}/${dependency.id} must use officialRegistry`)
+    assert(dependency.source.registry === dependencyLock.policy.registry, `${agent.id}/${dependency.id} registry mismatch`)
+    assert(['npm', 'bun'].includes(dependency.source.manager), `${agent.id}/${dependency.id} has invalid package manager`)
+    for (const specifier of dependency.packages ?? []) {
+      const { name, version } = splitPackage(specifier)
+      const locked = dependencyLock.packages[name]
+      assert(locked?.version === version, `${agent.id}/${dependency.id} package is not pinned: ${specifier}`)
+      assert(dependency.integrity?.[specifier] === locked.integrity, `${agent.id}/${dependency.id} integrity mismatch: ${specifier}`)
+      assert(npmLock.packages[`node_modules/${name}`]?.version === version, `${agent.id}/${dependency.id} transitive lock mismatch: ${specifier}`)
+    }
+  }
 
   if (agent.protocol === 'acp') {
     assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'acp.json')), `${agent.id} ACP contribution is missing`)
   }
+  if (agent.protocol === 'stdio') assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'stdio.json')), `${agent.id} stdio contribution is missing`)
+  if (agent.protocol === 'builtin') assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'builtin.json')), `${agent.id} builtin contribution is missing`)
   if (agent.runtimeType === 'sidecar') {
     assert(existsSync(join(root, 'agents', agent.id, 'package', 'contributes', 'sidecar.json')), `${agent.id} sidecar contribution is missing`)
   }
@@ -142,4 +172,9 @@ function assert(condition, message) {
   if (!condition) {
     throw new Error(message)
   }
+}
+
+function splitPackage(specifier) {
+  const name = specifier.startsWith('@') ? `@${specifier.slice(1).split('@')[0]}` : specifier.split('@')[0]
+  return { name, version: specifier.slice(name.length + 1) }
 }

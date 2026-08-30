@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "nova-command",
@@ -8,6 +26,10 @@
         "nova"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "nova",
         "args": [
@@ -25,13 +47,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@compass-ai/nova"
+        "@compass-ai/nova@1.1.37"
       ],
       "required": true,
+      "integrity": {
+        "@compass-ai/nova@1.1.37": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@compass-ai/nova",
+            "version": "1.1.37",
+            "integrity": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @compass-ai/nova"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @compass-ai/nova@1.1.37"
       }
     }
   ]

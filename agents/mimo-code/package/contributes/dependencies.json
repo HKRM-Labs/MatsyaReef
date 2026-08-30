@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "mimo-code-command",
@@ -8,6 +26,10 @@
         "mimo"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "mimo",
         "args": [
@@ -25,13 +47,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@mimo-ai/cli"
+        "@mimo-ai/cli@0.1.13"
       ],
       "required": true,
+      "integrity": {
+        "@mimo-ai/cli@0.1.13": "sha512-tEChkbCPP6Cuk88yFEV5suQ/3U0864S2G+PKsVKfpGY1FJ2EsnOa/q1ie8J9XsTg7Z42JCCWRmN6apRujNgT2Q=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@mimo-ai/cli",
+            "version": "0.1.13",
+            "integrity": "sha512-tEChkbCPP6Cuk88yFEV5suQ/3U0864S2G+PKsVKfpGY1FJ2EsnOa/q1ie8J9XsTg7Z42JCCWRmN6apRujNgT2Q=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @mimo-ai/cli"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @mimo-ai/cli@0.1.13"
       }
     }
   ]

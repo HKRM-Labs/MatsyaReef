@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "dirac-command",
@@ -8,6 +26,10 @@
         "dirac"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "dirac",
         "args": [
@@ -25,13 +47,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "dirac-cli"
+        "dirac-cli@0.5.1"
       ],
       "required": true,
+      "integrity": {
+        "dirac-cli@0.5.1": "sha512-ef+FJy579xdx6RoP4YJrq22WlAjnt1aV0sgbNsmaTZQzDOWA1SRPUn8JulR1CO5U+nLlBwnb6Oi+PsXYhMziRg=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "dirac-cli",
+            "version": "0.5.1",
+            "integrity": "sha512-ef+FJy579xdx6RoP4YJrq22WlAjnt1aV0sgbNsmaTZQzDOWA1SRPUn8JulR1CO5U+nLlBwnb6Oi+PsXYhMziRg=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save dirac-cli"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save dirac-cli@0.5.1"
       }
     }
   ]

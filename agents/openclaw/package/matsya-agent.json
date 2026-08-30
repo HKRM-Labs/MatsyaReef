@@ -48,6 +48,10 @@
         "claw"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "openclaw",
         "args": [
@@ -82,6 +86,27 @@
       "Install or enable OpenClaw using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [
       ".openclaw/skills"
     ],
@@ -372,6 +397,23 @@
   "source": {
     "copiedFrom": "Matsya static agent registry",
     "note": "OpenClaw is an agent coordinator with gateway/session concepts. Matsya explicitly selects the documented local embedded path and does not provision a gateway."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "openclaw",

@@ -42,6 +42,10 @@
         "nova"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "nova",
         "args": [
@@ -59,13 +63,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@compass-ai/nova"
+        "@compass-ai/nova@1.1.37"
       ],
       "required": true,
+      "integrity": {
+        "@compass-ai/nova@1.1.37": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@compass-ai/nova",
+            "version": "1.1.37",
+            "integrity": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @compass-ai/nova"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @compass-ai/nova@1.1.37"
       }
     }
   ],
@@ -91,6 +113,27 @@
       "Install or enable Nova using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [],
     "commandDirs": [],
     "notes": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
@@ -372,6 +415,23 @@
     "copiedFrom": "Matsya static agent registry",
     "reference": "https://github.com/Compass-Agentic-Platform/nova",
     "note": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "nova",

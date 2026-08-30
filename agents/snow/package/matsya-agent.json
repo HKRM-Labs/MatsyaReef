@@ -42,6 +42,10 @@
         "snow"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "snow",
         "args": [
@@ -59,13 +63,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "snow-ai"
+        "snow-ai@0.8.31"
       ],
       "required": true,
+      "integrity": {
+        "snow-ai@0.8.31": "sha512-8Wt0Yl6PuFLO8ChLyFvkoaUNY6Bx+kQmmIB3jiYKJOmC45TQcQEDYLkhxNCLlFeRONjUMYtuouvqXbTGbmA5wA=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "snow-ai",
+            "version": "0.8.31",
+            "integrity": "sha512-8Wt0Yl6PuFLO8ChLyFvkoaUNY6Bx+kQmmIB3jiYKJOmC45TQcQEDYLkhxNCLlFeRONjUMYtuouvqXbTGbmA5wA=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save snow-ai"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save snow-ai@0.8.31"
       }
     }
   ],
@@ -91,6 +113,27 @@
       "Install or enable Snow using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [],
     "commandDirs": [],
     "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
@@ -394,6 +437,23 @@
     "copiedFrom": "Matsya static agent registry",
     "reference": "https://snowcli.com/docs",
     "note": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "snow",

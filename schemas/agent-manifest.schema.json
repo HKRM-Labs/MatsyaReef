@@ -48,6 +48,17 @@
           "id": { "type": "string" },
           "type": { "type": "string" },
           "required": { "type": "boolean" },
+          "source": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["reefArtifact", "officialRegistry", "externalCommand", "userGuided"] },
+              "registry": { "type": "string", "format": "uri" },
+              "manager": { "enum": ["npm", "bun"] },
+              "packages": { "type": "array" },
+              "integrity": { "type": "string" }
+            }
+          },
           "command": { "type": "string" },
           "alternatives": { "type": "array", "items": { "type": "string" } },
           "packages": { "type": "array", "items": { "type": "string" } },
@@ -57,7 +68,18 @@
         }
       }
     },
-    "setup": { "type": "object" },
+    "setup": {
+      "type": "object",
+      "properties": {
+        "operations": { "type": "array", "items": { "type": "string" } },
+        "state": { "type": "object", "required": ["file", "atomicWrite", "removeOnFailure"] },
+        "retry": { "type": "object", "required": ["matchingState", "failedState"] }
+      }
+    },
+    "dependencyPolicy": {
+      "type": "object",
+      "required": ["schemaVersion", "sources", "minimumTools", "installScripts", "lockfile", "transitiveLockfile"]
+    },
     "capabilities": { "type": "object" },
     "healthCheck": { "type": "object" },
     "permissions": { "type": "object" },

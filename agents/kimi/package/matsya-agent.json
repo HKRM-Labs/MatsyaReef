@@ -45,6 +45,10 @@
         "kimi-cli"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "kimi",
         "args": [
@@ -61,6 +65,11 @@
       "type": "externalInstaller",
       "url": "https://code.kimi.com/install.sh",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Kimi",
+        "reason": "External installer remains user-controlled."
+      },
       "install": {
         "strategy": "user-guided",
         "instructions": "Follow the official Kimi installer, then click Check Again in Matsya."
@@ -70,6 +79,11 @@
       "id": "kimi-install-commands",
       "type": "installCommands",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Kimi",
+        "reason": "Shell commands require explicit user execution."
+      },
       "commands": [
         "irm https://code.kimi.com/install.ps1 | iex",
         "curl -fsSL https://code.kimi.com/install.sh | sh"
@@ -107,6 +121,27 @@
       "Install or enable Kimi using the declared dependency instructions.",
       "Run the health check and click Continue when it passes."
     ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
     "skillsDirs": [
       ".kimi/skills"
     ],
@@ -396,6 +431,23 @@
     "reference": "https://www.kimi.com/code/docs/en/",
     "adapter": "aionext-kimi",
     "note": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
   },
   "research": {
     "id": "kimi",

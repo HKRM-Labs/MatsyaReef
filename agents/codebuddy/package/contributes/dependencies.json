@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "codebuddy-command",
@@ -9,6 +27,10 @@
         "buddy"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "codebuddy",
         "args": [
@@ -26,13 +48,31 @@
       "manager": "bun",
       "scope": "agent-local",
       "packages": [
-        "@tencent-ai/codebuddy-code"
+        "@tencent-ai/codebuddy-code@2.142.0"
       ],
       "required": true,
+      "integrity": {
+        "@tencent-ai/codebuddy-code@2.142.0": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "bun",
+        "minimumTool": ">=1.1.0",
+        "packages": [
+          {
+            "name": "@tencent-ai/codebuddy-code",
+            "version": "2.142.0",
+            "integrity": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "bun add --cwd ${agentStorage} --no-save @tencent-ai/codebuddy-code"
+        "operation": "install-official-package",
+        "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @tencent-ai/codebuddy-code@2.142.0"
       }
     }
   ]

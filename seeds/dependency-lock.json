@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-08-30",
+  "policy": {
+    "defaultSource": "officialRegistry",
+    "registry": "https://registry.npmjs.org/",
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "packages": {
+    "@agentclientprotocol/claude-agent-acp": { "version": "0.70.0", "integrity": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ==" },
+    "@agentclientprotocol/codex-acp": { "version": "1.7.0", "integrity": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw==" },
+    "@anthropic-ai/claude-code": { "version": "2.1.251", "integrity": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ==" },
+    "@augmentcode/auggie": { "version": "0.36.0", "integrity": "sha512-jb4kq97pGzG0i5UyISc//LjTVlFzIywwD+VfPemiSIl58KjLfxry3KDgxWYnr1vmV8yUkySVzjLnj4ewUEbT/Q==" },
+    "@compass-ai/nova": { "version": "1.1.37", "integrity": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw==" },
+    "@earendil-works/pi-coding-agent": { "version": "0.84.4", "integrity": "sha512-jmOlrqUmvhh/siNWFRXjYLJzhKFIHNsAQaysRwzQPQFnPAaV/vhqHsLH/MBsIISA1Rjj7WTUFR3nJrpXoLx39w==" },
+    "@github/copilot": { "version": "1.0.82", "integrity": "sha512-+mDIwBO3dCpL3k2rVLc4+1tFzqcVBTJNA/0co+okEpmCgcHjaz91Cqq7++pJKN5yJQuGC6bKangm7PSoheI1Xw==" },
+    "@google/gemini-cli": { "version": "0.57.0", "integrity": "sha512-I0V03d3k0J0ZN2m9u54XhN3VcMG+VjyPzoy7E9QV8lhzd39C6UgaZGLZNsOgODOtDhK8YMijHJWJn+Qxop2umw==" },
+    "@kilocode/cli": { "version": "7.5.6", "integrity": "sha512-hdMYemk8732iILsYKUR1TijKv4IjUsJKMYOytUm2bE9m29Lsl+u3txs6aK9x6w2MhTp3HaVjq/O9s7j8IMfLZg==" },
+    "@mimo-ai/cli": { "version": "0.1.13", "integrity": "sha512-tEChkbCPP6Cuk88yFEV5suQ/3U0864S2G+PKsVKfpGY1FJ2EsnOa/q1ie8J9XsTg7Z42JCCWRmN6apRujNgT2Q==" },
+    "@oh-my-pi/pi-coding-agent": { "version": "18.0.11", "integrity": "sha512-3H90cCc+3yLtvSKM2RooIvkhG+77OFFoXD6+9GPZDF3PQ3FF6uCnPP57OaUa8VZ8YwOm9Eio5ZmfdFuvwLn+VA==" },
+    "@openai/codex": { "version": "0.151.0", "integrity": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA==" },
+    "@qwen-code/qwen-code": { "version": "0.22.3", "integrity": "sha512-8Ngy/ZEn+idOyN3k52K9TNu/XSkNfS2hyzsikeSDe79kRd2/eMYbWLOZq6LHSGVYXVNpY6ktpfZLthxY5AHWeA==" },
+    "@tencent-ai/codebuddy-code": { "version": "2.142.0", "integrity": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ==" },
+    "dimcode": { "version": "0.3.22", "integrity": "sha512-6JAs+EDTlSDZaCwG0ylU79pWL4Iom0JDCgcDauwrynFLufCp3w2Q2h6S0eXlPfkI1RXXnM7UZ2BirPnqIWvAHg==" },
+    "dirac-cli": { "version": "0.5.1", "integrity": "sha512-ef+FJy579xdx6RoP4YJrq22WlAjnt1aV0sgbNsmaTZQzDOWA1SRPUn8JulR1CO5U+nLlBwnb6Oi+PsXYhMziRg==" },
+    "glm-acp-agent": { "version": "1.7.0", "integrity": "sha512-PQeJXJgxX+gI/v9EUnMczDTn3gIt/iJOd46hPyem/a/o1M7YFciLdNw925dNwa4ASRWy1AfOIleF1p4oxiq2sQ==" },
+    "opencode-ai": { "version": "1.18.25", "integrity": "sha512-pS4RKJ9eKwU7Dp5G5pdj1rhMnpG5APixXzfTKNoFqv9aFVI36Rnza2jESvKifxyPZlsA65MQB03WCArY0EK6mg==" },
+    "snow-ai": { "version": "0.8.31", "integrity": "sha512-8Wt0Yl6PuFLO8ChLyFvkoaUNY6Bx+kQmmIB3jiYKJOmC45TQcQEDYLkhxNCLlFeRONjUMYtuouvqXbTGbmA5wA==" }
+  }
+}

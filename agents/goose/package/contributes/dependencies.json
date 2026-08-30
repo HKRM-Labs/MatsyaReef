@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "goose-command",
@@ -8,6 +26,10 @@
         "goose"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "goose",
         "args": [
@@ -23,6 +45,11 @@
       "id": "goose-managed-binary",
       "type": "managedBinary",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "goose-releases",
+        "reason": "Reef does not redistribute this third-party binary."
+      },
       "provider": "goose-releases",
       "platformArtifactsRequired": true
     }

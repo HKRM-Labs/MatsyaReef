@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "glm-acp-agent-command",
@@ -8,6 +26,10 @@
         "glm-acp-agent"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "glm-acp-agent",
         "args": [
@@ -25,13 +47,31 @@
       "manager": "npm",
       "scope": "agent-local",
       "packages": [
-        "glm-acp-agent"
+        "glm-acp-agent@1.7.0"
       ],
       "required": true,
+      "integrity": {
+        "glm-acp-agent@1.7.0": "sha512-PQeJXJgxX+gI/v9EUnMczDTn3gIt/iJOd46hPyem/a/o1M7YFciLdNw925dNwa4ASRWy1AfOIleF1p4oxiq2sQ=="
+      },
+      "source": {
+        "kind": "officialRegistry",
+        "registry": "https://registry.npmjs.org/",
+        "manager": "npm",
+        "minimumTool": ">=10.0.0",
+        "packages": [
+          {
+            "name": "glm-acp-agent",
+            "version": "1.7.0",
+            "integrity": "sha512-PQeJXJgxX+gI/v9EUnMczDTn3gIt/iJOd46hPyem/a/o1M7YFciLdNw925dNwa4ASRWy1AfOIleF1p4oxiq2sQ=="
+          }
+        ],
+        "lockfile": "seeds/dependency-lock.json"
+      },
       "install": {
         "strategy": "agent-local",
         "workingDirectory": "${agentStorage}",
-        "command": "npm install --prefix ${agentStorage} --no-save glm-acp-agent"
+        "operation": "install-official-package",
+        "command": "npm install --prefix ${agentStorage} --ignore-scripts --no-save glm-acp-agent@1.7.0"
       }
     }
   ]

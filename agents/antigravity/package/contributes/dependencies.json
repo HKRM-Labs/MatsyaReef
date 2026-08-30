@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "antigravity-command",
@@ -9,6 +27,10 @@
         "antigravity"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "agy",
         "args": [
@@ -25,6 +47,11 @@
       "type": "externalInstaller",
       "url": "https://antigravity.google/cli/install.ps1",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Antigravity",
+        "reason": "External installer remains user-controlled."
+      },
       "install": {
         "strategy": "user-guided",
         "instructions": "Follow the official Antigravity installer, then click Check Again in Matsya."

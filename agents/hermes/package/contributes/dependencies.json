@@ -1,4 +1,22 @@
 {
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
   "dependencies": [
     {
       "id": "hermes-command",
@@ -8,6 +26,10 @@
         "hermes"
       ],
       "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
       "detect": {
         "command": "hermes",
         "args": [
@@ -23,6 +45,11 @@
       "id": "hermes-install-commands",
       "type": "installCommands",
       "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Hermes",
+        "reason": "Shell commands require explicit user execution."
+      },
       "commands": [
         "uv tool install hermes-agent"
       ],

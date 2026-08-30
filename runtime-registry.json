@@ -20,10 +20,10 @@
         "local"
       ],
       "bundled": true,
-      "installSizeBytes": 3647,
+      "installSizeBytes": 4128,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/matsya-cli/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/matsya-cli/versions/1.0.0/package.tgz",
-      "sha256": "01d9bbb1dacc79420442b39b87c37ee5df377ea5208cce983728b02c1c7cf902",
+      "sha256": "1a336bb55c115936607006894e11b290076fd4de8da253295be8e44605815085",
       "executables": [
         "matsya-cli",
         "matsya",
@@ -88,6 +88,27 @@
           "steps": [
             "This agent is provided by Matsya and does not require an external command."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "none",
           "skillsDirs": [],
           "commandDirs": []
         },
@@ -349,6 +370,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "matsya-cli",
           "status": "verified",
@@ -400,10 +438,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4095,
+      "installSizeBytes": 4525,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/amp-acp/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/amp-acp/versions/1.0.0/package.tgz",
-      "sha256": "48effb66aab2e1a00cb7db1e5d2994576f07f16ee7556364564aa2927c11d9e4",
+      "sha256": "6ecec5869ceb7a99df0661691bde14709a3ac1f048ef441990dd1ea502e01fd3",
       "executables": [
         "amp-acp",
         "amp"
@@ -453,6 +491,10 @@
               "amp"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "amp",
               "args": [
@@ -487,6 +529,27 @@
             "Install or enable Amp using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
@@ -765,6 +828,23 @@
           "adapter": "local-command",
           "note": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "amp-acp",
           "status": "partial",
@@ -818,10 +898,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4160,
+      "installSizeBytes": 4700,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/antigravity/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/antigravity/versions/1.0.0/package.tgz",
-      "sha256": "e7fc178120e400e90dbf10b79da5bc1d20fd3d100918de989015efb100684577",
+      "sha256": "e338feef437a0264152fcd07b3df5a52a7688cdc9de68399eeb7f068a13afab6",
       "executables": [
         "agy",
         "antigravity"
@@ -871,6 +951,10 @@
               "antigravity"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "agy",
               "args": [
@@ -887,6 +971,11 @@
             "type": "externalInstaller",
             "url": "https://antigravity.google/cli/install.ps1",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Antigravity",
+              "reason": "External installer remains user-controlled."
+            },
             "install": {
               "strategy": "user-guided",
               "instructions": "Follow the official Antigravity installer, then click Check Again in Matsya."
@@ -915,6 +1004,27 @@
             "Install or enable Antigravity using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
@@ -1207,6 +1317,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "antigravity",
           "status": "verified",
@@ -1278,10 +1405,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7002,
+      "installSizeBytes": 7675,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/auggie/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/auggie/versions/1.0.0/package.tgz",
-      "sha256": "73a0901e3602fabba75235cf46cf5b708bd49c3f6b8c8a553b91945036f8a4be",
+      "sha256": "9f256a502b6e8783ceb2ef630b090bca298789849cb1aae20f11c7cedb7076e6",
       "executables": [
         "auggie"
       ],
@@ -1331,6 +1458,10 @@
               "auggie"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "auggie",
               "args": [
@@ -1348,13 +1479,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@augmentcode/auggie"
+              "@augmentcode/auggie@0.36.0"
             ],
             "required": true,
+            "integrity": {
+              "@augmentcode/auggie@0.36.0": "sha512-jb4kq97pGzG0i5UyISc//LjTVlFzIywwD+VfPemiSIl58KjLfxry3KDgxWYnr1vmV8yUkySVzjLnj4ewUEbT/Q=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@augmentcode/auggie",
+                  "version": "0.36.0",
+                  "integrity": "sha512-jb4kq97pGzG0i5UyISc//LjTVlFzIywwD+VfPemiSIl58KjLfxry3KDgxWYnr1vmV8yUkySVzjLnj4ewUEbT/Q=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @augmentcode/auggie"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @augmentcode/auggie@0.36.0"
             }
           }
         ],
@@ -1380,6 +1529,27 @@
             "Install or enable Auggie using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": []
         },
@@ -1658,6 +1828,23 @@
           "adapter": "aionext-auggie",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "auggie",
           "status": "verified",
@@ -1731,10 +1918,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4227,
+      "installSizeBytes": 4772,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/autohand/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/autohand/versions/1.0.0/package.tgz",
-      "sha256": "fb5a5e9c00c014544c67a03eb47e86a964d2bbcfafba5061cde3e568242d6aa1",
+      "sha256": "30e3db694eb72261e3be314349a72375b3c3e519ca230c2589527f98f1e01e15",
       "executables": [
         "autohand"
       ],
@@ -1782,6 +1969,10 @@
               "autohand"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "autohand",
               "args": [
@@ -1797,6 +1988,11 @@
             "id": "autohand-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Autohand Code",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "irm https://autohand.ai/install.ps1 | iex",
               "curl -fsSL https://autohand.ai/install.sh | sh"
@@ -1826,6 +2022,27 @@
             "Install or enable Autohand Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".autohand/skills"
           ],
@@ -2123,6 +2340,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "The CLI documents OpenRouter, Ollama, llama.cpp, and MLX providers. Matsya does not run a remote worker."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "autohand",
           "status": "verified",
@@ -2207,10 +2441,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7392,
+      "installSizeBytes": 8149,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/claude-code/versions/1.0.0/package.tgz",
-      "sha256": "93258f2b110d85ac89a3033ef79b02a81b74502f3b654197b0f6de5988cf1c64",
+      "sha256": "09cb5ad995da104fac2e2b1cd28905484cd51ee45c268c06c9df6edbf8f69ff0",
       "executables": [
         "claude"
       ],
@@ -2266,10 +2500,30 @@
               "@anthropic-ai/claude-code@2.1.251": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ==",
               "@agentclientprotocol/claude-agent-acp@0.70.0": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
             },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@anthropic-ai/claude-code",
+                  "version": "2.1.251",
+                  "integrity": "sha512-eG+ZPPpW2Dbmnntf1Fz9/T9ewS8I8SKfc1tcU2PqSwmftfjRPP7BXPaCyLuZ8kvgTdiPnJi/2/JnTvTRieneEQ=="
+                },
+                {
+                  "name": "@agentclientprotocol/claude-agent-acp",
+                  "version": "0.70.0",
+                  "integrity": "sha512-Psqj6fhV4pQ8IM480zpJ+xGiMMIqNLxlsTj5Mzn+T8KSURCVNJdl0ktcqLMjgHJC/QnOvDdDkFf3xTW9VIV9aQ=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @anthropic-ai/claude-code@2.1.251 @agentclientprotocol/claude-agent-acp@0.70.0"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @anthropic-ai/claude-code@2.1.251 @agentclientprotocol/claude-agent-acp@0.70.0"
             }
           }
         ],
@@ -2311,6 +2565,27 @@
             "Install or enable Claude Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".claude/skills"
           ],
@@ -2655,6 +2930,23 @@
           "adapter": "aionext-claude",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "claude-code",
           "status": "verified",
@@ -2748,10 +3040,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7581,
+      "installSizeBytes": 8240,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codebuddy/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codebuddy/versions/1.0.0/package.tgz",
-      "sha256": "89ab4ce0b6ec695d6fa512c81e83a2d09c6c82d07c8b0049e164e16503f2cd7b",
+      "sha256": "dda7416087c1ba273b6a65a6ba3d4719f2971fafccac1fce9be597473b253a1a",
       "executables": [
         "codebuddy",
         "buddy"
@@ -2803,6 +3095,10 @@
               "buddy"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "codebuddy",
               "args": [
@@ -2820,13 +3116,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@tencent-ai/codebuddy-code"
+              "@tencent-ai/codebuddy-code@2.142.0"
             ],
             "required": true,
+            "integrity": {
+              "@tencent-ai/codebuddy-code@2.142.0": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@tencent-ai/codebuddy-code",
+                  "version": "2.142.0",
+                  "integrity": "sha512-fiQDpMhcZQlbRaBwBIIFGAQyXyqjyuJ986Rp1ROyM6n7+ogKiVjsHin9Zmdk0bQcUltqAE1wNqq5LbxIeNqIfQ=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @tencent-ai/codebuddy-code"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @tencent-ai/codebuddy-code@2.142.0"
             }
           }
         ],
@@ -2852,6 +3166,27 @@
             "Install or enable CodeBuddy using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".codebuddy/skills"
           ],
@@ -3148,6 +3483,23 @@
           "adapter": "aionext-codebuddy",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "codebuddy",
           "status": "verified",
@@ -3220,10 +3572,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6446,
+      "installSizeBytes": 6999,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/codex/versions/1.0.0/package.tgz",
-      "sha256": "eb2891a7869db559668f58bd375014f3f9d39fca24d2d44f6e504a5ff1c135ab",
+      "sha256": "289a3d8691a3d323bc7224c3a2aecbdfe8f412ba78cd548e330103fbc9c9b0c9",
       "executables": [
         "codex",
         "codex-cli",
@@ -3283,10 +3635,30 @@
               "@openai/codex@0.151.0": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA==",
               "@agentclientprotocol/codex-acp@1.7.0": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
             },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "npm",
+              "minimumTool": ">=10.0.0",
+              "packages": [
+                {
+                  "name": "@openai/codex",
+                  "version": "0.151.0",
+                  "integrity": "sha512-mhtWmOZRdmWD1jPbLDnQb59BsaVP/V+lXe/OFNR9ZcLZU0UCiBwn98Fcav1ss7sDIlHkuqj6nWd44IPeXoOhJA=="
+                },
+                {
+                  "name": "@agentclientprotocol/codex-acp",
+                  "version": "1.7.0",
+                  "integrity": "sha512-+nUhAJyunx8Zc7r3jjLPoMPPUkkk02TmBIosln4l+ugRNUOdNQAMm6toZo7xb+mF1yM5zxJB83qvy/bPmOTaaw=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "npm install --prefix ${agentStorage} --no-save @openai/codex@0.151.0 @agentclientprotocol/codex-acp@1.7.0"
+              "operation": "install-official-package",
+              "command": "npm install --prefix ${agentStorage} --ignore-scripts --no-save @openai/codex@0.151.0 @agentclientprotocol/codex-acp@1.7.0"
             }
           }
         ],
@@ -3312,6 +3684,27 @@
             "Install or enable Codex CLI using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".codex/skills"
           ],
@@ -3613,6 +4006,23 @@
           "adapter": "aionext-codex",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "codex",
           "status": "verified",
@@ -3697,10 +4107,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4323,
+      "installSizeBytes": 4987,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/copilot/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/copilot/versions/1.0.0/package.tgz",
-      "sha256": "b8cd9d0842ff022e8f5e11115d184862045416067d9ed08bc81c91428d7b8ac1",
+      "sha256": "8d772de1e5417149bd04f2a80b08773819d8bcfbcb117ee2235ec537f2f5888b",
       "executables": [
         "copilot",
         "gh-copilot"
@@ -3752,6 +4162,10 @@
               "gh-copilot"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "copilot",
               "args": [
@@ -3769,13 +4183,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@github/copilot"
+              "@github/copilot@1.0.82"
             ],
             "required": true,
+            "integrity": {
+              "@github/copilot@1.0.82": "sha512-+mDIwBO3dCpL3k2rVLc4+1tFzqcVBTJNA/0co+okEpmCgcHjaz91Cqq7++pJKN5yJQuGC6bKangm7PSoheI1Xw=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@github/copilot",
+                  "version": "1.0.82",
+                  "integrity": "sha512-+mDIwBO3dCpL3k2rVLc4+1tFzqcVBTJNA/0co+okEpmCgcHjaz91Cqq7++pJKN5yJQuGC6bKangm7PSoheI1Xw=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @github/copilot"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @github/copilot@1.0.82"
             }
           }
         ],
@@ -3801,6 +4233,27 @@
             "Install or enable Copilot using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".github/skills"
           ],
@@ -4091,6 +4544,23 @@
           "reference": "https://github.com/github/copilot-cli",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "copilot",
           "status": "verified",
@@ -4174,10 +4644,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4089,
+      "installSizeBytes": 4631,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cortex-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cortex-code/versions/1.0.0/package.tgz",
-      "sha256": "e18b1d2e4ec117d00d2692cdb7b1395769dd6c997dda0ee1dc3a448735ffb103",
+      "sha256": "ccafe88fdb7c7d0214be7938540fcdf1e79864b603fd9b45f2eb10b579189a95",
       "executables": [
         "cortex"
       ],
@@ -4227,6 +4697,10 @@
               "cortex"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "cortex",
               "args": [
@@ -4243,6 +4717,11 @@
             "type": "externalInstaller",
             "url": "https://ai.snowflake.com/static/cc-scripts/install.sh",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Cortex Code",
+              "reason": "External installer remains user-controlled."
+            },
             "install": {
               "strategy": "user-guided",
               "instructions": "Follow the official Cortex Code installer, then click Check Again in Matsya."
@@ -4271,6 +4750,27 @@
             "Install or enable Cortex Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
@@ -4560,6 +5060,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "cortex-code",
           "status": "verified",
@@ -4625,10 +5142,10 @@
         "rust"
       ],
       "bundled": false,
-      "installSizeBytes": 4047,
+      "installSizeBytes": 4467,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/corust-agent/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/corust-agent/versions/1.0.0/package.tgz",
-      "sha256": "2df57eca756901e439ea645f555463bad0ac54c4762ab14c6a8289cc7857521c",
+      "sha256": "5d4632daa6a0948ec3e8211ced12524038fbfb789a1ba2b8f6d3667d4631c8e2",
       "executables": [
         "corust-agent-acp",
         "corust-agent"
@@ -4678,6 +5195,10 @@
               "corust-agent"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "corust-agent-acp",
               "args": [
@@ -4712,6 +5233,27 @@
             "Install or enable Corust Agent using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
@@ -4990,6 +5532,23 @@
           "adapter": "local-command",
           "note": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "corust-agent",
           "status": "unverified",
@@ -5038,10 +5597,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4316,
+      "installSizeBytes": 4845,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cursor/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/cursor/versions/1.0.0/package.tgz",
-      "sha256": "5a16f47ec983c6d3d0f20ee395aaf14acbeb73a004b03d6d63f26d4393276574",
+      "sha256": "b780db1031cb0a4b755bf19120cb3163ccce0b3a8a85a25b48e7950c5e790471",
       "executables": [
         "cursor"
       ],
@@ -5089,6 +5648,10 @@
               "cursor"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "cursor-agent",
               "args": [
@@ -5105,6 +5668,11 @@
             "type": "externalInstaller",
             "url": "https://cursor.com/install",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Cursor",
+              "reason": "External installer remains user-controlled."
+            },
             "install": {
               "strategy": "user-guided",
               "instructions": "Follow the official Cursor installer, then click Check Again in Matsya."
@@ -5133,6 +5701,27 @@
             "Install or enable Cursor using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".cursor/rules"
           ],
@@ -5449,6 +6038,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "cursor",
           "status": "verified",
@@ -5526,10 +6132,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4075,
+      "installSizeBytes": 4625,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/deepagents/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/deepagents/versions/1.0.0/package.tgz",
-      "sha256": "829182e25e5a3ae0d3dbf37565c832b08cc79e00e857c88adf7cd9be6d2aa4ba",
+      "sha256": "2ad9b7809c86cc08f9b946295520cce9928c2e96b8be30cebb834bc9ae0b4799",
       "executables": [
         "deepagents"
       ],
@@ -5577,6 +6183,10 @@
               "deepagents"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "deepagents",
               "args": [
@@ -5592,6 +6202,11 @@
             "id": "deepagents-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "DeepAgents",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "uv tool install deepagents-cli"
             ],
@@ -5620,6 +6235,27 @@
             "Install or enable DeepAgents using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
@@ -5908,6 +6544,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "deepagents",
           "status": "partial",
@@ -5969,10 +6622,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4055,
+      "installSizeBytes": 4588,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/devin/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/devin/versions/1.0.0/package.tgz",
-      "sha256": "4805fdea6a72307a0d79e1f705945f3529195b7516ea1e3b7dc112cc4c050f8b",
+      "sha256": "56ef9fb11f4f1349f50a4a2132853155b14aef7d4a857e1d7f211078c2a0003e",
       "executables": [
         "devin"
       ],
@@ -6020,6 +6673,10 @@
               "devin"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "devin",
               "args": [
@@ -6035,6 +6692,11 @@
             "id": "devin-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Devin",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "irm https://static.devin.ai/cli/setup.ps1 | iex",
               "curl -fsSL https://cli.devin.ai/install.sh | sh"
@@ -6064,6 +6726,27 @@
             "Install or enable Devin using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "Devin for Terminal is a local CLI, but its documented workflows can require Cognition service authentication. Matsya should disclose that network/provider dependency while keeping process execution local."
@@ -6351,6 +7034,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "Devin for Terminal is a local CLI, but its documented workflows can require Cognition service authentication. Matsya should disclose that network/provider dependency while keeping process execution local."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "devin",
           "status": "partial",
@@ -6409,10 +7109,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4289,
+      "installSizeBytes": 4955,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dimcode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dimcode/versions/1.0.0/package.tgz",
-      "sha256": "9ffc4c96eba29b7405c9cb7d4737697d110bed82094114f871686fe742d153ce",
+      "sha256": "b1f35faeff4592490d223b9c5b70a8e5e7a1c965448b25214f61578869afcbe0",
       "executables": [
         "dim",
         "dimcode"
@@ -6464,6 +7164,10 @@
               "dimcode"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "dim",
               "args": [
@@ -6481,13 +7185,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "dimcode"
+              "dimcode@0.3.22"
             ],
             "required": true,
+            "integrity": {
+              "dimcode@0.3.22": "sha512-6JAs+EDTlSDZaCwG0ylU79pWL4Iom0JDCgcDauwrynFLufCp3w2Q2h6S0eXlPfkI1RXXnM7UZ2BirPnqIWvAHg=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "dimcode",
+                  "version": "0.3.22",
+                  "integrity": "sha512-6JAs+EDTlSDZaCwG0ylU79pWL4Iom0JDCgcDauwrynFLufCp3w2Q2h6S0eXlPfkI1RXXnM7UZ2BirPnqIWvAHg=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save dimcode"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save dimcode@0.3.22"
             }
           }
         ],
@@ -6513,6 +7235,27 @@
             "Install or enable DimCode using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".dim/skills"
           ],
@@ -6802,6 +7545,23 @@
           "reference": "https://dimcode.dev/en/docs/cli/",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "dimcode",
           "status": "verified",
@@ -6889,10 +7649,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4111,
+      "installSizeBytes": 4848,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dirac/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/dirac/versions/1.0.0/package.tgz",
-      "sha256": "e657a9d0766da7f1fd661507def0b8fb65ee0737e3ea0cee3f9c64a7aec94e49",
+      "sha256": "91cccd4d217ad2ec976d6f30f1202bc85b3ad16b948957d095690d3dfa4d03ff",
       "executables": [
         "dirac"
       ],
@@ -6940,6 +7700,10 @@
               "dirac"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "dirac",
               "args": [
@@ -6957,13 +7721,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "dirac-cli"
+              "dirac-cli@0.5.1"
             ],
             "required": true,
+            "integrity": {
+              "dirac-cli@0.5.1": "sha512-ef+FJy579xdx6RoP4YJrq22WlAjnt1aV0sgbNsmaTZQzDOWA1SRPUn8JulR1CO5U+nLlBwnb6Oi+PsXYhMziRg=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "dirac-cli",
+                  "version": "0.5.1",
+                  "integrity": "sha512-ef+FJy579xdx6RoP4YJrq22WlAjnt1aV0sgbNsmaTZQzDOWA1SRPUn8JulR1CO5U+nLlBwnb6Oi+PsXYhMziRg=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save dirac-cli"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save dirac-cli@0.5.1"
             }
           }
         ],
@@ -6989,6 +7771,27 @@
             "Install or enable Dirac using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
@@ -7281,6 +8084,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "dirac",
           "status": "partial",
@@ -7347,10 +8167,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4008,
+      "installSizeBytes": 4506,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/droid/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/droid/versions/1.0.0/package.tgz",
-      "sha256": "bf37bda36b1281ccef52faa070491b516dd49d3fa6cf450cb910abaa0cffc6b4",
+      "sha256": "0f542bfb62980ccfee2330f90aa35c9b844c1342e8bca3b74196937a9ac90f8e",
       "executables": [
         "droid"
       ],
@@ -7398,6 +8218,10 @@
               "droid"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "droid",
               "args": [
@@ -7432,6 +8256,27 @@
             "Install or enable Droid using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
@@ -7722,6 +8567,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "droid",
           "status": "partial",
@@ -7783,10 +8645,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4314,
+      "installSizeBytes": 4972,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/gemini-cli/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/gemini-cli/versions/1.0.0/package.tgz",
-      "sha256": "10725ecf7089cb5df06e9331c5be883f80a0a7c7247ee6fcc076e443f4ed14c5",
+      "sha256": "5886720b13eed668353a5fc392ed49c744399107f4e2c2617fa4338449592b38",
       "executables": [
         "gemini",
         "gemini-cli"
@@ -7838,6 +8700,10 @@
               "gemini-cli"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "gemini",
               "args": [
@@ -7855,13 +8721,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@google/gemini-cli"
+              "@google/gemini-cli@0.57.0"
             ],
             "required": true,
+            "integrity": {
+              "@google/gemini-cli@0.57.0": "sha512-I0V03d3k0J0ZN2m9u54XhN3VcMG+VjyPzoy7E9QV8lhzd39C6UgaZGLZNsOgODOtDhK8YMijHJWJn+Qxop2umw=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@google/gemini-cli",
+                  "version": "0.57.0",
+                  "integrity": "sha512-I0V03d3k0J0ZN2m9u54XhN3VcMG+VjyPzoy7E9QV8lhzd39C6UgaZGLZNsOgODOtDhK8YMijHJWJn+Qxop2umw=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @google/gemini-cli"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @google/gemini-cli@0.57.0"
             }
           }
         ],
@@ -7891,6 +8775,27 @@
             "Install or enable Gemini CLI using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": []
         },
@@ -8190,6 +9095,23 @@
           "reference": "https://github.com/google-gemini/gemini-cli",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "gemini-cli",
           "status": "verified",
@@ -8267,10 +9189,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4212,
+      "installSizeBytes": 4859,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/glm-acp-agent/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/glm-acp-agent/versions/1.0.0/package.tgz",
-      "sha256": "46616fa2eb4c0bffbfb5e961e5aa604d37dec0fd144ce04564000f897d8d0911",
+      "sha256": "83a4d7883bfa9474a4bec44b2910531729ba5053d8ab64ffc587f3957689348c",
       "executables": [
         "glm-acp-agent"
       ],
@@ -8318,6 +9240,10 @@
               "glm-acp-agent"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "glm-acp-agent",
               "args": [
@@ -8335,13 +9261,31 @@
             "manager": "npm",
             "scope": "agent-local",
             "packages": [
-              "glm-acp-agent"
+              "glm-acp-agent@1.7.0"
             ],
             "required": true,
+            "integrity": {
+              "glm-acp-agent@1.7.0": "sha512-PQeJXJgxX+gI/v9EUnMczDTn3gIt/iJOd46hPyem/a/o1M7YFciLdNw925dNwa4ASRWy1AfOIleF1p4oxiq2sQ=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "npm",
+              "minimumTool": ">=10.0.0",
+              "packages": [
+                {
+                  "name": "glm-acp-agent",
+                  "version": "1.7.0",
+                  "integrity": "sha512-PQeJXJgxX+gI/v9EUnMczDTn3gIt/iJOd46hPyem/a/o1M7YFciLdNw925dNwa4ASRWy1AfOIleF1p4oxiq2sQ=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "npm install --prefix ${agentStorage} --no-save glm-acp-agent"
+              "operation": "install-official-package",
+              "command": "npm install --prefix ${agentStorage} --ignore-scripts --no-save glm-acp-agent@1.7.0"
             }
           }
         ],
@@ -8367,6 +9311,27 @@
             "Install or enable GLM Agent using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": []
         },
@@ -8645,6 +9610,23 @@
           "adapter": "local-command",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "glm-acp-agent",
           "status": "verified",
@@ -8710,10 +9692,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 7831,
+      "installSizeBytes": 8310,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/goose/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/goose/versions/1.0.0/package.tgz",
-      "sha256": "3897773544f6c2027d78a9aa093d0fc2d7df3323e3aa1233a15e769768cd484f",
+      "sha256": "869ae2ba3b43dbe0f2a6c5e0631412156e7fa7a505621c7e282a2f07ffeccee4",
       "executables": [
         "goose"
       ],
@@ -8763,6 +9745,10 @@
               "goose"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "goose",
               "args": [
@@ -8778,6 +9764,11 @@
             "id": "goose-managed-binary",
             "type": "managedBinary",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "goose-releases",
+              "reason": "Reef does not redistribute this third-party binary."
+            },
             "provider": "goose-releases",
             "platformArtifactsRequired": true
           }
@@ -8808,6 +9799,27 @@
             "Install or enable Goose using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".goose/skills"
           ],
@@ -9103,6 +10115,23 @@
           "adapter": "aionext-goose",
           "note": "AionHub's installer does not provide a Windows artifact; the package must expose platform availability before download."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "goose",
           "status": "verified",
@@ -9178,10 +10207,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4204,
+      "installSizeBytes": 4659,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/grok/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/grok/versions/1.0.0/package.tgz",
-      "sha256": "a310e4d6fe166ca2fe8b7b92dfc9d871a902522202319ceeea7a08760f90d9d4",
+      "sha256": "745f4f3a954084a8f4510f30cee8ea55927df0ef1fcab627fadcc3b9dd468e7d",
       "executables": [
         "grok"
       ],
@@ -9231,6 +10260,10 @@
               "grok"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "grok",
               "args": [
@@ -9265,6 +10298,27 @@
             "Install or enable Grok Build using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".grok/skills"
           ],
@@ -9554,6 +10608,23 @@
           "reference": "https://docs.x.ai/build/overview",
           "note": "Grok Build supports local CLI, headless, and ACP workflows. Inspect is the preferred runtime discovery path for rules, skills, plugins, hooks, and MCP."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "grok",
           "status": "verified",
@@ -9631,10 +10702,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 3898,
+      "installSizeBytes": 4401,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/harn/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/harn/versions/1.0.0/package.tgz",
-      "sha256": "dec657c7b86c7669fdf6de34a5c62d5999cfb6c5b1b24cfe41b6c412fa5ca31f",
+      "sha256": "7cd68619710f76b2e3af1b4cb30847381488d96580d21948947fd77a0393bcfd",
       "executables": [
         "harn"
       ],
@@ -9682,6 +10753,10 @@
               "harn"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "harn",
               "args": [
@@ -9716,6 +10791,27 @@
             "Install or enable Harn using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
@@ -9997,6 +11093,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "harn",
           "status": "ambiguous",
@@ -10042,10 +11155,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4055,
+      "installSizeBytes": 4602,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/hermes/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/hermes/versions/1.0.0/package.tgz",
-      "sha256": "44048aa9668641afbbfe1d68cddf55b9836c0427833c3177d0fd366b23a9bfb0",
+      "sha256": "d7640d6c8991718c123c5012563d7acb44a2aadcf16212d3c575835c4b4aa00a",
       "executables": [
         "hermes"
       ],
@@ -10093,6 +11206,10 @@
               "hermes"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "hermes",
               "args": [
@@ -10108,6 +11225,11 @@
             "id": "hermes-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Hermes",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "uv tool install hermes-agent"
             ],
@@ -10136,6 +11258,27 @@
             "Install or enable Hermes using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
@@ -10424,6 +11567,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "hermes",
           "status": "partial",
@@ -10487,10 +11647,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4137,
+      "installSizeBytes": 4692,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/junie/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/junie/versions/1.0.0/package.tgz",
-      "sha256": "6b10ff215b21af2fea2b1924540bb22cd8ecbd8b8c1da8cdf3f3e61af668b07a",
+      "sha256": "c2ac09b69d6eb020ae1201651e5aa1e533f28aacecf630e7db50aa675576c9dd",
       "executables": [
         "junie"
       ],
@@ -10538,6 +11698,10 @@
               "junie"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "junie",
               "args": [
@@ -10553,6 +11717,11 @@
             "id": "junie-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Junie",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "irm https://junie.jetbrains.com/install.ps1 | iex",
               "curl -fsSL https://junie.jetbrains.com/install.sh | sh"
@@ -10582,6 +11751,27 @@
             "Install or enable Junie using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".junie/skills"
           ],
@@ -10877,6 +12067,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "junie",
           "status": "verified",
@@ -10958,10 +12165,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4400,
+      "installSizeBytes": 5044,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kilo/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kilo/versions/1.0.0/package.tgz",
-      "sha256": "1426380acefc1d7f40b2601227ae8baeb13a6e00cdb5a45cc91a0d102d456075",
+      "sha256": "5944d7b73f4562ef0dabe900dcaca9007dd4aa8390f7cd576e8b215e875475fe",
       "executables": [
         "kilo"
       ],
@@ -11011,6 +12218,10 @@
               "kilo"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "kilo",
               "args": [
@@ -11028,13 +12239,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@kilocode/cli"
+              "@kilocode/cli@7.5.6"
             ],
             "required": true,
+            "integrity": {
+              "@kilocode/cli@7.5.6": "sha512-hdMYemk8732iILsYKUR1TijKv4IjUsJKMYOytUm2bE9m29Lsl+u3txs6aK9x6w2MhTp3HaVjq/O9s7j8IMfLZg=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@kilocode/cli",
+                  "version": "7.5.6",
+                  "integrity": "sha512-hdMYemk8732iILsYKUR1TijKv4IjUsJKMYOytUm2bE9m29Lsl+u3txs6aK9x6w2MhTp3HaVjq/O9s7j8IMfLZg=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @kilocode/cli"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @kilocode/cli@7.5.6"
             }
           }
         ],
@@ -11060,6 +12289,27 @@
             "Install or enable Kilo using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".kilocode/skills"
           ],
@@ -11353,6 +12603,23 @@
           "reference": "https://kilo.ai/docs/code-with-ai/platforms/cli",
           "note": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "kilo",
           "status": "verified",
@@ -11439,10 +12706,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4441,
+      "installSizeBytes": 4939,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kimi/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kimi/versions/1.0.0/package.tgz",
-      "sha256": "ad110c6a2f32bc8dfdbbfa6ee80263c06258bc26b74c02e11a73d7443b50de33",
+      "sha256": "c8bbc6cc59dc4cf5921f4824da37b4883f0d0fc640f8848444bc21a92de91907",
       "executables": [
         "kimi",
         "kimi-cli"
@@ -11494,6 +12761,10 @@
               "kimi-cli"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "kimi",
               "args": [
@@ -11510,6 +12781,11 @@
             "type": "externalInstaller",
             "url": "https://code.kimi.com/install.sh",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Kimi",
+              "reason": "External installer remains user-controlled."
+            },
             "install": {
               "strategy": "user-guided",
               "instructions": "Follow the official Kimi installer, then click Check Again in Matsya."
@@ -11519,6 +12795,11 @@
             "id": "kimi-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Kimi",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "irm https://code.kimi.com/install.ps1 | iex",
               "curl -fsSL https://code.kimi.com/install.sh | sh"
@@ -11556,6 +12837,27 @@
             "Install or enable Kimi using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".kimi/skills"
           ],
@@ -11846,6 +13148,23 @@
           "adapter": "aionext-kimi",
           "note": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "kimi",
           "status": "verified",
@@ -11935,10 +13254,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4074,
+      "installSizeBytes": 4584,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kiro/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/kiro/versions/1.0.0/package.tgz",
-      "sha256": "439c74e137102a3ab53b67f6333173483de3ee11f4c58d182d2336133cceaa60",
+      "sha256": "815efd1f56c8579fe1b1819552ef7b70a9acacdfafdedcdf7788a5c56b02b457",
       "executables": [
         "kiro"
       ],
@@ -11986,6 +13305,10 @@
               "kiro"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "kiro",
               "args": [
@@ -12020,6 +13343,27 @@
             "Install or enable Kiro using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".kiro/skills"
           ],
@@ -12314,6 +13658,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "Kiro documents steering, permissions, hooks, MCP, custom agents, and slash commands under the .kiro configuration tree."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "kiro",
           "status": "verified",
@@ -12390,10 +13751,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4060,
+      "installSizeBytes": 4780,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/mimo-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/mimo-code/versions/1.0.0/package.tgz",
-      "sha256": "6dcdea22bfdacf4f3180d736f44db5a90d7284c7339596f73ca223be8a7a4ed4",
+      "sha256": "bba6283e9bb8b728770a9e8a7ff599fdcddb4687494bc87e4aabd0fd11244b0d",
       "executables": [
         "mimo"
       ],
@@ -12441,6 +13802,10 @@
               "mimo"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "mimo",
               "args": [
@@ -12458,13 +13823,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@mimo-ai/cli"
+              "@mimo-ai/cli@0.1.13"
             ],
             "required": true,
+            "integrity": {
+              "@mimo-ai/cli@0.1.13": "sha512-tEChkbCPP6Cuk88yFEV5suQ/3U0864S2G+PKsVKfpGY1FJ2EsnOa/q1ie8J9XsTg7Z42JCCWRmN6apRujNgT2Q=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@mimo-ai/cli",
+                  "version": "0.1.13",
+                  "integrity": "sha512-tEChkbCPP6Cuk88yFEV5suQ/3U0864S2G+PKsVKfpGY1FJ2EsnOa/q1ie8J9XsTg7Z42JCCWRmN6apRujNgT2Q=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @mimo-ai/cli"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @mimo-ai/cli@0.1.13"
             }
           }
         ],
@@ -12490,6 +13873,27 @@
             "Install or enable MiMo Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
@@ -12775,6 +14179,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "mimo-code",
           "status": "partial",
@@ -12831,10 +14252,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4181,
+      "installSizeBytes": 4843,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/nova/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/nova/versions/1.0.0/package.tgz",
-      "sha256": "9086d4e5ee1d42786bccab09ff0b75e00c0e7abf2eb83a14204295c6909eae5b",
+      "sha256": "033a10c08a3cc0f3ab41953c78aa638fde5ff9ad6dddcd599566f413613c9d8e",
       "executables": [
         "nova"
       ],
@@ -12882,6 +14303,10 @@
               "nova"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "nova",
               "args": [
@@ -12899,13 +14324,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@compass-ai/nova"
+              "@compass-ai/nova@1.1.37"
             ],
             "required": true,
+            "integrity": {
+              "@compass-ai/nova@1.1.37": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@compass-ai/nova",
+                  "version": "1.1.37",
+                  "integrity": "sha512-h7Z4nTheCOmYfnrGVLpBUG4i0a8JYUgthQVpmrGVYj98HuuYh5yCqqeh9DrUgfcnJdn0w4FpkznOLwpUlgZTBw=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @compass-ai/nova"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @compass-ai/nova@1.1.37"
             }
           }
         ],
@@ -12931,6 +14374,27 @@
             "Install or enable Nova using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
@@ -13213,6 +14677,23 @@
           "reference": "https://github.com/Compass-Agentic-Platform/nova",
           "note": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "nova",
           "status": "verified",
@@ -13273,10 +14754,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4377,
+      "installSizeBytes": 5109,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/omp/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/omp/versions/1.0.0/package.tgz",
-      "sha256": "7ca74cf40ce30b6f6c84f693f747f5977b3f604e84a456bdf896e93e75f1f60b",
+      "sha256": "0b5b987717c4a649e2558cfc5a115a9bcd2f54dde142787e9ecbeeb2a8a42421",
       "executables": [
         "omp"
       ],
@@ -13324,6 +14805,10 @@
               "omp"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "omp",
               "args": [
@@ -13341,19 +14826,42 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@oh-my-pi/pi-coding-agent"
+              "@oh-my-pi/pi-coding-agent@18.0.11"
             ],
             "required": true,
+            "integrity": {
+              "@oh-my-pi/pi-coding-agent@18.0.11": "sha512-3H90cCc+3yLtvSKM2RooIvkhG+77OFFoXD6+9GPZDF3PQ3FF6uCnPP57OaUa8VZ8YwOm9Eio5ZmfdFuvwLn+VA=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@oh-my-pi/pi-coding-agent",
+                  "version": "18.0.11",
+                  "integrity": "sha512-3H90cCc+3yLtvSKM2RooIvkhG+77OFFoXD6+9GPZDF3PQ3FF6uCnPP57OaUa8VZ8YwOm9Eio5ZmfdFuvwLn+VA=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @oh-my-pi/pi-coding-agent"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @oh-my-pi/pi-coding-agent@18.0.11"
             }
           },
           {
             "id": "omp-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "omp",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "irm https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.ps1 | iex",
               "curl -fsSL https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.sh | sh"
@@ -13383,6 +14891,27 @@
             "Install or enable omp using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".omp/skills"
           ],
@@ -13669,6 +15198,23 @@
           "reference": "https://github.com/can1357/oh-my-pi",
           "note": "Oh-My-Pi documents many providers, terminal tools, sessions, ACP, skills, and extensions. Provider credentials remain local configuration."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "omp",
           "status": "verified",
@@ -13749,10 +15295,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4015,
+      "installSizeBytes": 4536,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/openclaw/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/openclaw/versions/1.0.0/package.tgz",
-      "sha256": "f1d0ad29f3d39c10ba21679eb65dc80fd38ac2eada99c2db97c39cbf9a3d6e70",
+      "sha256": "82725b3da0f1ac4e2027e3ba52571c38629e1068129361e7706aac458f05cc78",
       "executables": [
         "openclaw",
         "open-claw",
@@ -13808,6 +15354,10 @@
               "claw"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "openclaw",
               "args": [
@@ -13842,6 +15392,27 @@
             "Install or enable OpenClaw using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".openclaw/skills"
           ],
@@ -14133,6 +15704,23 @@
           "copiedFrom": "Matsya static agent registry",
           "note": "OpenClaw is an agent coordinator with gateway/session concepts. Matsya explicitly selects the documented local embedded path and does not provision a gateway."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "openclaw",
           "status": "partial",
@@ -14200,10 +15788,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6060,
+      "installSizeBytes": 6572,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/opencode/versions/1.0.0/package.tgz",
-      "sha256": "c033437701e532d8c31cf9ad4d90b10410116ac5b535082ad98e13dd77e1f415",
+      "sha256": "db90298abbab98181435155ef8f2f8275d2b5995272862d0ac80fff4b7c5d6d9",
       "executables": [
         "opencode",
         "open-code",
@@ -14261,10 +15849,25 @@
             "integrity": {
               "opencode-ai@1.18.25": "sha512-pS4RKJ9eKwU7Dp5G5pdj1rhMnpG5APixXzfTKNoFqv9aFVI36Rnza2jESvKifxyPZlsA65MQB03WCArY0EK6mg=="
             },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "opencode-ai",
+                  "version": "1.18.25",
+                  "integrity": "sha512-pS4RKJ9eKwU7Dp5G5pdj1rhMnpG5APixXzfTKNoFqv9aFVI36Rnza2jESvKifxyPZlsA65MQB03WCArY0EK6mg=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save opencode-ai@1.18.25"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save opencode-ai@1.18.25"
             }
           }
         ],
@@ -14290,6 +15893,27 @@
             "Install or enable OpenCode using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": []
         },
@@ -14598,6 +16222,23 @@
           "adapter": "aionext-opencode",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "opencode",
           "status": "verified",
@@ -14675,10 +16316,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4155,
+      "installSizeBytes": 4892,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/pi/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/pi/versions/1.0.0/package.tgz",
-      "sha256": "bc026ded66c5f218d0c60bb8442bb1e2cf00790d312ca85ee3cbfb4b5d91d46c",
+      "sha256": "c65c36b672c2975a3e2fcb9f3e2a954dc1ea4926513f78121316fe61c69d1329",
       "executables": [
         "pi"
       ],
@@ -14726,6 +16367,10 @@
               "pi"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "pi",
               "args": [
@@ -14743,13 +16388,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@earendil-works/pi-coding-agent"
+              "@earendil-works/pi-coding-agent@0.84.4"
             ],
             "required": true,
+            "integrity": {
+              "@earendil-works/pi-coding-agent@0.84.4": "sha512-jmOlrqUmvhh/siNWFRXjYLJzhKFIHNsAQaysRwzQPQFnPAaV/vhqHsLH/MBsIISA1Rjj7WTUFR3nJrpXoLx39w=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@earendil-works/pi-coding-agent",
+                  "version": "0.84.4",
+                  "integrity": "sha512-jmOlrqUmvhh/siNWFRXjYLJzhKFIHNsAQaysRwzQPQFnPAaV/vhqHsLH/MBsIISA1Rjj7WTUFR3nJrpXoLx39w=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @earendil-works/pi-coding-agent"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @earendil-works/pi-coding-agent@0.84.4"
             }
           }
         ],
@@ -14775,6 +16438,27 @@
             "Install or enable Pi using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".pi/skills"
           ],
@@ -15066,6 +16750,23 @@
           "adapter": "local-command",
           "note": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "pi",
           "status": "partial",
@@ -15131,10 +16832,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4137,
+      "installSizeBytes": 4578,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/poolside/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/poolside/versions/1.0.0/package.tgz",
-      "sha256": "24c03db17c39a5b647c024e93ac7c084527e3917501175072ff57f2842a7581c",
+      "sha256": "3c458fae34d63f8a660a303c9756637478c645fa3009579f662707d7c118795a",
       "executables": [
         "pool",
         "poolside"
@@ -15186,6 +16887,10 @@
               "poolside"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "pool",
               "args": [
@@ -15220,6 +16925,27 @@
             "Install or enable Poolside using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The official CLI documents pool, pool exec, pool acp, working directory, model, mode, and resume flags."
@@ -15505,6 +17231,23 @@
           "reference": "https://docs.poolside.ai/cli/pool",
           "note": "The official CLI documents pool, pool exec, pool acp, working directory, model, mode, and resume flags."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "poolside",
           "status": "verified",
@@ -15569,10 +17312,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4162,
+      "installSizeBytes": 4606,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qoder/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qoder/versions/1.0.0/package.tgz",
-      "sha256": "369e318dcf51b15430257b1f1472fa7a35b466ebb3906e58154d032a4bef76ff",
+      "sha256": "657098004b6e0b77a51d5620f01404c563a90389cb21c2776461a99ef5a3556b",
       "executables": [
         "qoder"
       ],
@@ -15622,6 +17365,10 @@
               "qoder"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "qoder",
               "args": [
@@ -15656,6 +17403,27 @@
             "Install or enable Qoder using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".qoder/skills"
           ],
@@ -15948,6 +17716,23 @@
           "reference": "https://docs.qoder.com/cli/cli-reference",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "qoder",
           "status": "verified",
@@ -16028,10 +17813,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 6917,
+      "installSizeBytes": 7564,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qwen-code/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/qwen-code/versions/1.0.0/package.tgz",
-      "sha256": "6052561a9e8966a76695a20e99cb4f8faf92f8c490dbaeab58a43f0c33f7106f",
+      "sha256": "0fbb918f2d8a05b6e47c7552cdf3a597f8ba3c1e8ba81e182fd37319d9fe6a60",
       "executables": [
         "qwen-code",
         "qwen"
@@ -16083,6 +17868,10 @@
               "qwen"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "qwen-code",
               "args": [
@@ -16100,13 +17889,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "@qwen-code/qwen-code"
+              "@qwen-code/qwen-code@0.22.3"
             ],
             "required": true,
+            "integrity": {
+              "@qwen-code/qwen-code@0.22.3": "sha512-8Ngy/ZEn+idOyN3k52K9TNu/XSkNfS2hyzsikeSDe79kRd2/eMYbWLOZq6LHSGVYXVNpY6ktpfZLthxY5AHWeA=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "@qwen-code/qwen-code",
+                  "version": "0.22.3",
+                  "integrity": "sha512-8Ngy/ZEn+idOyN3k52K9TNu/XSkNfS2hyzsikeSDe79kRd2/eMYbWLOZq6LHSGVYXVNpY6ktpfZLthxY5AHWeA=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save @qwen-code/qwen-code"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save @qwen-code/qwen-code@0.22.3"
             }
           }
         ],
@@ -16140,6 +17947,27 @@
             "Install or enable Qwen using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".qwen/skills"
           ],
@@ -16442,6 +18270,23 @@
           "adapter": "aionext-qwen",
           "note": "Runtime profile follows Matsya local agent behavior."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "qwen-code",
           "status": "verified",
@@ -16525,10 +18370,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4061,
+      "installSizeBytes": 4498,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/sigit/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/sigit/versions/1.0.0/package.tgz",
-      "sha256": "f1c24ace7fb99acd2fb47ab476b98a2664708a1ee8e94ed33e3e404cd4d8c175",
+      "sha256": "086632f6010a411733169b918294c90596b31681d61cb7833bd1d52272352c2d",
       "executables": [
         "sigit"
       ],
@@ -16576,6 +18421,10 @@
               "sigit"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "sigit",
               "args": [
@@ -16610,6 +18459,27 @@
             "Install or enable siGit Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
@@ -16892,6 +18762,23 @@
           "reference": "https://docs.sigit.si/",
           "note": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "sigit",
           "status": "partial",
@@ -16947,10 +18834,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4231,
+      "installSizeBytes": 4960,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/snow/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/snow/versions/1.0.0/package.tgz",
-      "sha256": "796fccacbfe1c595888e04b3122a6c695e74ac498e26a55e5952dc3e8c81576e",
+      "sha256": "a29f463adda9559b491580b8c40abb6b87ea7c57ff86e9803feec678e524cba1",
       "executables": [
         "snow"
       ],
@@ -16998,6 +18885,10 @@
               "snow"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "snow",
               "args": [
@@ -17015,13 +18906,31 @@
             "manager": "bun",
             "scope": "agent-local",
             "packages": [
-              "snow-ai"
+              "snow-ai@0.8.31"
             ],
             "required": true,
+            "integrity": {
+              "snow-ai@0.8.31": "sha512-8Wt0Yl6PuFLO8ChLyFvkoaUNY6Bx+kQmmIB3jiYKJOmC45TQcQEDYLkhxNCLlFeRONjUMYtuouvqXbTGbmA5wA=="
+            },
+            "source": {
+              "kind": "officialRegistry",
+              "registry": "https://registry.npmjs.org/",
+              "manager": "bun",
+              "minimumTool": ">=1.1.0",
+              "packages": [
+                {
+                  "name": "snow-ai",
+                  "version": "0.8.31",
+                  "integrity": "sha512-8Wt0Yl6PuFLO8ChLyFvkoaUNY6Bx+kQmmIB3jiYKJOmC45TQcQEDYLkhxNCLlFeRONjUMYtuouvqXbTGbmA5wA=="
+                }
+              ],
+              "lockfile": "seeds/dependency-lock.json"
+            },
             "install": {
               "strategy": "agent-local",
               "workingDirectory": "${agentStorage}",
-              "command": "bun add --cwd ${agentStorage} --no-save snow-ai"
+              "operation": "install-official-package",
+              "command": "bun add --cwd ${agentStorage} --ignore-scripts --no-save snow-ai@0.8.31"
             }
           }
         ],
@@ -17047,6 +18956,27 @@
             "Install or enable Snow using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [],
           "commandDirs": [],
           "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
@@ -17351,6 +19281,23 @@
           "reference": "https://snowcli.com/docs",
           "note": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "snow",
           "status": "partial",
@@ -17414,10 +19361,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4032,
+      "installSizeBytes": 4539,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/stakpak/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/stakpak/versions/1.0.0/package.tgz",
-      "sha256": "f9f202b6b8adf139712d608df0af5c24a986298a95d86c2d8d8c3b676400b671",
+      "sha256": "b317211ed7212ece7ff50dea84fc759267aadb89ac0da55bb0a02d561bcdfb48",
       "executables": [
         "stakpak"
       ],
@@ -17465,6 +19412,10 @@
               "stakpak"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "stakpak",
               "args": [
@@ -17499,6 +19450,27 @@
             "Install or enable Stakpak using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".stakpak/skills"
           ],
@@ -17790,6 +19762,23 @@
           "reference": "https://github.com/stakpak/agent",
           "note": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "stakpak",
           "status": "partial",
@@ -17851,10 +19840,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4310,
+      "installSizeBytes": 4806,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vibe/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vibe/versions/1.0.0/package.tgz",
-      "sha256": "1cc7e340f1ddf1b164efd0474fb723c37393f26acc858b11262fd43ff1a43464",
+      "sha256": "dd791ac05863cdb5195b20dbfc1d1300f30874a62db2e59af6137aabcf0b079c",
       "executables": [
         "vibe"
       ],
@@ -17902,6 +19891,10 @@
               "vibe"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "vibe-acp",
               "args": [
@@ -17917,6 +19910,11 @@
             "id": "vibe-install-commands",
             "type": "installCommands",
             "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Vibe",
+              "reason": "Shell commands require explicit user execution."
+            },
             "commands": [
               "uv tool install mistral-vibe"
             ],
@@ -17945,6 +19943,27 @@
             "Install or enable Vibe using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".vibe/skills"
           ],
@@ -18235,6 +20254,23 @@
           "reference": "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions",
           "note": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
         },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
         "research": {
           "id": "vibe",
           "status": "verified",
@@ -18317,10 +20353,10 @@
         "cli"
       ],
       "bundled": false,
-      "installSizeBytes": 4219,
+      "installSizeBytes": 4668,
       "manifestUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vtcode/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/agents/vtcode/versions/1.0.0/package.tgz",
-      "sha256": "32a24a43bbf09f5724c2b9404c7299ded150df8ca3691571fb2b60147ad129ec",
+      "sha256": "1de56bf0865672a0767b8a1d5f12ea3ad13849bcc609b3cb7a1908910ebae462",
       "executables": [
         "vtcode"
       ],
@@ -18370,6 +20406,10 @@
               "vtcode"
             ],
             "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
             "detect": {
               "command": "vtcode",
               "args": [
@@ -18404,6 +20444,27 @@
             "Install or enable VT Code using the declared dependency instructions.",
             "Run the health check and click Continue when it passes."
           ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
           "skillsDirs": [
             ".vtcode/skills"
           ],
@@ -18693,6 +20754,23 @@
           "copiedFrom": "Matsya static agent registry",
           "reference": "https://github.com/vinhnx/VTCode",
           "note": "Rust-native local agent with providers including Ollama/LM Studio/llama.cpp, tools, skills, MCP, ACP, A2A, sessions, and safety controls."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
         },
         "research": {
           "id": "vtcode",

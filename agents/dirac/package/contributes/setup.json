@@ -6,6 +6,27 @@
     "Install or enable Dirac using the declared dependency instructions.",
     "Run the health check and click Continue when it passes."
   ],
+  "operations": [
+    "check-dependencies",
+    "download",
+    "verify-sha256",
+    "extract",
+    "install-allowlisted-dependency",
+    "health-check",
+    "record-state"
+  ],
+  "state": {
+    "file": "${agentStorage}/.matsya/setup-state.json",
+    "successMarker": "setup-complete",
+    "atomicWrite": true,
+    "removeOnFailure": true
+  },
+  "retry": {
+    "matchingState": "reuse-without-reinstall",
+    "failedState": "remove-partial-state-and-retry",
+    "cancellation": "remove-partial-state-and-cleanup"
+  },
+  "network": "user-confirmed",
   "skillsDirs": [],
   "commandDirs": [],
   "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."

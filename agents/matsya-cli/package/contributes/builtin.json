@@ -1,0 +1,11 @@
+{
+  "runtimeType": "builtin",
+  "builtinId": "matsya-cli",
+  "lifecycle": [
+    "initialize",
+    "session",
+    "prompt",
+    "cancel",
+    "shutdown"
+  ]
+}
