@@ -57,7 +57,8 @@ installs into the agent-local directory as part of the download operation.
 Re-running the operation is idempotent for a matching package/checksum. A
 valid package found during agent detection is reconciled automatically once per
 process in the same way; this is a local filesystem check and does not contact
-Reef. External installers, external commands, and arbitrary shell strings
+Reef. Managed package lifecycle scripts are disabled. External installers,
+external commands, and arbitrary shell strings
 remain user-guided until a platform-specific implementation and test are
 published.
 
