@@ -5,7 +5,8 @@
   "description": "Public Matsya agent registry for on-demand local agent integration packages.",
   "type": "module",
   "scripts": {
-    "generate": "node scripts/generate-registry.mjs",
+    "generate": "node scripts/generate-registry.mjs && node scripts/generate-capability-matrix.mjs",
+    "generate:capabilities": "node scripts/generate-capability-matrix.mjs",
     "validate": "node scripts/validate-registry.mjs",
     "test:packages": "node scripts/test-packages.mjs",
     "test:research": "node scripts/test-research.mjs",

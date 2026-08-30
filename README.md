@@ -54,6 +54,7 @@ MatsyaReef/
     agent-research.schema.json
   scripts/
     generate-registry.mjs
+    generate-capability-matrix.mjs
     validate-registry.mjs
     test-runtime-registry.mjs
     test-packages.mjs
@@ -101,11 +102,11 @@ The expected product flow is:
 3. Matsya downloads only that agent's package and its declared adapter assets.
 4. Matsya verifies `sha256`.
 5. Matsya extracts the package locally.
-6. Matsya checks dependencies.
-7. Matsya reads the selected package's dependency, environment, auth, mode, command, skill, MCP, and permission contracts and guides setup if required.
-8. Matsya starts the agent locally.
+6. Matsya automatically installs typed, agent-local dependencies and records setup state.
+7. Matsya reads the selected package's dependency, environment, auth, mode, command, skill, MCP, and permission contracts.
+8. Matsya starts the agent locally and performs the declared protocol connection.
 
-The registry is static distribution, not an execution service. `index.json`, `runtime-registry.json`, and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally. Packages never run install scripts automatically, and external binaries remain user-managed local dependencies.
+The registry is static distribution, not an execution service. `index.json`, `runtime-registry.json`, and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally. Packages never run install scripts automatically. Managed packages are installed automatically into the selected agent's private directory; external binaries, credentials, and model files remain user-managed local dependencies.
 
 The stable client contract is documented in `docs/reef-client-contract.md`.
 
@@ -130,6 +131,11 @@ npm test
 ```
 
 The package test opens every generated archive and confirms that its runtime, dependency, setup, health, permission, and protocol-specific contribution files are actually present inside the downloadable package.
+
+The generated `docs/agent-capability-matrix.md` and
+`docs/agent-capability-matrix.json` files summarize the evidence and runtime
+discovery contract for all 41 agents. The matrix deliberately keeps uncertain
+capabilities marked as unknown instead of inventing UI controls for them.
 
 To probe an already-installed local agent without starting a session, run
 `npm run probe -- <agent-id>`. The probe uses only the package's safe health

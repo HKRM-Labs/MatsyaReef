@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": "1.0.0",
+  "researchedAt": "2026-08-30",
+  "agents": [
+    {
+      "id": "matsya-cli",
+      "name": "Matsya CLI",
+      "status": "verified",
+      "protocol": "builtin",
+      "runtimeType": "builtin",
+      "transport": "internal",
+      "entryCommand": null,
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modelSwitching",
+        "modeSwitching",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://github.com/astralink-hkrm/Matsya"
+      ],
+      "notes": "Matsya's built-in local agent. No external download is needed."
+    },
+    {
+      "id": "amp-acp",
+      "name": "Amp",
+      "status": "partial",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "amp",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "slashCommands",
+        "mcp"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "skills",
+        "auth"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://ampcode.com/manual",
+        "https://github.com/sourcegraph/amp-examples-and-guides"
+      ],
+      "notes": "Amp CLI behavior is documented, but a stable vendor-managed ACP distribution was not verified for Matsya's package contract."
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "agy",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "slashCommands",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "skills",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "config",
+        "settings",
+        "permissions",
+        "rewind",
+        "undo",
+        "fork",
+        "clear",
+        "resume"
+      ],
+      "modes": [
+        "plan"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://www.antigravity.google/docs/cli/using",
+        "https://www.antigravity.google/docs/cli/headless/",
+        "https://antigravity.google/docs/cli-getting-started"
+      ],
+      "notes": "Windows uses the PowerShell installer URL; Unix platforms use the vendor shell installer. ACP was not verified in the official CLI material."
+    },
+    {
+      "id": "auggie",
+      "name": "Auggie",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "auggie",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@augmentcode/auggie"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "planUpdates",
+        "diffPreviews",
+        "cancellation",
+        "sessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "runtime"
+      },
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.augmentcode.com/cli/reference",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-auggie"
+      ],
+      "notes": null
+    },
+    {
+      "id": "autohand",
+      "name": "Autohand Code",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "autohand",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "irm https://autohand.ai/install.ps1 | iex",
+        "curl -fsSL https://autohand.ai/install.sh | sh"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "init",
+        "plan",
+        "mcp",
+        "skills",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "auto",
+        "yolo"
+      ],
+      "skills": {
+        "support": "declared",
+        "reload": "runtime"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/autohandai/code-cli/",
+        "https://docs.autohand.ai/working-with-autohand-code/cli"
+      ],
+      "notes": "The CLI documents OpenRouter, Ollama, llama.cpp, and MLX providers. Matsya does not run a remote worker."
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "stdio",
+      "entryCommand": "claude-agent-acp",
+      "entryArgs": [],
+      "managedPackages": [
+        "@anthropic-ai/claude-code@2.1.251",
+        "@agentclientprotocol/claude-agent-acp@0.70.0"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "planUpdates",
+        "diffPreviews",
+        "cancellation"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "declared",
+        "reload": "runtime"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.anthropic.com/en/docs/claude-code/cli-usage",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-claude"
+      ],
+      "notes": null
+    },
+    {
+      "id": "codebuddy",
+      "name": "CodeBuddy",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "codebuddy",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@tencent-ai/codebuddy-code"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://staging-codebuddy.tencent.com/docs/cli/reference",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy"
+      ],
+      "notes": null
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "codex-acp",
+      "entryArgs": [],
+      "managedPackages": [
+        "@openai/codex@0.151.0",
+        "@agentclientprotocol/codex-acp@1.7.0"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "promptImage",
+        "promptAudio",
+        "sessions",
+        "resumeSessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "planUpdates",
+        "diffPreviews",
+        "cancellation",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://help.openai.com/en/articles/11096431",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
+      ],
+      "notes": null
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "copilot",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@github/copilot"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "modes",
+        "planUpdates"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "clear",
+        "context",
+        "mcp",
+        "model",
+        "plugin",
+        "resume",
+        "usage"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.github.com/en/copilot/get-started/cli-quickstart",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server"
+      ],
+      "notes": null
+    },
+    {
+      "id": "cortex-code",
+      "name": "Cortex Code",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "cortex",
+      "entryArgs": [
+        "code"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "modes",
+        "slashCommands",
+        "skills",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "mcp",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli",
+        "https://snowcli.com/"
+      ],
+      "notes": "The official command is the subcommand form `cortex code`; the registry keeps cortex as the executable and preserves the subcommand in entryArgs."
+    },
+    {
+      "id": "corust-agent",
+      "name": "Corust Agent",
+      "status": "unverified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "corust-agent-acp",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [],
+      "runtimeCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "models",
+        "modes",
+        "sessions",
+        "mcp",
+        "auth"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://github.com/agentclientprotocol/registry"
+      ],
+      "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "cursor-agent",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "mcp",
+        "login",
+        "logout",
+        "status",
+        "update",
+        "resume"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.cursor.com/en/cli/overview",
+        "https://docs.cursor.com/en/cli/reference/parameters",
+        "https://docs.cursor.com/en/cli/using"
+      ],
+      "notes": "The current CLI executable is cursor-agent; cursor remains a compatibility executable in the seed catalog."
+    },
+    {
+      "id": "deepagents",
+      "name": "DeepAgents",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "deepagents",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "uv tool install deepagents-cli"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://docs.langchain.com/oss/python/deepagents/overview",
+        "https://github.com/langchain-ai/deepagents"
+      ],
+      "notes": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "devin",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "irm https://static.devin.ai/cli/setup.ps1 | iex",
+        "curl -fsSL https://cli.devin.ai/install.sh | sh"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "mcp",
+        "skills",
+        "models",
+        "resume"
+      ],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://cli.devin.ai/reference/commands"
+      ],
+      "notes": "Devin for Terminal is a local CLI, but its documented workflows can require Cognition service authentication. Matsya should disclose that network/provider dependency while keeping process execution local."
+    },
+    {
+      "id": "dimcode",
+      "name": "DimCode",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "dim",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [
+        "dimcode"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "promptImage",
+        "promptAudio",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "slashCommands",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "diffPreviews",
+        "contextUsage"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "plan",
+        "models",
+        "mcp",
+        "plugins",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://dimcode.dev/en/docs/cli/",
+        "https://www.dimcode.dev/en/docs/acp/"
+      ],
+      "notes": null
+    },
+    {
+      "id": "dirac",
+      "name": "Dirac",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "dirac",
+      "entryArgs": [],
+      "managedPackages": [
+        "dirac-cli"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "modeSwitching",
+        "slashCommands",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "sessions",
+        "mcp",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "plan",
+        "act",
+        "yolo",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "act",
+        "yolo"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://dirac.run/docs/cli",
+        "https://github.com/agentclientprotocol/registry"
+      ],
+      "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
+    },
+    {
+      "id": "droid",
+      "name": "Droid",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "droid",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "modes"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "exec",
+        "mcp",
+        "skills",
+        "resume"
+      ],
+      "modes": [
+        "interactive",
+        "headless"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://docs.factory.ai/droid-cli/overview",
+        "https://github.com/agentclientprotocol/registry"
+      ],
+      "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "gemini",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@google/gemini-cli"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modelSwitching",
+        "modeSwitching",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "slashCommands",
+        "skills",
+        "planUpdates"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "mcp",
+        "resume"
+      ],
+      "modes": [
+        "default",
+        "auto_edit",
+        "yolo",
+        "plan"
+      ],
+      "skills": null,
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md"
+      ],
+      "notes": null
+    },
+    {
+      "id": "glm-acp-agent",
+      "name": "GLM Agent",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "glm-acp-agent",
+      "entryArgs": [],
+      "managedPackages": [
+        "glm-acp-agent"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modelSwitching",
+        "modeSwitching",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "slashCommands",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://www.npmjs.com/package/glm-acp-agent",
+        "https://github.com/stefandevo/glm-acp-agent"
+      ],
+      "notes": "Requires a Z.AI credential and exposes ACP initialization, authentication, sessions, model/mode selection, streaming, and tool updates."
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "goose",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "skills",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://block.github.io/goose/index.html",
+        "https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/acp-clients.md",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-goose"
+      ],
+      "notes": "AionHub's installer does not provide a Windows artifact; the package must expose platform availability before download."
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "grok",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "modes",
+        "slashCommands",
+        "contextUsage"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "inspect",
+        "models",
+        "mcp",
+        "plugin",
+        "login"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.x.ai/build/overview",
+        "https://docs.x.ai/build/cli/reference"
+      ],
+      "notes": "Grok Build supports local CLI, headless, and ACP workflows. Inspect is the preferred runtime discovery path for rules, skills, plugins, hooks, and MCP."
+    },
+    {
+      "id": "harn",
+      "name": "Harn",
+      "status": "ambiguous",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "harn",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [],
+      "runtimeCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "models",
+        "modes",
+        "sessions",
+        "mcp",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://github.com/burin-labs/harn",
+        "https://github.com/agentclientprotocol/registry"
+      ],
+      "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "hermes",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "uv tool install hermes-agent"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "profile",
+        "resume"
+      ],
+      "modes": [
+        "interactive",
+        "yolo"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://hermes-agent.nousresearch.com/docs/",
+        "https://github.com/nousresearch/hermes-agent"
+      ],
+      "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
+    },
+    {
+      "id": "junie",
+      "name": "Junie",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "junie",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "irm https://junie.jetbrains.com/install.ps1 | iex",
+        "curl -fsSL https://junie.jetbrains.com/install.sh | sh"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "review",
+        "mcp",
+        "skills",
+        "resume"
+      ],
+      "modes": [
+        "classic",
+        "chat",
+        "plan"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "unknown"
+        }
+      },
+      "sources": [
+        "https://junie.jetbrains.com/docs/junie-cli.html"
+      ],
+      "notes": "JetBrains documents cross-platform installation, plan mode, approvals, headless operation, skills, and MCP."
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "kilo",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [
+        "@kilocode/cli"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "slashCommands",
+        "planUpdates"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "mcp",
+        "plugins",
+        "resume"
+      ],
+      "modes": [
+        "architect",
+        "ask",
+        "debug",
+        "orchestrator"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://kilo.ai/docs/code-with-ai/platforms/cli",
+        "https://github.com/Kilo-Org/kilocode/blob/main/packages/kilo-docs/pages/automate/mcp/using-in-cli.md"
+      ],
+      "notes": "Matsya launches Kilo locally; remote provider or service choices remain user-configured agent dependencies."
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "kimi",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [
+        "irm https://code.kimi.com/install.ps1 | iex",
+        "curl -fsSL https://code.kimi.com/install.sh | sh"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "mcp",
+        "plugins",
+        "resume",
+        "web"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://www.kimi.com/code/docs/en/",
+        "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command",
+        "https://github.com/MoonshotAI/kimi-cli"
+      ],
+      "notes": "Kimi exposes a local ACP process and separately documents local web HTTP/WebSocket service modes. Matsya uses ACP process mode."
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "kiro",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "agent",
+        "mcp",
+        "hooks",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "unknown"
+        }
+      },
+      "sources": [
+        "https://kiro.dev/docs/",
+        "https://kiro.dev/docs/cli/reference/slash-commands/",
+        "https://kiro.dev/docs/cli/chat/help-agent/"
+      ],
+      "notes": "Kiro documents steering, permissions, hooks, MCP, custom agents, and slash commands under the .kiro configuration tree."
+    },
+    {
+      "id": "mimo-code",
+      "name": "MiMo Code",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "mimo",
+      "entryArgs": [],
+      "managedPackages": [
+        "@mimo-ai/cli"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "sessions",
+        "mcp",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/tokenplan/integration/mimo-code",
+        "https://www.npmjs.com/package/@mimo-ai/cli"
+      ],
+      "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "nova",
+      "entryArgs": [],
+      "managedPackages": [
+        "@compass-ai/nova"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "skills",
+        "mcp",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "setup",
+        "help",
+        "resume"
+      ],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://github.com/Compass-Agentic-Platform/nova",
+        "https://github.com/agentclientprotocol/registry"
+      ],
+      "notes": "This record refers to Compass Agentic Platform Nova, matching the Matsya catalog description, not Amazon Nova models."
+    },
+    {
+      "id": "omp",
+      "name": "omp",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "omp",
+      "entryArgs": [],
+      "managedPackages": [
+        "@oh-my-pi/pi-coding-agent"
+      ],
+      "installCommands": [
+        "irm https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.ps1 | iex",
+        "curl -fsSL https://raw.githubusercontent.com/can1357/oh-my-pi/main/install.sh | sh"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://github.com/can1357/oh-my-pi",
+        "https://github.com/open-horizon-labs/oh-omp"
+      ],
+      "notes": "Oh-My-Pi documents many providers, terminal tools, sessions, ACP, skills, and extensions. Provider credentials remain local configuration."
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "openclaw",
+      "entryArgs": [
+        "agent",
+        "exec",
+        "--local"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "skills",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "agent",
+        "config",
+        "mcp",
+        "sessions",
+        "skills"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": null,
+      "sources": [
+        "https://docs.openclaw.ai/cli/agent",
+        "https://docs.openclaw.ai/cli"
+      ],
+      "notes": "OpenClaw is an agent coordinator with gateway/session concepts. Matsya explicitly selects the documented local embedded path and does not provision a gateway."
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "opencode",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [
+        "opencode-ai@1.18.25"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "skills",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://thdxr.dev.opencode.ai/docs/cli/",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-opencode"
+      ],
+      "notes": null
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "pi",
+      "entryArgs": [],
+      "managedPackages": [
+        "@earendil-works/pi-coding-agent"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "resumeSessions",
+        "skills",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "mcp",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": null,
+      "sources": [
+        "https://pi.dev/docs/latest",
+        "https://pi.dev/docs/latest/rpc"
+      ],
+      "notes": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."
+    },
+    {
+      "id": "poolside",
+      "name": "Poolside",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "pool",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "skills",
+        "mcp",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "exec",
+        "resume"
+      ],
+      "modes": [
+        "interactive",
+        "headless"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://docs.poolside.ai/cli/pool",
+        "https://github.com/poolsideai/pool"
+      ],
+      "notes": "The official CLI documents pool, pool exec, pool acp, working directory, model, mode, and resume flags."
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "qoder",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "mcp",
+        "plugins",
+        "skills",
+        "hooks",
+        "agents",
+        "login",
+        "update",
+        "resume"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.qoder.com/cli/overview",
+        "https://docs.qoder.com/cli/cli-reference"
+      ],
+      "notes": null
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "qwen-code",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [
+        "@qwen-code/qwen-code"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "skills",
+        "mcp",
+        "models",
+        "resume"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared",
+        "reload": "runtime"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/",
+        "https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md",
+        "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-qwen"
+      ],
+      "notes": null
+    },
+    {
+      "id": "sigit",
+      "name": "siGit Code",
+      "status": "partial",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "sigit",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "modes",
+        "skills",
+        "mcp"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://docs.sigit.si/"
+      ],
+      "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "snow",
+      "entryArgs": [],
+      "managedPackages": [
+        "snow-ai"
+      ],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "resumeSessions",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "skills",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "init",
+        "clear",
+        "resume",
+        "mcp",
+        "yolo",
+        "compact"
+      ],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://snowcli.com/",
+        "https://snowcli.com/docs"
+      ],
+      "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
+    },
+    {
+      "id": "stakpak",
+      "name": "Stakpak",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "stakpak",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "sessions",
+        "modes"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "mcp",
+        "skills",
+        "resume"
+      ],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": null,
+      "sources": [
+        "https://github.com/stakpak/agent"
+      ],
+      "notes": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "vibe-acp",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "uv tool install mistral-vibe"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "accept-edits",
+        "auto-approve"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli",
+        "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+        "https://docs.mistral.ai/vibe/code/choose-cli-vscode-web-sessions"
+      ],
+      "notes": "Mistral Vibe supports local/OpenAI-compatible providers, skills, MCP, and a documented vibe-acp process."
+    },
+    {
+      "id": "vtcode",
+      "name": "VT Code",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "vtcode",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "resumeSessions",
+        "modelSwitching",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "models",
+        "resume"
+      ],
+      "modes": [
+        "plan",
+        "build",
+        "auto"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://github.com/vinhnx/VTCode",
+        "https://github.com/vinhnx/VTCode/blob/main/docs/guides/zed-acp.md"
+      ],
+      "notes": "Rust-native local agent with providers including Ollama/LM Studio/llama.cpp, tools, skills, MCP, ACP, A2A, sessions, and safety controls."
+    }
+  ]
+}

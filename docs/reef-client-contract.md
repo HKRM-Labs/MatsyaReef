@@ -51,12 +51,18 @@ changes, and run setup again. User-installed CLI commands remain untouched.
 
 `dependencies` is declarative. Only typed, allowlisted operations may be
 executed by Matsya. `managedPackage` supports the declared package manager and
-installs into the agent-local directory. External installers and arbitrary
-shell strings remain user-guided until a platform-specific implementation and
-test are published.
+installs into the agent-local directory as part of the download operation.
+Re-running the operation is idempotent for a matching package/checksum. A
+valid package found during agent detection is reconciled automatically in the
+same way. External installers, external commands, and arbitrary shell strings
+remain user-guided until a platform-specific implementation and test are
+published.
 
-The ready state means the package checksum, dependency setup, launcher health,
-and protocol handshake have all succeeded. Authentication is a separate state.
+The setup-ready state means the package checksum, dependency setup, and local
+launcher resolution have succeeded. The connection-ready state is separate and
+is only reached after launcher health and the protocol handshake. Authentication
+is a separate state. This distinction prevents a downloaded package from being
+reported as connected before Matsya has actually spoken to its local process.
 
 ## Capability discovery
 
