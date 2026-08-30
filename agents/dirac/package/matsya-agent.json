@@ -139,7 +139,7 @@
     "notes": "The CLI flags and package are documented; ACP availability appears in registry metadata but was not confirmed in the primary CLI reference."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,

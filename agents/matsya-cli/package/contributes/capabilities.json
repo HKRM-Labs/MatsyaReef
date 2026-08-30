@@ -34,16 +34,16 @@
       "source": "runtime"
     },
     "planUpdates": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "matsya"
     },
     "diffPreviews": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "matsya"
     },
     "cancellation": {
-      "supported": "unknown",
-      "source": "runtime"
+      "supported": true,
+      "source": "matsya"
     },
     "sessions": {
       "supported": true,

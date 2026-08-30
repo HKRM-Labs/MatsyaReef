@@ -107,11 +107,11 @@
     "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
   },
   "capabilities": {
-    "streaming": true,
-    "tools": true,
-    "fileEditing": true,
-    "terminal": true,
-    "permissions": true
+    "streaming": "runtime",
+    "tools": "runtime",
+    "fileEditing": "runtime",
+    "terminal": "runtime",
+    "permissions": "runtime"
   },
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
@@ -186,16 +186,16 @@
           "note": "The local agent must confirm this capability."
         },
         "planUpdates": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "diffPreviews": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "cancellation": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "sessions": {
           "supported": "runtime",

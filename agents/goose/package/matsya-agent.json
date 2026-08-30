@@ -211,16 +211,16 @@
           "note": "The local agent must confirm this capability."
         },
         "planUpdates": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "diffPreviews": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "cancellation": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "sessions": {
           "supported": true,

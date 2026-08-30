@@ -108,7 +108,7 @@
     "notes": "Stakpak documents local DevOps/infrastructure workflows, MCP, skills/rule books, providers, and autopilot behavior. Treat it as infrastructure-focused rather than a generic coding adapter."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,

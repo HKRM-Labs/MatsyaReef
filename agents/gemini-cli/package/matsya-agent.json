@@ -240,12 +240,12 @@
           "source": "research"
         },
         "diffPreviews": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "cancellation": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "sessions": {
           "supported": true,

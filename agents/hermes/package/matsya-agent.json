@@ -120,7 +120,7 @@
     "notes": "Hermes documents profiles, resume, providers, and autonomous execution. Pin the package/version in a later release before enabling managed installation."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,

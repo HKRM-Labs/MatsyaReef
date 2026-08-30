@@ -106,11 +106,11 @@
     "notes": "The public Harn source describes an agent programming language/runtime. It is not yet verified as the same end-user coding agent represented by the catalog entry; no managed installer is offered."
   },
   "capabilities": {
-    "streaming": true,
-    "tools": true,
-    "fileEditing": true,
-    "terminal": true,
-    "permissions": true
+    "streaming": "unknown",
+    "tools": "runtime",
+    "fileEditing": "runtime",
+    "terminal": "runtime",
+    "permissions": "runtime"
   },
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",

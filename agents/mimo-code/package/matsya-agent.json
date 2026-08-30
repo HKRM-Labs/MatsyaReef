@@ -139,11 +139,11 @@
     "notes": "MiMo Code installation and authentication are documented. MCP, skills, and ACP support were not sufficiently confirmed in the public primary material."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,
-    "permissions": true
+    "permissions": "runtime"
   },
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",

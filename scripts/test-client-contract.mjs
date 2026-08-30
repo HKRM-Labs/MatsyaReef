@@ -16,6 +16,10 @@ for (const agent of registry.agents) {
   assert(agent.manifest.runtime?.protocol, `${agent.id} runtime protocol is required`)
   assert(Array.isArray(agent.manifest.dependencies), `${agent.id} dependencies must be an array`)
   assert(agent.manifest.setup && agent.manifest.healthCheck && agent.manifest.permissions, `${agent.id} lifecycle contract is incomplete`)
+  const confirmed = new Set(agent.manifest.research?.capabilities?.confirmed ?? [])
+  for (const [field, value] of Object.entries(agent.manifest.capabilities ?? {})) {
+    if (value === true) assert(agent.manifest.runtime.type === 'builtin' || confirmed.has(field), `${agent.id} claims ${field} without evidence`)
+  }
 }
 
 for (const required of [

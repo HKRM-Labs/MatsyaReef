@@ -106,7 +106,7 @@
     "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,

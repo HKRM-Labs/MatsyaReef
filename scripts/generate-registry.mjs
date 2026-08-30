@@ -142,13 +142,7 @@ function generateAgent(agent) {
     dependencies,
     environment: profile.environment ?? [],
     setup: buildSetup(agent, profile, primaryCommand, dependencyRequired),
-    capabilities: {
-      streaming: true,
-      tools: true,
-      fileEditing: true,
-      terminal: true,
-      permissions: true,
-    },
+    capabilities: buildManifestCapabilities(runtimeType, research),
     capabilityDiscovery: discoveryContract,
     configuration: modelContract.configurationOptions,
     healthCheck,
@@ -462,7 +456,7 @@ function status(supported, source, note) {
 function buildCapabilities(agent, profile, runtimeType, protocol, research) {
   const builtin = runtimeType === 'builtin'
   const acp = protocol === 'acp'
-  const declared = builtin || acp
+  const declared = builtin
   const unknown = status('unknown', 'runtime', 'The local agent must confirm this capability.')
   const fields = {
       streaming: status(declared ? true : 'unknown', acp ? 'protocol' : builtin ? 'matsya' : 'runtime'),
@@ -473,10 +467,10 @@ function buildCapabilities(agent, profile, runtimeType, protocol, research) {
       promptImage: acp ? unknown : status('unknown', 'runtime'),
       promptAudio: acp ? unknown : status('unknown', 'runtime'),
       embeddedContext: acp ? unknown : status('unknown', 'runtime'),
-      planUpdates: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
-      diffPreviews: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
-      cancellation: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
-      sessions: status(acp ? true : 'unknown', acp ? 'protocol' : 'runtime'),
+      planUpdates: status(builtin ? true : 'unknown', builtin ? 'matsya' : 'runtime'),
+      diffPreviews: status(builtin ? true : 'unknown', builtin ? 'matsya' : 'runtime'),
+      cancellation: status(builtin ? true : 'unknown', builtin ? 'matsya' : 'runtime'),
+      sessions: status(builtin ? true : 'unknown', builtin ? 'matsya' : 'runtime'),
       resumeSessions: status(acp ? 'runtime' : 'unknown', acp ? 'protocol' : 'runtime'),
       modelSwitching: status(acp ? 'runtime' : 'unknown', 'runtime'),
       modeSwitching: status(acp ? 'runtime' : 'unknown', 'runtime'),
@@ -504,6 +498,15 @@ function buildCapabilities(agent, profile, runtimeType, protocol, research) {
     fields,
     precedence: ['runtime', 'manifest', 'protocol', 'unknown'],
   }
+}
+
+function buildManifestCapabilities(runtimeType, research) {
+  const confirmed = new Set(research.capabilities?.confirmed ?? [])
+  const runtime = new Set(research.capabilities?.runtime ?? [])
+  const value = (field) => runtimeType === 'builtin' || confirmed.has(field)
+    ? true
+    : runtime.has(field) ? 'runtime' : 'unknown'
+  return Object.fromEntries(['streaming', 'tools', 'fileEditing', 'terminal', 'permissions'].map((field) => [field, value(field)]))
 }
 
 function buildModes(agent, profile, protocol, research) {

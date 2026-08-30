@@ -121,7 +121,7 @@
     "notes": "Devin for Terminal is a local CLI, but its documented workflows can require Cognition service authentication. Matsya should disclose that network/provider dependency while keeping process execution local."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,

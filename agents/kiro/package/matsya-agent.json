@@ -108,7 +108,7 @@
     "notes": "Kiro documents steering, permissions, hooks, MCP, custom agents, and slash commands under the .kiro configuration tree."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,

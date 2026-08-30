@@ -114,6 +114,13 @@ for (const agent of index.agents) {
   assert(Array.isArray(packageManifest.dependencies), `${agent.id} package dependencies must be an array`)
   assert(packageManifest.setup && Array.isArray(packageManifest.setup.steps), `${agent.id} package setup is incomplete`)
   assert(packageManifest.capabilityDiscovery?.schemaVersion, `${agent.id} capability discovery is incomplete`)
+  const confirmedCapabilities = new Set(research.capabilities?.confirmed ?? [])
+  for (const [field, value] of Object.entries(packageManifest.capabilities ?? {})) {
+    if (value === true) assert(agent.runtimeType === 'builtin' || confirmedCapabilities.has(field), `${agent.id} claims ${field} without research confirmation`)
+  }
+  for (const [field, value] of Object.entries(packageManifest.contributes.capabilities?.fields ?? {})) {
+    if (value.supported === true) assert(agent.runtimeType === 'builtin' || confirmedCapabilities.has(field), `${agent.id} capability contract claims ${field} without research confirmation`)
+  }
   assert(packageManifest.dependencyPolicy?.schemaVersion === dependencyLock.schemaVersion, `${agent.id} dependency policy schema mismatch`)
   assert(packageManifest.setup?.state?.atomicWrite === true, `${agent.id} setup state must be atomic`)
   assert(packageManifest.setup?.state?.removeOnFailure === true, `${agent.id} setup state must be failure-safe`)

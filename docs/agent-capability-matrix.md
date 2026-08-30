@@ -2,6 +2,8 @@
 
 Research snapshot: 2026-08-30. This is generated from seeds/agent-research.json and seeds/agents.json; run npm run generate:capabilities after changing either file.
 
+Evidence summary: verified: 27, partial: 12, unverified: 1, ambiguous: 1.
+
 The status is evidence quality, not a promise that every feature is available on every machine. `confirmed` means the cited first-party material supports the capability; `runtime` means Matsya should discover it from the local agent; `partial`, `ambiguous`, and `unverified` records remain gated until the missing evidence or installer exists.
 
 | Agent | Status | Local entry | Protocol / transport | Confirmed capabilities | Runtime-discovered capabilities | Commands / modes | Skills / MCP | Sources |

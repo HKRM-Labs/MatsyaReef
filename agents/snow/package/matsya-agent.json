@@ -139,11 +139,11 @@
     "notes": "The official CLI documents Node installation, model/provider settings, MCP, and slash commands. ACP was not confirmed in the primary docs."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,
-    "permissions": true
+    "permissions": "runtime"
   },
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",

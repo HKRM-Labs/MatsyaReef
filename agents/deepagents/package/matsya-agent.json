@@ -120,11 +120,11 @@
     "notes": "The SDK, CLI, and ACP integration are documented, but exact release command wiring varies by distribution. Keep install user-guided until the ACP executable is pinned."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,
-    "permissions": true
+    "permissions": "runtime"
   },
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",

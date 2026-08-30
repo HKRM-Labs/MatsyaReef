@@ -106,11 +106,11 @@
     "notes": "siGit documents a local-first coding agent and ACP/editor integration. Pinning an install artifact and exact CLI command remains a release task."
   },
   "capabilities": {
-    "streaming": true,
+    "streaming": "runtime",
     "tools": true,
     "fileEditing": true,
     "terminal": true,
-    "permissions": true
+    "permissions": "runtime"
   },
   "capabilityDiscovery": {
     "schemaVersion": "1.0.0",
@@ -185,16 +185,16 @@
           "note": "The local agent must confirm this capability."
         },
         "planUpdates": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "diffPreviews": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "cancellation": {
-          "supported": true,
-          "source": "protocol"
+          "supported": "unknown",
+          "source": "runtime"
         },
         "sessions": {
           "supported": true,
