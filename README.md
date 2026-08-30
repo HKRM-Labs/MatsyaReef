@@ -1,5 +1,7 @@
 # Matsya Reef
 
+![Matsya Reef banner](banner.png)
+
 Matsya Reef is the public agent registry for Matsya.
 
 It stores lightweight, on-demand local integration packages for Matsya agents. Matsya uses this repository to discover available agents, download only the selected agent's package, verify it, install it into local user storage, check dependencies, and run the agent locally.
