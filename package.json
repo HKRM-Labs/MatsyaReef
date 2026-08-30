@@ -11,8 +11,9 @@
     "test:packages": "node scripts/test-packages.mjs",
     "test:research": "node scripts/test-research.mjs",
     "test:runtime": "node scripts/test-runtime-registry.mjs",
+    "test:contract": "node scripts/test-client-contract.mjs",
     "probe": "node scripts/probe-agent.mjs",
     "test:local": "node scripts/test-local-runtime.mjs",
-    "test": "npm run generate && npm run validate && npm run test:research && npm run test:runtime && npm run test:packages"
+    "test": "npm run generate && npm run validate && npm run test:research && npm run test:runtime && npm run test:contract && npm run test:packages"
   }
 }

@@ -18,6 +18,9 @@ for (const agent of runtime.agents) {
     throw new Error(`Missing package integrity metadata for ${agent.id}.`)
   }
   const entry = agent.manifest.runtime.entry
+  if (agent.id === 'codex' && (entry.resolve !== 'agent-local-bin' || !entry.command.includes('codex-acp'))) {
+    throw new Error('Codex ACP runtime must resolve to the local codex-acp adapter, never the interactive TUI.')
+  }
   if (agent.protocol === 'acp' && entry.resolve === 'agent-local-bin') {
     if (!entry.command.includes('${agentStorage}/node_modules/.bin/')) {
       throw new Error(`Local ACP entry is not agent-local for ${agent.id}.`)

@@ -15,7 +15,7 @@ embedded `matsya-agent.json` manifest.
 
 Matsya must validate the registry before replacing its embedded or cached
 registry. An invalid remote response is ignored and the last validated cache,
-then the embedded registry, is used.
+then the embedded registry, is used, so offline startup remains supported.
 
 ## Package
 

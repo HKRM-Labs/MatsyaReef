@@ -5,6 +5,13 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Run the opt-in local setup and ACP smoke suite
+        required: true
+        default: false
+        type: boolean
 
 jobs:
   validate:
@@ -15,3 +22,13 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.live == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run test:local -- --setup --acp --json claude-code codex opencode
