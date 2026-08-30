@@ -97,7 +97,7 @@ Matsya application and not a license to run arbitrary installer code.
 
 The expected product flow is:
 
-1. Matsya loads the embedded `runtime-registry.json` and refreshes it from Reef when available.
+1. Matsya loads the embedded `runtime-registry.json`, then uses its validated local cache when one exists. Normal startup does not contact Reef.
 2. The user chooses an agent.
 3. Matsya downloads only that agent's package and its declared adapter assets.
 4. Matsya verifies `sha256`.
@@ -106,7 +106,7 @@ The expected product flow is:
 7. Matsya reads the selected package's dependency, environment, auth, mode, command, skill, MCP, and permission contracts.
 8. Matsya starts the agent locally and performs the declared protocol connection.
 
-The registry is static distribution, not an execution service. `index.json`, `runtime-registry.json`, and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally. Packages never run install scripts automatically. Managed packages are installed automatically into the selected agent's private directory; external binaries, credentials, and model files remain user-managed local dependencies.
+The registry is static distribution, not an execution service. `index.json`, `runtime-registry.json`, and the package URLs are the remote read API; the Rust runtime manager in Matsya performs installation and process management locally. Packages never run install scripts automatically. Managed packages are installed automatically into the selected agent's private directory; external binaries, credentials, and model files remain user-managed local dependencies. A registry refresh is an explicit update action, not a startup action. A matching local package is reused without another Reef download, and a completed setup is reused without running its dependency installer again.
 
 The stable client contract is documented in `docs/reef-client-contract.md`.
 

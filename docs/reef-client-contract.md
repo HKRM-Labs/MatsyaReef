@@ -5,11 +5,13 @@ does not execute an agent or host a model.
 
 ## Registry
 
-Matsya consumes `runtime-registry.json` from the repository raw URL. The
-registry contains `schemaVersion`, display metadata, and one `agents` entry per
-agent. Each entry contains the stable agent ID, latest package version, runtime
-protocol, package URL, and SHA-256 checksum, plus the complete embedded
-`matsya-agent.json` manifest.
+Matsya ships with `runtime-registry.json` and uses a validated local registry
+cache when available. Normal startup and agent detection do not request the
+remote registry. The raw repository URL is used only by an explicit refresh or
+update action. The registry contains `schemaVersion`, display metadata, and one
+`agents` entry per agent. Each entry contains the stable agent ID, latest package
+version, runtime protocol, package URL, and SHA-256 checksum, plus the complete
+embedded `matsya-agent.json` manifest.
 
 Matsya must validate the registry before replacing its embedded or cached
 registry. An invalid remote response is ignored and the last validated cache,
@@ -53,8 +55,9 @@ changes, and run setup again. User-installed CLI commands remain untouched.
 executed by Matsya. `managedPackage` supports the declared package manager and
 installs into the agent-local directory as part of the download operation.
 Re-running the operation is idempotent for a matching package/checksum. A
-valid package found during agent detection is reconciled automatically in the
-same way. External installers, external commands, and arbitrary shell strings
+valid package found during agent detection is reconciled automatically once per
+process in the same way; this is a local filesystem check and does not contact
+Reef. External installers, external commands, and arbitrary shell strings
 remain user-guided until a platform-specific implementation and test are
 published.
 
