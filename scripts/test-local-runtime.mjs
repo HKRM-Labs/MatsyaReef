@@ -50,8 +50,8 @@ async function testAgent(agent) {
   try {
     const manager = managed.manager === 'npm' ? (process.platform === 'win32' ? 'npm.cmd' : 'npm') : 'bun'
     const installArgs = manager === 'bun'
-      ? ['add', '--cwd', tempRoot, '--no-save', ...(managed.packages ?? [])]
-      : ['install', '--prefix', tempRoot, '--no-save', ...(managed.packages ?? [])]
+      ? ['add', '--cwd', tempRoot, '--ignore-scripts', '--no-save', ...(managed.packages ?? [])]
+      : ['install', '--prefix', tempRoot, '--ignore-scripts', '--no-save', ...(managed.packages ?? [])]
     const install = await run(manager, installArgs, tempRoot, 180000)
     if (install.code !== 0) return { id: agent.id, status: 'FAIL', stage: 'setup', detail: lastLine(install.stderr || install.stdout) }
 

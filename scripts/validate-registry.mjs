@@ -42,6 +42,7 @@ for (const agent of index.agents) {
   assert(['builtin', 'stdio', 'acp', 'sidecar', 'http'].includes(agent.runtimeType), `${agent.id} has invalid runtimeType`)
   assert(typeof agent.protocol === 'string', `${agent.id} protocol is required`)
   assert(typeof agent.packageClass === 'string', `${agent.id} packageClass is required`)
+  assert(Array.isArray(agent.executables), `${agent.id} executables array is required in index.json`)
   assert(protocolContracts.supported[agent.protocol], `${agent.id} uses a protocol without a supported contract`)
 
   const seedAgent = seed.agents.find((candidate) => candidate.id === agent.id)
@@ -151,7 +152,7 @@ for (const agent of index.agents) {
   const aionUi = readJson(aionUiPath)
   if (aionUi.verified) {
     assert(typeof aionUi.extension === 'string', `${agent.id} verified Aion UI reference has no extension`)
-    assert(existsSync(join(root, 'agents', agent.id, 'package', 'adapters', 'aionhub', aionUi.extension)), `${agent.id} AionHub adapter files are missing`)
+    assert(existsSync(join(root, 'references', 'aionhub', 'extensions', aionUi.extension)), `${agent.id} AionHub reference extension is missing`)
   }
 
   const packageResearch = readJson(researchPath)

@@ -34,6 +34,10 @@
       "mode": "stdin",
       "args": []
     },
+    "resumeArgs": [
+      "--session",
+      "${sessionId}"
+    ],
     "outputFormat": "text",
     "workingDirectory": "${workspace}"
   },

@@ -191,6 +191,7 @@
       "runtimeType": "acp",
       "protocol": "acp",
       "entryArgs": ["acp"],
+      "resumeArgs": ["--session", "${sessionId}"],
       "managedOnly": true,
       "packageClass": "acp-adapter",
       "managedPackages": ["opencode-ai@1.18.25"],

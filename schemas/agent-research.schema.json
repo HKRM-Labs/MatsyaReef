@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/agent-research.schema.json",
+  "$id": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/schemas/agent-research.schema.json",
   "title": "Matsya Reef Agent Research Contract",
   "type": "object",
   "required": ["schemaVersion", "researchedAt", "methodology", "localExecutionPolicy", "agents"],

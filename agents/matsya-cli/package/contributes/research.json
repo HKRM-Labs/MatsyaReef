@@ -2,7 +2,7 @@
   "id": "matsya-cli",
   "status": "verified",
   "sources": [
-    "https://github.com/astralink-hkrm/Matsya"
+    "https://github.com/HKRM-Labs/Matsya"
   ],
   "integration": {
     "runtimeType": "builtin",

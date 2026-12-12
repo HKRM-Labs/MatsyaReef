@@ -53,8 +53,8 @@ for (const agent of index.agents) {
   const aionUiPath = join(root, 'agents', agent.id, 'package', 'contributes', 'aionui.json')
   const aionUi = readJson(aionUiPath)
   if (aionUi.verified) {
-    const adapterPrefix = `adapters/aionhub/${aionUi.extension}/`
-    assert([...entries].some((entry) => entry.startsWith(adapterPrefix)), `${agent.id} archive is missing its AionHub adapter reference`)
+    assert(typeof aionUi.extension === 'string' && aionUi.extension.length > 0, `${agent.id} is missing AionHub reference id`)
+    assert(![...entries].some((entry) => entry.startsWith('adapters/')), `${agent.id} archive should not pack unused adapters/`)
   }
 }
 

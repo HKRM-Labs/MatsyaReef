@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -41,6 +41,7 @@ const index = {
       researchStatus: research.status ?? 'unverified',
       tags: agent.tags ?? [],
       bundled: Boolean(agent.isBundled),
+      executables: agent.executables ?? [],
       installSizeBytes: statSync(packagePath).size,
       manifestUrl: `${config.baseRawUrl}/agents/${agent.id}/manifest.json`,
       packageUrl: `${config.baseRawUrl}/agents/${agent.id}/versions/${version}/package.tgz`,
@@ -102,6 +103,7 @@ function generateAgent(agent) {
     transport,
     entry: runtimeEntry,
     prompt: { mode: promptMode, args: promptArgs },
+    ...(profile.resumeArgs ? { resumeArgs: profile.resumeArgs } : {}),
     outputFormat: profile.outputFormat ?? 'text',
     workingDirectory: profile.workingDirectory ?? '${workspace}',
   }
@@ -284,12 +286,7 @@ function generateAgent(agent) {
       port: 'dynamic',
     })
   }
-  if (profile.aionHubExtension) {
-    const referencePath = join(root, 'references', 'aionhub', 'extensions', profile.aionHubExtension)
-    if (existsSync(referencePath)) {
-      cpSync(referencePath, join(packageRoot, 'adapters', 'aionhub', profile.aionHubExtension), { recursive: true })
-    }
-  }
+  rmSync(join(packageRoot, 'adapters'), { recursive: true, force: true })
   writeFileSync(join(packageRoot, 'README.md'), packageReadme(agent, primaryCommand), 'utf8')
   writeFileSync(join(packageRoot, 'icon.svg'), iconSvg(agent.name), 'utf8')
   writeFileSync(join(versionRoot, 'changelog.md'), `# ${agent.name} ${version}\n\n- Initial Matsya Reef package generated from Matsya's current agent metadata.\n`, 'utf8')

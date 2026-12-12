@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/agent-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/schemas/agent-manifest.schema.json",
   "title": "Matsya Agent Manifest",
   "type": "object",
   "required": ["schemaVersion", "id", "name", "version", "description", "runtime", "dependencies", "setup", "healthCheck", "permissions"],

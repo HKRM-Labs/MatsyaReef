@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/astralink-hkrm/MatsyaReef/main/schemas/registry-index.schema.json",
+  "$id": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/schemas/registry-index.schema.json",
   "title": "Matsya Reef Registry Index",
   "type": "object",
   "required": ["schemaVersion", "displayName", "updatedAt", "agents"],
@@ -24,6 +24,7 @@
           "transport": { "type": "string" },
           "packageClass": { "type": "string" },
           "tags": { "type": "array", "items": { "type": "string" } },
+          "executables": { "type": "array", "items": { "type": "string" } },
           "manifestUrl": { "type": "string" },
           "packageUrl": { "type": "string" },
           "sha256": { "type": "string" },

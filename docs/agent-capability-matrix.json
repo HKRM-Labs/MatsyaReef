@@ -34,7 +34,7 @@
       "skills": null,
       "mcp": null,
       "sources": [
-        "https://github.com/astralink-hkrm/Matsya"
+        "https://github.com/HKRM-Labs/Matsya"
       ],
       "notes": "Matsya's built-in local agent. No external download is needed."
     },
