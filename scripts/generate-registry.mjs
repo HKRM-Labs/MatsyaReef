@@ -44,6 +44,7 @@ const index = {
       executables: agent.executables ?? [],
       installSizeBytes: statSync(packagePath).size,
       manifestUrl: `${config.baseRawUrl}/agents/${agent.id}/manifest.json`,
+      homepage: research.sources?.[0] ?? null,
       packageUrl: `${config.baseRawUrl}/agents/${agent.id}/versions/${version}/package.tgz`,
       sha256: readFileSync(shaPath, 'utf8').trim(),
     }

@@ -26,6 +26,7 @@
           "tags": { "type": "array", "items": { "type": "string" } },
           "executables": { "type": "array", "items": { "type": "string" } },
           "manifestUrl": { "type": "string" },
+          "homepage": { "type": ["string", "null"] },
           "packageUrl": { "type": "string" },
           "sha256": { "type": "string" },
           "installSizeBytes": { "type": "number" },
