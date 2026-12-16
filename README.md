@@ -149,7 +149,7 @@ Windows launcher resolution.
 
 The generated `docs/agent-capability-matrix.md` and
 `docs/agent-capability-matrix.json` files summarize the evidence and runtime
-discovery contract for all 41 agents. The matrix deliberately keeps uncertain
+discovery contract for all 49 agents. The matrix deliberately keeps uncertain
 capabilities marked as unknown instead of inventing UI controls for them.
 
 To probe an already-installed local agent without starting a session, run

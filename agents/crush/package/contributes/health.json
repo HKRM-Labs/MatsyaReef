@@ -1,0 +1,7 @@
+{
+  "command": "crush",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

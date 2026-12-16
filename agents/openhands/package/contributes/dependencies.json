@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "dependencies": [
+    {
+      "id": "openhands-command",
+      "type": "externalCommand",
+      "command": "openhands",
+      "alternatives": [
+        "openhands"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "openhands",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install OpenHands CLI locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "openhands-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "OpenHands CLI",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "uv tool install openhands"
+      ],
+      "execution": "user-guided"
+    }
+  ]
+}

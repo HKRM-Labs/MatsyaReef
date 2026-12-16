@@ -1,0 +1,15 @@
+{
+  "type": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
+  "entry": {
+    "command": "forge",
+    "args": []
+  },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
+  "workingDirectory": "${workspace}"
+}

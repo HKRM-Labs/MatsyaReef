@@ -1,0 +1,48 @@
+{
+  "id": "fast-agent",
+  "status": "verified",
+  "sources": [
+    "https://fast-agent.ai/",
+    "https://github.com/evalstate/fast-agent"
+  ],
+  "integration": {
+    "entryCommand": "fast-agent",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "--transport",
+      "acp"
+    ],
+    "installCommands": [
+      "uv tool install fast-agent-mcp"
+    ],
+    "source": "https://github.com/evalstate/fast-agent",
+    "notes": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "sessions",
+      "modeSwitching",
+      "slashCommands",
+      "mcp"
+    ],
+    "runtime": [
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "models",
+      "skills"
+    ]
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

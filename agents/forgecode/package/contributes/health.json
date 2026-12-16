@@ -1,0 +1,7 @@
+{
+  "command": "forge",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

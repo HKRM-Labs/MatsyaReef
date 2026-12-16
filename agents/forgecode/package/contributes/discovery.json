@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "identity": "health-check",
+  "capabilities": "manifest-and-safe-cli-probes",
+  "runtimeSequence": [
+    "check-dependencies",
+    "start-local-runtime",
+    "initialize-protocol",
+    "create-or-resume-session",
+    "read-capabilities",
+    "cache-snapshot"
+  ],
+  "probes": [
+    {
+      "command": "forge",
+      "args": [
+        "--version"
+      ],
+      "timeoutMs": 5000
+    }
+  ],
+  "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+}

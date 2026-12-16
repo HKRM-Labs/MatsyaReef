@@ -1,0 +1,7 @@
+{
+  "command": "aider",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

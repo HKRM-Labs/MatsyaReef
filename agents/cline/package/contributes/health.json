@@ -1,0 +1,7 @@
+{
+  "command": "cline",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

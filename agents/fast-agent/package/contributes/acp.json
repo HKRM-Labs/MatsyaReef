@@ -1,0 +1,10 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "fast-agent",
+  "args": [
+    "--transport",
+    "acp"
+  ],
+  "adapter": "local-command"
+}

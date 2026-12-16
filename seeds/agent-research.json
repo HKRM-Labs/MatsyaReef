@@ -13,6 +13,13 @@
       "notes": "Matsya's built-in local agent. No external download is needed."
     },
     {
+      "id": "aider",
+      "status": "verified",
+      "sources": ["https://aider.chat/docs/usage.html", "https://github.com/Aider-AI/aider"],
+      "integration": {"entryCommand": "aider", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "installCommands": ["uv tool install aider-chat", "python -m pip install aider-install"], "commands": ["help", "add", "drop", "commit", "diff", "undo", "models"], "modes": ["code", "architect", "ask"], "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."},
+      "capabilities": {"confirmed": ["tools", "fileEditing", "terminal", "modeSwitching", "slashCommands"], "runtime": ["streaming", "models", "sessions"]}
+    },
+    {
       "id": "amp-acp",
       "status": "partial",
       "sources": ["https://ampcode.com/manual", "https://github.com/sourcegraph/amp-examples-and-guides"],
@@ -56,6 +63,15 @@
       "mcp": {"support": "declared", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
     },
     {
+      "id": "cline",
+      "status": "verified",
+      "sources": ["https://docs.cline.bot/cline-cli/overview", "https://github.com/cline/cline"],
+      "integration": {"entryCommand": "cline", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": ["--acp"], "installCommands": ["npm install -g cline"], "modes": ["plan", "act"], "skillsDirs": [".clinerules", ".cline/skills"], "source": "https://github.com/cline/cline", "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."},
+      "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "permissions", "sessions", "modeSwitching", "skills", "mcp", "auth"], "runtime": ["models", "slashCommands"]},
+      "skills": {"support": "declared"},
+      "mcp": {"support": "declared", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
+    },
+    {
       "id": "codebuddy",
       "status": "verified",
       "sources": ["https://staging-codebuddy.tencent.com/docs/cli/reference", "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codebuddy"],
@@ -72,6 +88,15 @@
       "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "permissions", "promptImage", "promptAudio", "sessions", "resumeSessions", "skills", "mcp", "auth"], "runtime": ["models", "modes", "planUpdates", "diffPreviews", "cancellation", "slashCommands"]},
       "skills": {"support": "declared"},
       "mcp": {"support": "runtime", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
+    },
+    {
+      "id": "continue-cli",
+      "status": "verified",
+      "sources": ["https://docs.continue.dev/guides/cli", "https://github.com/continuedev/continue"],
+      "integration": {"entryCommand": "cn", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "installCommands": ["npm install -g @continuedev/cli"], "skillsDirs": [".continue/rules"], "source": "https://github.com/continuedev/continue", "notes": "Continue CLI (`cn`) supports headless `-p` prompting, `config.yaml`, MCP tools, and local Ollama / OpenAI-compatible endpoints."},
+      "capabilities": {"confirmed": ["tools", "fileEditing", "terminal", "permissions", "skills", "mcp"], "runtime": ["streaming", "models", "sessions", "modes"]},
+      "skills": {"support": "declared"},
+      "mcp": {"support": "declared", "transports": {"stdio": "runtime", "http": "runtime", "sse": "unknown"}}
     },
     {
       "id": "copilot",
@@ -95,6 +120,14 @@
       "sources": ["https://github.com/agentclientprotocol/registry"],
       "integration": {"entryCommand": "corust-agent-acp", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "adapter": "local-command", "entryArgs": [], "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."},
       "capabilities": {"runtime": ["streaming", "tools", "fileEditing", "terminal", "permissions", "models", "modes", "sessions", "mcp", "auth"]}
+    },
+    {
+      "id": "crush",
+      "status": "verified",
+      "sources": ["https://github.com/charmbracelet/crush"],
+      "integration": {"entryCommand": "crush", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "installCommands": ["brew install charmbracelet/tap/crush", "npm install -g @charmland/crush"], "source": "https://github.com/charmbracelet/crush", "notes": "Charmbracelet Crush documents terminal coding workflows, LSP, MCP, session switching, and automatic discovery for local Ollama, llama.cpp, and LM Studio models."},
+      "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "sessions", "modelSwitching", "mcp"], "runtime": ["permissions", "modes", "skills"]},
+      "mcp": {"support": "declared", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
     },
     {
       "id": "cursor",
@@ -141,6 +174,21 @@
       "sources": ["https://docs.factory.ai/droid-cli/overview", "https://github.com/agentclientprotocol/registry"],
       "integration": {"entryCommand": "droid", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "commands": ["help", "exec", "mcp", "skills", "resume"], "modes": ["interactive", "headless"], "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."},
       "capabilities": {"confirmed": ["tools", "fileEditing", "terminal", "permissions", "sessions", "skills", "mcp", "auth"], "runtime": ["streaming", "models", "modes"]}
+    },
+    {
+      "id": "fast-agent",
+      "status": "verified",
+      "sources": ["https://fast-agent.ai/", "https://github.com/evalstate/fast-agent"],
+      "integration": {"entryCommand": "fast-agent", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": ["--transport", "acp"], "installCommands": ["uv tool install fast-agent-mcp"], "source": "https://github.com/evalstate/fast-agent", "notes": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."},
+      "capabilities": {"confirmed": ["streaming", "tools", "sessions", "modeSwitching", "slashCommands", "mcp"], "runtime": ["fileEditing", "terminal", "permissions", "models", "skills"]},
+      "mcp": {"support": "declared", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
+    },
+    {
+      "id": "forgecode",
+      "status": "partial",
+      "sources": ["https://forgecode.dev/docs/", "https://github.com/antinomyhq/forge"],
+      "integration": {"entryCommand": "forge", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "installCommands": ["npm install -g @antinomyhq/forge"], "commands": ["help", "compact", "sage", "muse", "forge"], "source": "https://github.com/antinomyhq/forge", "notes": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."},
+      "capabilities": {"confirmed": ["tools", "fileEditing", "terminal", "slashCommands"], "runtime": ["streaming", "permissions", "models", "modes", "sessions", "mcp", "skills"]}
     },
     {
       "id": "gemini-cli",
@@ -267,12 +315,28 @@
       "mcp": {"support": "runtime", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
     },
     {
+      "id": "openhands",
+      "status": "verified",
+      "sources": ["https://docs.openhands.dev/", "https://github.com/OpenHands/OpenHands"],
+      "integration": {"entryCommand": "openhands", "protocol": "acp", "runtimeType": "acp", "packageClass": "acp-adapter", "entryArgs": ["acp"], "installCommands": ["uv tool install openhands"], "skillsDirs": [".openhands/skills"], "source": "https://github.com/OpenHands/OpenHands", "notes": "Open-source OpenHands CLI supports `openhands acp`, local execution, and local Ollama / OpenAI-compatible endpoints via configuration."},
+      "capabilities": {"confirmed": ["streaming", "tools", "fileEditing", "terminal", "permissions", "sessions", "skills", "mcp"], "runtime": ["models", "modes", "slashCommands"]},
+      "skills": {"support": "declared"},
+      "mcp": {"support": "runtime", "transports": {"stdio": "runtime", "http": "runtime", "sse": "runtime"}}
+    },
+    {
       "id": "pi",
       "status": "partial",
       "sources": ["https://pi.dev/docs/latest", "https://pi.dev/docs/latest/rpc"],
       "integration": {"entryCommand": "pi", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "managedPackages": ["@earendil-works/pi-coding-agent"], "commands": ["help", "models", "resume"], "skillsDirs": [".pi/skills"], "source": "https://pi.dev/docs/latest", "notes": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."},
       "capabilities": {"confirmed": ["tools", "fileEditing", "terminal", "sessions", "resumeSessions", "skills", "auth"], "runtime": ["streaming", "permissions", "models", "mcp", "slashCommands"]},
       "skills": {"support": "declared"}
+    },
+    {
+      "id": "plandex",
+      "status": "partial",
+      "sources": ["https://docs.plandex.ai/", "https://github.com/plandex-ai/plandex"],
+      "integration": {"entryCommand": "plandex", "protocol": "stdio", "runtimeType": "stdio", "entryArgs": [], "installCommands": ["curl -sL https://plandex.ai/install.sh | bash"], "source": "https://github.com/plandex-ai/plandex", "notes": "Open-source Go terminal agent for multi-file tasks with staged diff review and custom local OpenAI-compatible / Ollama model configuration."},
+      "capabilities": {"confirmed": ["tools", "fileEditing", "terminal", "diffPreviews", "sessions"], "runtime": ["streaming", "permissions", "models", "modes"]}
     },
     {
       "id": "poolside",

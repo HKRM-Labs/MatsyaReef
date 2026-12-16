@@ -1,0 +1,43 @@
+{
+  "id": "forgecode",
+  "status": "partial",
+  "sources": [
+    "https://forgecode.dev/docs/",
+    "https://github.com/antinomyhq/forge"
+  ],
+  "integration": {
+    "entryCommand": "forge",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "npm install -g @antinomyhq/forge"
+    ],
+    "commands": [
+      "help",
+      "compact",
+      "sage",
+      "muse",
+      "forge"
+    ],
+    "source": "https://github.com/antinomyhq/forge",
+    "notes": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "slashCommands"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "modes",
+      "sessions",
+      "mcp",
+      "skills"
+    ]
+  }
+}

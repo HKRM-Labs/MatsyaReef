@@ -1,0 +1,7 @@
+{
+  "command": "openhands",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

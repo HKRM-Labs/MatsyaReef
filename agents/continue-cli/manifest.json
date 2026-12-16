@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "continue-cli",
+  "name": "Continue CLI",
+  "description": "Open-source terminal coding agent CLI (`cn`) by Continue.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
+  "researchStatus": "verified",
+  "tags": [
+    "coding",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "cn",
+    "continue"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "dee508ea7f565df1d73e853d0c5064b4c060f335728a3f354f48648a6b4b4c3c"
+  }
+}

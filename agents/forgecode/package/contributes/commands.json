@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "prefix": "/",
+  "declared": [
+    "help",
+    "compact",
+    "sage",
+    "muse",
+    "forge"
+  ],
+  "discovery": [
+    {
+      "method": "command",
+      "command": "forge",
+      "args": [
+        "--help"
+      ],
+      "parser": "declared-cli-help"
+    }
+  ],
+  "localDirectories": [],
+  "ui": {
+    "autocomplete": true,
+    "hideWhenEmpty": true
+  }
+}

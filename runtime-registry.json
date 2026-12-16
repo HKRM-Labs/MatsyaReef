@@ -423,6 +423,508 @@
       }
     },
     {
+      "id": "aider",
+      "name": "Aider",
+      "description": "Git-native AI pair programmer in your terminal.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "verified",
+      "tags": [
+        "coding",
+        "git",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "aider"
+      ],
+      "installSizeBytes": 6214,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/aider/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/aider/versions/1.0.0/package.tgz",
+      "sha256": "f2d11e1ead2638abf56a752d22e37068271097df6a5d058564ec821b57988e1e",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "aider",
+        "name": "Aider",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Git-native AI pair programmer in your terminal.",
+        "packageClass": "external-cli",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "stdio",
+          "protocol": "stdio",
+          "transport": "stdio",
+          "entry": {
+            "command": "aider",
+            "args": []
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "aider-command",
+            "type": "externalCommand",
+            "command": "aider",
+            "alternatives": [
+              "aider"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "aider",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install Aider locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "aider-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Aider",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "uv tool install aider-chat",
+              "python -m pip install aider-install"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'aider' is available.",
+            "Install or enable Aider using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [],
+          "commandDirs": [],
+          "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+        },
+        "capabilities": {
+          "streaming": "runtime",
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": "unknown"
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "manifest-and-safe-cli-probes",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "aider",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "aider",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modelSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": true,
+                "source": "research"
+              },
+              "configOptions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": true,
+                "source": "research"
+              },
+              "skills": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "mcp": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "unknown",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [
+              "code",
+              "architect",
+              "ask"
+            ],
+            "current": null,
+            "canSwitch": "unknown",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "aider",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "aider",
+                "args": [
+                  "models"
+                ],
+                "optional": true
+              },
+              {
+                "method": "command",
+                "command": "aider",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [
+              "help",
+              "add",
+              "drop",
+              "commit",
+              "diff",
+              "undo",
+              "models"
+            ],
+            "discovery": [
+              {
+                "method": "command",
+                "command": "aider",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "nativeDirectories": [],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "transports": {
+              "stdio": "unknown",
+              "http": "unknown",
+              "sse": "unknown"
+            },
+            "discovery": [
+              {
+                "method": "manifest",
+                "field": "declared-mcp-config",
+                "optional": true
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "manifest-and-safe-cli-probes",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "aider",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "note": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "aider",
+          "status": "verified",
+          "sources": [
+            "https://aider.chat/docs/usage.html",
+            "https://github.com/Aider-AI/aider"
+          ],
+          "integration": {
+            "entryCommand": "aider",
+            "protocol": "stdio",
+            "runtimeType": "stdio",
+            "entryArgs": [],
+            "installCommands": [
+              "uv tool install aider-chat",
+              "python -m pip install aider-install"
+            ],
+            "commands": [
+              "help",
+              "add",
+              "drop",
+              "commit",
+              "diff",
+              "undo",
+              "models"
+            ],
+            "modes": [
+              "code",
+              "architect",
+              "ask"
+            ],
+            "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+          },
+          "capabilities": {
+            "confirmed": [
+              "tools",
+              "fileEditing",
+              "terminal",
+              "modeSwitching",
+              "slashCommands"
+            ],
+            "runtime": [
+              "streaming",
+              "models",
+              "sessions"
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "amp-acp",
       "name": "Amp",
       "description": "Sourcegraph Amp agentic coding CLI.",
@@ -3026,6 +3528,515 @@
       }
     },
     {
+      "id": "cline",
+      "name": "Cline CLI",
+      "description": "Autonomous coding agent CLI with ACP and local model support.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "researchStatus": "verified",
+      "tags": [
+        "acp",
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "cline"
+      ],
+      "installSizeBytes": 6325,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/cline/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/cline/versions/1.0.0/package.tgz",
+      "sha256": "e2d05701c9511d3daa5704b165a60dd7c4ed6aabc990b0cbdc99e72ec370491c",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "cline",
+        "name": "Cline CLI",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Autonomous coding agent CLI with ACP and local model support.",
+        "packageClass": "acp-adapter",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "acp",
+          "protocol": "acp",
+          "transport": "stdio",
+          "entry": {
+            "command": "cline",
+            "args": [
+              "--acp"
+            ]
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "cline-command",
+            "type": "externalCommand",
+            "command": "cline",
+            "alternatives": [
+              "cline"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "cline",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install Cline CLI locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "cline-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Cline CLI",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "npm install -g cline"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'cline' is available.",
+            "Install or enable Cline CLI using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [
+            ".clinerules",
+            ".cline/skills"
+          ],
+          "commandDirs": [],
+          "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+        },
+        "capabilities": {
+          "streaming": true,
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": true
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "acp-initialize",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "cline",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "cline",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": true,
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": true,
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": true,
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "runtime",
+                "source": "protocol"
+              },
+              "modelSwitching": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": true,
+                "source": "research"
+              },
+              "configOptions": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "skills": {
+                "supported": true,
+                "source": "research"
+              },
+              "mcp": {
+                "supported": true,
+                "source": "research"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": true,
+                "source": "research"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [
+              "plan",
+              "act"
+            ],
+            "current": null,
+            "canSwitch": "runtime",
+            "discovery": [
+              {
+                "method": "session/new",
+                "field": "available_modes"
+              },
+              {
+                "method": "session/new",
+                "field": "config_options",
+                "category": "mode"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "runtime",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "session/new",
+                "field": "available_models"
+              },
+              {
+                "method": "session/new",
+                "field": "config_options",
+                "category": "model"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [],
+            "discovery": [
+              {
+                "method": "initialize/session",
+                "field": "available_commands"
+              },
+              {
+                "method": "notification",
+                "field": "available_commands_update"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "nativeDirectories": [
+              ".clinerules",
+              ".cline/skills"
+            ],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            },
+            "discovery": [
+              {
+                "method": "initialize",
+                "field": "agentCapabilities.mcpCapabilities"
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "acp-initialize",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "cline",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/cline/cline",
+          "note": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "cline",
+          "status": "verified",
+          "sources": [
+            "https://docs.cline.bot/cline-cli/overview",
+            "https://github.com/cline/cline"
+          ],
+          "integration": {
+            "entryCommand": "cline",
+            "protocol": "acp",
+            "runtimeType": "acp",
+            "packageClass": "acp-adapter",
+            "entryArgs": [
+              "--acp"
+            ],
+            "installCommands": [
+              "npm install -g cline"
+            ],
+            "modes": [
+              "plan",
+              "act"
+            ],
+            "skillsDirs": [
+              ".clinerules",
+              ".cline/skills"
+            ],
+            "source": "https://github.com/cline/cline",
+            "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+          },
+          "capabilities": {
+            "confirmed": [
+              "streaming",
+              "tools",
+              "fileEditing",
+              "terminal",
+              "permissions",
+              "sessions",
+              "modeSwitching",
+              "skills",
+              "mcp",
+              "auth"
+            ],
+            "runtime": [
+              "models",
+              "slashCommands"
+            ]
+          },
+          "skills": {
+            "support": "declared"
+          },
+          "mcp": {
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "codebuddy",
       "name": "CodeBuddy",
       "description": "AI pair programmer CLI.",
@@ -4086,6 +5097,503 @@
               "stdio": "runtime",
               "http": "runtime",
               "sse": "runtime"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "continue-cli",
+      "name": "Continue CLI",
+      "description": "Open-source terminal coding agent CLI (`cn`) by Continue.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "verified",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "cn",
+        "continue"
+      ],
+      "installSizeBytes": 6209,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/continue-cli/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/continue-cli/versions/1.0.0/package.tgz",
+      "sha256": "dee508ea7f565df1d73e853d0c5064b4c060f335728a3f354f48648a6b4b4c3c",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "continue-cli",
+        "name": "Continue CLI",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Open-source terminal coding agent CLI (`cn`) by Continue.",
+        "packageClass": "external-cli",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "stdio",
+          "protocol": "stdio",
+          "transport": "stdio",
+          "entry": {
+            "command": "cn",
+            "args": []
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "continue-cli-command",
+            "type": "externalCommand",
+            "command": "cn",
+            "alternatives": [
+              "cn",
+              "continue"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "cn",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install Continue CLI locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "continue-cli-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Continue CLI",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "npm install -g @continuedev/cli"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'cn' is available.",
+            "Install or enable Continue CLI using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [
+            ".continue/rules"
+          ],
+          "commandDirs": [],
+          "notes": "Continue CLI (`cn`) supports headless `-p` prompting, `config.yaml`, MCP tools, and local Ollama / OpenAI-compatible endpoints."
+        },
+        "capabilities": {
+          "streaming": "runtime",
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": true
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "manifest-and-safe-cli-probes",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "cn",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "cn",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": true,
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modelSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "configOptions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "skills": {
+                "supported": true,
+                "source": "research"
+              },
+              "mcp": {
+                "supported": true,
+                "source": "research"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "unknown",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "cn",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "cn",
+                "args": [
+                  "models"
+                ],
+                "optional": true
+              },
+              {
+                "method": "command",
+                "command": "cn",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [],
+            "discovery": [
+              {
+                "method": "command",
+                "command": "cn",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "nativeDirectories": [
+              ".continue/rules"
+            ],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "unknown"
+            },
+            "discovery": [
+              {
+                "method": "manifest",
+                "field": "declared-mcp-config",
+                "optional": true
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "manifest-and-safe-cli-probes",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "cn",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/continuedev/continue",
+          "note": "Continue CLI (`cn`) supports headless `-p` prompting, `config.yaml`, MCP tools, and local Ollama / OpenAI-compatible endpoints."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "continue-cli",
+          "status": "verified",
+          "sources": [
+            "https://docs.continue.dev/guides/cli",
+            "https://github.com/continuedev/continue"
+          ],
+          "integration": {
+            "entryCommand": "cn",
+            "protocol": "stdio",
+            "runtimeType": "stdio",
+            "entryArgs": [],
+            "installCommands": [
+              "npm install -g @continuedev/cli"
+            ],
+            "skillsDirs": [
+              ".continue/rules"
+            ],
+            "source": "https://github.com/continuedev/continue",
+            "notes": "Continue CLI (`cn`) supports headless `-p` prompting, `config.yaml`, MCP tools, and local Ollama / OpenAI-compatible endpoints."
+          },
+          "capabilities": {
+            "confirmed": [
+              "tools",
+              "fileEditing",
+              "terminal",
+              "permissions",
+              "skills",
+              "mcp"
+            ],
+            "runtime": [
+              "streaming",
+              "models",
+              "sessions",
+              "modes"
+            ]
+          },
+          "skills": {
+            "support": "declared"
+          },
+          "mcp": {
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "unknown"
             }
           }
         }
@@ -5577,6 +7085,492 @@
               "mcp",
               "auth"
             ]
+          }
+        }
+      }
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "description": "Charmbracelet's terminal-first AI coding agent with LSP, MCP, and local model discovery.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "verified",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "crush"
+      ],
+      "installSizeBytes": 6127,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/crush/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/crush/versions/1.0.0/package.tgz",
+      "sha256": "92a12db4bda91ca5a99d4aceb0e92fdd3ca017ddd35fda4c39a8f2c2d8e2e366",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "crush",
+        "name": "Crush",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Charmbracelet's terminal-first AI coding agent with LSP, MCP, and local model discovery.",
+        "packageClass": "external-cli",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "stdio",
+          "protocol": "stdio",
+          "transport": "stdio",
+          "entry": {
+            "command": "crush",
+            "args": []
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "crush-command",
+            "type": "externalCommand",
+            "command": "crush",
+            "alternatives": [
+              "crush"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "crush",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install Crush locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "crush-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Crush",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "brew install charmbracelet/tap/crush",
+              "npm install -g @charmland/crush"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'crush' is available.",
+            "Install or enable Crush using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [],
+          "commandDirs": [],
+          "notes": "Charmbracelet Crush documents terminal coding workflows, LSP, MCP, session switching, and automatic discovery for local Ollama, llama.cpp, and LM Studio models."
+        },
+        "capabilities": {
+          "streaming": true,
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": "runtime"
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "manifest-and-safe-cli-probes",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "crush",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "crush",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": true,
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": true,
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modelSwitching": {
+                "supported": true,
+                "source": "research"
+              },
+              "modeSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "configOptions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "skills": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "mcp": {
+                "supported": true,
+                "source": "research"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "unknown",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "crush",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "crush",
+                "args": [
+                  "models"
+                ],
+                "optional": true
+              },
+              {
+                "method": "command",
+                "command": "crush",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [],
+            "discovery": [
+              {
+                "method": "command",
+                "command": "crush",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "nativeDirectories": [],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            },
+            "discovery": [
+              {
+                "method": "manifest",
+                "field": "declared-mcp-config",
+                "optional": true
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "manifest-and-safe-cli-probes",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "crush",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/charmbracelet/crush",
+          "note": "Charmbracelet Crush documents terminal coding workflows, LSP, MCP, session switching, and automatic discovery for local Ollama, llama.cpp, and LM Studio models."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "crush",
+          "status": "verified",
+          "sources": [
+            "https://github.com/charmbracelet/crush"
+          ],
+          "integration": {
+            "entryCommand": "crush",
+            "protocol": "stdio",
+            "runtimeType": "stdio",
+            "entryArgs": [],
+            "installCommands": [
+              "brew install charmbracelet/tap/crush",
+              "npm install -g @charmland/crush"
+            ],
+            "source": "https://github.com/charmbracelet/crush",
+            "notes": "Charmbracelet Crush documents terminal coding workflows, LSP, MCP, session switching, and automatic discovery for local Ollama, llama.cpp, and LM Studio models."
+          },
+          "capabilities": {
+            "confirmed": [
+              "streaming",
+              "tools",
+              "fileEditing",
+              "terminal",
+              "sessions",
+              "modelSwitching",
+              "mcp"
+            ],
+            "runtime": [
+              "permissions",
+              "modes",
+              "skills"
+            ]
+          },
+          "mcp": {
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            }
           }
         }
       }
@@ -8624,6 +10618,991 @@
               "streaming",
               "models",
               "modes"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "fast-agent",
+      "name": "fast-agent",
+      "description": "MCP-native workflow and coding agent CLI with ACP transport.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "researchStatus": "verified",
+      "tags": [
+        "acp",
+        "mcp",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "fast-agent",
+        "fast-agent-acp"
+      ],
+      "installSizeBytes": 6192,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/fast-agent/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/fast-agent/versions/1.0.0/package.tgz",
+      "sha256": "b4082e221c3c64ea407c0afc862c6679cd5103fe260a1268ac22881a3fc5b5a9",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "fast-agent",
+        "name": "fast-agent",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "MCP-native workflow and coding agent CLI with ACP transport.",
+        "packageClass": "acp-adapter",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "acp",
+          "protocol": "acp",
+          "transport": "stdio",
+          "entry": {
+            "command": "fast-agent",
+            "args": [
+              "--transport",
+              "acp"
+            ]
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "fast-agent-command",
+            "type": "externalCommand",
+            "command": "fast-agent",
+            "alternatives": [
+              "fast-agent",
+              "fast-agent-acp"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "fast-agent",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install fast-agent locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "fast-agent-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "fast-agent",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "uv tool install fast-agent-mcp"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'fast-agent' is available.",
+            "Install or enable fast-agent using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [],
+          "commandDirs": [],
+          "notes": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."
+        },
+        "capabilities": {
+          "streaming": true,
+          "tools": true,
+          "fileEditing": "runtime",
+          "terminal": "runtime",
+          "permissions": "runtime"
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "acp-initialize",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "fast-agent",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "fast-agent",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": true,
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "terminal": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "permissions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": true,
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "runtime",
+                "source": "protocol"
+              },
+              "modelSwitching": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": true,
+                "source": "research"
+              },
+              "configOptions": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": true,
+                "source": "research"
+              },
+              "skills": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "mcp": {
+                "supported": true,
+                "source": "research"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "runtime",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "runtime",
+            "discovery": [
+              {
+                "method": "session/new",
+                "field": "available_modes"
+              },
+              {
+                "method": "session/new",
+                "field": "config_options",
+                "category": "mode"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "runtime",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "session/new",
+                "field": "available_models"
+              },
+              {
+                "method": "session/new",
+                "field": "config_options",
+                "category": "model"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [],
+            "discovery": [
+              {
+                "method": "initialize/session",
+                "field": "available_commands"
+              },
+              {
+                "method": "notification",
+                "field": "available_commands_update"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "nativeDirectories": [],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            },
+            "discovery": [
+              {
+                "method": "initialize",
+                "field": "agentCapabilities.mcpCapabilities"
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "acp-initialize",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "fast-agent",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/evalstate/fast-agent",
+          "note": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "fast-agent",
+          "status": "verified",
+          "sources": [
+            "https://fast-agent.ai/",
+            "https://github.com/evalstate/fast-agent"
+          ],
+          "integration": {
+            "entryCommand": "fast-agent",
+            "protocol": "acp",
+            "runtimeType": "acp",
+            "packageClass": "acp-adapter",
+            "entryArgs": [
+              "--transport",
+              "acp"
+            ],
+            "installCommands": [
+              "uv tool install fast-agent-mcp"
+            ],
+            "source": "https://github.com/evalstate/fast-agent",
+            "notes": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."
+          },
+          "capabilities": {
+            "confirmed": [
+              "streaming",
+              "tools",
+              "sessions",
+              "modeSwitching",
+              "slashCommands",
+              "mcp"
+            ],
+            "runtime": [
+              "fileEditing",
+              "terminal",
+              "permissions",
+              "models",
+              "skills"
+            ]
+          },
+          "mcp": {
+            "support": "declared",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "forgecode",
+      "name": "ForgeCode",
+      "description": "Terminal AI engineering harness supporting local models and subagents.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "partial",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "forge",
+        "forgecode"
+      ],
+      "installSizeBytes": 6223,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/forgecode/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/forgecode/versions/1.0.0/package.tgz",
+      "sha256": "d6c29d2dc00112130c7503ba03a83fcf7889ea97d6f816b5621644f085a6be91",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "forgecode",
+        "name": "ForgeCode",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Terminal AI engineering harness supporting local models and subagents.",
+        "packageClass": "external-cli",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "stdio",
+          "protocol": "stdio",
+          "transport": "stdio",
+          "entry": {
+            "command": "forge",
+            "args": []
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "forgecode-command",
+            "type": "externalCommand",
+            "command": "forge",
+            "alternatives": [
+              "forge",
+              "forgecode"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "forge",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install ForgeCode locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "forgecode-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "ForgeCode",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "npm install -g @antinomyhq/forge"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'forge' is available.",
+            "Install or enable ForgeCode using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [],
+          "commandDirs": [],
+          "notes": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."
+        },
+        "capabilities": {
+          "streaming": "runtime",
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": "runtime"
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "manifest-and-safe-cli-probes",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "forge",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "forge",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modelSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "configOptions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": true,
+                "source": "research"
+              },
+              "skills": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "mcp": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "unknown",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "forge",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "forge",
+                "args": [
+                  "models"
+                ],
+                "optional": true
+              },
+              {
+                "method": "command",
+                "command": "forge",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [
+              "help",
+              "compact",
+              "sage",
+              "muse",
+              "forge"
+            ],
+            "discovery": [
+              {
+                "method": "command",
+                "command": "forge",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "nativeDirectories": [],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "transports": {
+              "stdio": "unknown",
+              "http": "unknown",
+              "sse": "unknown"
+            },
+            "discovery": [
+              {
+                "method": "manifest",
+                "field": "declared-mcp-config",
+                "optional": true
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "manifest-and-safe-cli-probes",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "forge",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/antinomyhq/forge",
+          "note": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "forgecode",
+          "status": "partial",
+          "sources": [
+            "https://forgecode.dev/docs/",
+            "https://github.com/antinomyhq/forge"
+          ],
+          "integration": {
+            "entryCommand": "forge",
+            "protocol": "stdio",
+            "runtimeType": "stdio",
+            "entryArgs": [],
+            "installCommands": [
+              "npm install -g @antinomyhq/forge"
+            ],
+            "commands": [
+              "help",
+              "compact",
+              "sage",
+              "muse",
+              "forge"
+            ],
+            "source": "https://github.com/antinomyhq/forge",
+            "notes": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."
+          },
+          "capabilities": {
+            "confirmed": [
+              "tools",
+              "fileEditing",
+              "terminal",
+              "slashCommands"
+            ],
+            "runtime": [
+              "streaming",
+              "permissions",
+              "models",
+              "modes",
+              "sessions",
+              "mcp",
+              "skills"
             ]
           }
         }
@@ -16305,6 +19284,504 @@
       }
     },
     {
+      "id": "openhands",
+      "name": "OpenHands CLI",
+      "description": "Open-source autonomous software engineering CLI with ACP and local model support.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "researchStatus": "verified",
+      "tags": [
+        "acp",
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "openhands"
+      ],
+      "installSizeBytes": 6225,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/openhands/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/openhands/versions/1.0.0/package.tgz",
+      "sha256": "4c218a5d6dd5398be778e8292176d650baaa4595286da72773425070b20984d7",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "openhands",
+        "name": "OpenHands CLI",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Open-source autonomous software engineering CLI with ACP and local model support.",
+        "packageClass": "acp-adapter",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "acp",
+          "protocol": "acp",
+          "transport": "stdio",
+          "entry": {
+            "command": "openhands",
+            "args": [
+              "acp"
+            ]
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "openhands-command",
+            "type": "externalCommand",
+            "command": "openhands",
+            "alternatives": [
+              "openhands"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "openhands",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install OpenHands CLI locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "openhands-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "OpenHands CLI",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "uv tool install openhands"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'openhands' is available.",
+            "Install or enable OpenHands CLI using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [
+            ".openhands/skills"
+          ],
+          "commandDirs": [],
+          "notes": "Open-source OpenHands CLI supports `openhands acp`, local execution, and local Ollama / OpenAI-compatible endpoints via configuration."
+        },
+        "capabilities": {
+          "streaming": true,
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": true
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "acp-initialize",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "openhands",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "openhands",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": true,
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": true,
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime",
+                "note": "The local agent must confirm this capability."
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": true,
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "runtime",
+                "source": "protocol"
+              },
+              "modelSwitching": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "configOptions": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "skills": {
+                "supported": true,
+                "source": "research"
+              },
+              "mcp": {
+                "supported": true,
+                "source": "research"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "runtime",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "runtime",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "runtime",
+            "discovery": [
+              {
+                "method": "session/new",
+                "field": "available_modes"
+              },
+              {
+                "method": "session/new",
+                "field": "config_options",
+                "category": "mode"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "runtime",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "session/new",
+                "field": "available_models"
+              },
+              {
+                "method": "session/new",
+                "field": "config_options",
+                "category": "model"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [],
+            "discovery": [
+              {
+                "method": "initialize/session",
+                "field": "available_commands"
+              },
+              {
+                "method": "notification",
+                "field": "available_commands_update"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "declared",
+            "nativeDirectories": [
+              ".openhands/skills"
+            ],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "runtime",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            },
+            "discovery": [
+              {
+                "method": "initialize",
+                "field": "agentCapabilities.mcpCapabilities"
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "acp-initialize",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "openhands",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/OpenHands/OpenHands",
+          "note": "Open-source OpenHands CLI supports `openhands acp`, local execution, and local Ollama / OpenAI-compatible endpoints via configuration."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "openhands",
+          "status": "verified",
+          "sources": [
+            "https://docs.openhands.dev/",
+            "https://github.com/OpenHands/OpenHands"
+          ],
+          "integration": {
+            "entryCommand": "openhands",
+            "protocol": "acp",
+            "runtimeType": "acp",
+            "packageClass": "acp-adapter",
+            "entryArgs": [
+              "acp"
+            ],
+            "installCommands": [
+              "uv tool install openhands"
+            ],
+            "skillsDirs": [
+              ".openhands/skills"
+            ],
+            "source": "https://github.com/OpenHands/OpenHands",
+            "notes": "Open-source OpenHands CLI supports `openhands acp`, local execution, and local Ollama / OpenAI-compatible endpoints via configuration."
+          },
+          "capabilities": {
+            "confirmed": [
+              "streaming",
+              "tools",
+              "fileEditing",
+              "terminal",
+              "permissions",
+              "sessions",
+              "skills",
+              "mcp"
+            ],
+            "runtime": [
+              "models",
+              "modes",
+              "slashCommands"
+            ]
+          },
+          "skills": {
+            "support": "declared"
+          },
+          "mcp": {
+            "support": "runtime",
+            "transports": {
+              "stdio": "runtime",
+              "http": "runtime",
+              "sse": "runtime"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "pi",
       "name": "Pi",
       "description": "Pi coding agent through the pi-acp adapter.",
@@ -16817,6 +20294,482 @@
           },
           "skills": {
             "support": "declared"
+          }
+        }
+      }
+    },
+    {
+      "id": "plandex",
+      "name": "Plandex",
+      "description": "Open-source terminal coding agent for large multi-file tasks with staged diff review.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "partial",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "plandex"
+      ],
+      "installSizeBytes": 6092,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/plandex/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/plandex/versions/1.0.0/package.tgz",
+      "sha256": "5bb94359d74123eda09b546562a6ff39d9a3b43ce3d5ed9720e04ee99a251b48",
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "id": "plandex",
+        "name": "Plandex",
+        "version": "1.0.0",
+        "publisher": "Matsya",
+        "description": "Open-source terminal coding agent for large multi-file tasks with staged diff review.",
+        "packageClass": "external-cli",
+        "compatibility": {
+          "matsya": ">=0.1.0",
+          "os": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "runtime": {
+          "type": "stdio",
+          "protocol": "stdio",
+          "transport": "stdio",
+          "entry": {
+            "command": "plandex",
+            "args": []
+          },
+          "prompt": {
+            "mode": "stdin",
+            "args": []
+          },
+          "outputFormat": "text",
+          "workingDirectory": "${workspace}"
+        },
+        "dependencies": [
+          {
+            "id": "plandex-command",
+            "type": "externalCommand",
+            "command": "plandex",
+            "alternatives": [
+              "plandex"
+            ],
+            "required": true,
+            "source": {
+              "kind": "externalCommand",
+              "ownership": "user-managed"
+            },
+            "detect": {
+              "command": "plandex",
+              "args": [
+                "--version"
+              ]
+            },
+            "install": {
+              "strategy": "user-guided",
+              "instructions": "Install Plandex locally, then click Check Again in Matsya."
+            }
+          },
+          {
+            "id": "plandex-install-commands",
+            "type": "installCommands",
+            "required": true,
+            "source": {
+              "kind": "userGuided",
+              "provider": "Plandex",
+              "reason": "Shell commands require explicit user execution."
+            },
+            "commands": [
+              "curl -sL https://plandex.ai/install.sh | bash"
+            ],
+            "execution": "user-guided"
+          }
+        ],
+        "environment": [
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "${baseUrl}"
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "${authKey}"
+          },
+          {
+            "name": "OPENAI_MODEL",
+            "value": "${model}"
+          }
+        ],
+        "setup": {
+          "setupRequired": true,
+          "confirmationRequired": true,
+          "steps": [
+            "Check whether 'plandex' is available.",
+            "Install or enable Plandex using the declared dependency instructions.",
+            "Run the health check and click Continue when it passes."
+          ],
+          "operations": [
+            "check-dependencies",
+            "download",
+            "verify-sha256",
+            "extract",
+            "install-allowlisted-dependency",
+            "health-check",
+            "record-state"
+          ],
+          "state": {
+            "file": "${agentStorage}/.matsya/setup-state.json",
+            "successMarker": "setup-complete",
+            "atomicWrite": true,
+            "removeOnFailure": true
+          },
+          "retry": {
+            "matchingState": "reuse-without-reinstall",
+            "failedState": "remove-partial-state-and-retry",
+            "cancellation": "remove-partial-state-and-cleanup"
+          },
+          "network": "user-confirmed",
+          "skillsDirs": [],
+          "commandDirs": [],
+          "notes": "Open-source Go terminal agent for multi-file tasks with staged diff review and custom local OpenAI-compatible / Ollama model configuration."
+        },
+        "capabilities": {
+          "streaming": "runtime",
+          "tools": true,
+          "fileEditing": true,
+          "terminal": true,
+          "permissions": "runtime"
+        },
+        "capabilityDiscovery": {
+          "schemaVersion": "1.0.0",
+          "identity": "health-check",
+          "capabilities": "manifest-and-safe-cli-probes",
+          "runtimeSequence": [
+            "check-dependencies",
+            "start-local-runtime",
+            "initialize-protocol",
+            "create-or-resume-session",
+            "read-capabilities",
+            "cache-snapshot"
+          ],
+          "probes": [
+            {
+              "command": "plandex",
+              "args": [
+                "--version"
+              ],
+              "timeoutMs": 5000
+            }
+          ],
+          "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+        },
+        "configuration": [],
+        "healthCheck": {
+          "command": "plandex",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        },
+        "auth": null,
+        "authCheck": null,
+        "contributes": {
+          "capabilities": {
+            "schemaVersion": "1.0.0",
+            "fields": {
+              "streaming": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "tools": {
+                "supported": true,
+                "source": "research"
+              },
+              "fileEditing": {
+                "supported": true,
+                "source": "research"
+              },
+              "terminal": {
+                "supported": true,
+                "source": "research"
+              },
+              "permissions": {
+                "supported": "runtime",
+                "source": "research"
+              },
+              "promptImage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "promptAudio": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "embeddedContext": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "planUpdates": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "diffPreviews": {
+                "supported": true,
+                "source": "research"
+              },
+              "cancellation": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "sessions": {
+                "supported": true,
+                "source": "research"
+              },
+              "resumeSessions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modelSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "modeSwitching": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "configOptions": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "slashCommands": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "skills": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "mcp": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "plugins": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "contextUsage": {
+                "supported": "unknown",
+                "source": "runtime"
+              },
+              "auth": {
+                "supported": "unknown",
+                "source": "runtime"
+              }
+            },
+            "precedence": [
+              "runtime",
+              "manifest",
+              "protocol",
+              "unknown"
+            ]
+          },
+          "modes": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "plandex",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "ui": {
+              "showSelectorWhen": "available.length > 0",
+              "planMode": "use-agent-reported-mode-id"
+            }
+          },
+          "models": {
+            "schemaVersion": "1.0.0",
+            "declared": [],
+            "current": null,
+            "canSwitch": "unknown",
+            "providers": "runtime",
+            "discovery": [
+              {
+                "method": "command",
+                "command": "plandex",
+                "args": [
+                  "models"
+                ],
+                "optional": true
+              },
+              {
+                "method": "command",
+                "command": "plandex",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+            "configurationOptions": []
+          },
+          "commands": {
+            "schemaVersion": "1.0.0",
+            "prefix": "/",
+            "declared": [],
+            "discovery": [
+              {
+                "method": "command",
+                "command": "plandex",
+                "args": [
+                  "--help"
+                ],
+                "parser": "declared-cli-help"
+              }
+            ],
+            "localDirectories": [],
+            "ui": {
+              "autocomplete": true,
+              "hideWhenEmpty": true
+            }
+          },
+          "skills": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "nativeDirectories": [],
+            "discovery": "workspace-and-user-config",
+            "reload": "unknown",
+            "fallback": "matsya-prompt-injection",
+            "pathSafety": "resolve-and-restrict-to-skill-root"
+          },
+          "mcp": {
+            "schemaVersion": "1.0.0",
+            "support": "unknown",
+            "transports": {
+              "stdio": "unknown",
+              "http": "unknown",
+              "sse": "unknown"
+            },
+            "discovery": [
+              {
+                "method": "manifest",
+                "field": "declared-mcp-config",
+                "optional": true
+              }
+            ],
+            "configuration": {
+              "source": "matsya-or-agent",
+              "scope": [
+                "user",
+                "workspace",
+                "session"
+              ]
+            },
+            "toolPassthrough": "runtime"
+          },
+          "discovery": {
+            "schemaVersion": "1.0.0",
+            "identity": "health-check",
+            "capabilities": "manifest-and-safe-cli-probes",
+            "runtimeSequence": [
+              "check-dependencies",
+              "start-local-runtime",
+              "initialize-protocol",
+              "create-or-resume-session",
+              "read-capabilities",
+              "cache-snapshot"
+            ],
+            "probes": [
+              {
+                "command": "plandex",
+                "args": [
+                  "--version"
+                ],
+                "timeoutMs": 5000
+              }
+            ],
+            "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+          }
+        },
+        "permissions": {
+          "filesystem": "workspace",
+          "network": "declared",
+          "shell": "declared"
+        },
+        "assets": {
+          "icon": "icon.svg"
+        },
+        "source": {
+          "copiedFrom": "Matsya static agent registry",
+          "reference": "https://github.com/plandex-ai/plandex",
+          "note": "Open-source Go terminal agent for multi-file tasks with staged diff review and custom local OpenAI-compatible / Ollama model configuration."
+        },
+        "dependencyPolicy": {
+          "schemaVersion": "1.0.0",
+          "sources": [
+            "reefArtifact",
+            "officialRegistry",
+            "externalCommand",
+            "userGuided"
+          ],
+          "minimumTools": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0",
+            "bun": ">=1.1.0"
+          },
+          "installScripts": "disabled",
+          "lockfile": "seeds/dependency-lock.json",
+          "transitiveLockfile": "seeds/npm-lock.json"
+        },
+        "research": {
+          "id": "plandex",
+          "status": "partial",
+          "sources": [
+            "https://docs.plandex.ai/",
+            "https://github.com/plandex-ai/plandex"
+          ],
+          "integration": {
+            "entryCommand": "plandex",
+            "protocol": "stdio",
+            "runtimeType": "stdio",
+            "entryArgs": [],
+            "installCommands": [
+              "curl -sL https://plandex.ai/install.sh | bash"
+            ],
+            "source": "https://github.com/plandex-ai/plandex",
+            "notes": "Open-source Go terminal agent for multi-file tasks with staged diff review and custom local OpenAI-compatible / Ollama model configuration."
+          },
+          "capabilities": {
+            "confirmed": [
+              "tools",
+              "fileEditing",
+              "terminal",
+              "diffPreviews",
+              "sessions"
+            ],
+            "runtime": [
+              "streaming",
+              "permissions",
+              "models",
+              "modes"
+            ]
           }
         }
       }

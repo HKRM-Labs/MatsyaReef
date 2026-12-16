@@ -1,0 +1,9 @@
+{
+  "protocol": "acp",
+  "transport": "stdio",
+  "command": "openhands",
+  "args": [
+    "acp"
+  ],
+  "adapter": "local-command"
+}

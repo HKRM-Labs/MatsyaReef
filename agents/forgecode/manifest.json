@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "forgecode",
+  "name": "ForgeCode",
+  "description": "Terminal AI engineering harness supporting local models and subagents.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
+  "researchStatus": "partial",
+  "tags": [
+    "coding",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "forge",
+    "forgecode"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "d6c29d2dc00112130c7503ba03a83fcf7889ea97d6f816b5621644f085a6be91"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "fast-agent",
+  "name": "fast-agent",
+  "description": "MCP-native workflow and coding agent CLI with ACP transport.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
+  "tags": [
+    "acp",
+    "mcp",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "fast-agent",
+    "fast-agent-acp"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "b4082e221c3c64ea407c0afc862c6679cd5103fe260a1268ac22881a3fc5b5a9"
+  }
+}

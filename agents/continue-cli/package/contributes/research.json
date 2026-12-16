@@ -1,0 +1,49 @@
+{
+  "id": "continue-cli",
+  "status": "verified",
+  "sources": [
+    "https://docs.continue.dev/guides/cli",
+    "https://github.com/continuedev/continue"
+  ],
+  "integration": {
+    "entryCommand": "cn",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "npm install -g @continuedev/cli"
+    ],
+    "skillsDirs": [
+      ".continue/rules"
+    ],
+    "source": "https://github.com/continuedev/continue",
+    "notes": "Continue CLI (`cn`) supports headless `-p` prompting, `config.yaml`, MCP tools, and local Ollama / OpenAI-compatible endpoints."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "skills",
+      "mcp"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "sessions",
+      "modes"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "unknown"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "command": "plandex",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

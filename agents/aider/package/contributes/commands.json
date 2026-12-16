@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "prefix": "/",
+  "declared": [
+    "help",
+    "add",
+    "drop",
+    "commit",
+    "diff",
+    "undo",
+    "models"
+  ],
+  "discovery": [
+    {
+      "method": "command",
+      "command": "aider",
+      "args": [
+        "--help"
+      ],
+      "parser": "declared-cli-help"
+    }
+  ],
+  "localDirectories": [],
+  "ui": {
+    "autocomplete": true,
+    "hideWhenEmpty": true
+  }
+}

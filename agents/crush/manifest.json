@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "crush",
+  "name": "Crush",
+  "description": "Charmbracelet's terminal-first AI coding agent with LSP, MCP, and local model discovery.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
+  "researchStatus": "verified",
+  "tags": [
+    "coding",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "crush"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "92a12db4bda91ca5a99d4aceb0e92fdd3ca017ddd35fda4c39a8f2c2d8e2e366"
+  }
+}

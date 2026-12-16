@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cline",
+  "name": "Cline CLI",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "Autonomous coding agent CLI with ACP and local model support.",
+  "packageClass": "acp-adapter",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "acp",
+    "protocol": "acp",
+    "transport": "stdio",
+    "entry": {
+      "command": "cline",
+      "args": [
+        "--acp"
+      ]
+    },
+    "prompt": {
+      "mode": "stdin",
+      "args": []
+    },
+    "outputFormat": "text",
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "cline-command",
+      "type": "externalCommand",
+      "command": "cline",
+      "alternatives": [
+        "cline"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "cline",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Cline CLI locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "cline-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Cline CLI",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "npm install -g cline"
+      ],
+      "execution": "user-guided"
+    }
+  ],
+  "environment": [
+    {
+      "name": "OPENAI_BASE_URL",
+      "value": "${baseUrl}"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "value": "${authKey}"
+    },
+    {
+      "name": "OPENAI_MODEL",
+      "value": "${model}"
+    }
+  ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'cline' is available.",
+      "Install or enable Cline CLI using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
+    "skillsDirs": [
+      ".clinerules",
+      ".cline/skills"
+    ],
+    "commandDirs": [],
+    "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+  },
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": true
+  },
+  "capabilityDiscovery": {
+    "schemaVersion": "1.0.0",
+    "identity": "health-check",
+    "capabilities": "acp-initialize",
+    "runtimeSequence": [
+      "check-dependencies",
+      "start-local-runtime",
+      "initialize-protocol",
+      "create-or-resume-session",
+      "read-capabilities",
+      "cache-snapshot"
+    ],
+    "probes": [
+      {
+        "command": "cline",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 5000
+      }
+    ],
+    "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "cline",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "auth": null,
+  "authCheck": null,
+  "contributes": {
+    "capabilities": {
+      "schemaVersion": "1.0.0",
+      "fields": {
+        "streaming": {
+          "supported": true,
+          "source": "research"
+        },
+        "tools": {
+          "supported": true,
+          "source": "research"
+        },
+        "fileEditing": {
+          "supported": true,
+          "source": "research"
+        },
+        "terminal": {
+          "supported": true,
+          "source": "research"
+        },
+        "permissions": {
+          "supported": true,
+          "source": "research"
+        },
+        "promptImage": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "promptAudio": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "embeddedContext": {
+          "supported": "unknown",
+          "source": "runtime",
+          "note": "The local agent must confirm this capability."
+        },
+        "planUpdates": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "diffPreviews": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "cancellation": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "sessions": {
+          "supported": true,
+          "source": "research"
+        },
+        "resumeSessions": {
+          "supported": "runtime",
+          "source": "protocol"
+        },
+        "modelSwitching": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "modeSwitching": {
+          "supported": true,
+          "source": "research"
+        },
+        "configOptions": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "slashCommands": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "skills": {
+          "supported": true,
+          "source": "research"
+        },
+        "mcp": {
+          "supported": true,
+          "source": "research"
+        },
+        "plugins": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "contextUsage": {
+          "supported": "runtime",
+          "source": "runtime"
+        },
+        "auth": {
+          "supported": true,
+          "source": "research"
+        }
+      },
+      "precedence": [
+        "runtime",
+        "manifest",
+        "protocol",
+        "unknown"
+      ]
+    },
+    "modes": {
+      "schemaVersion": "1.0.0",
+      "declared": [
+        "plan",
+        "act"
+      ],
+      "current": null,
+      "canSwitch": "runtime",
+      "discovery": [
+        {
+          "method": "session/new",
+          "field": "available_modes"
+        },
+        {
+          "method": "session/new",
+          "field": "config_options",
+          "category": "mode"
+        }
+      ],
+      "ui": {
+        "showSelectorWhen": "available.length > 0",
+        "planMode": "use-agent-reported-mode-id"
+      }
+    },
+    "models": {
+      "schemaVersion": "1.0.0",
+      "declared": [],
+      "current": null,
+      "canSwitch": "runtime",
+      "providers": "runtime",
+      "discovery": [
+        {
+          "method": "session/new",
+          "field": "available_models"
+        },
+        {
+          "method": "session/new",
+          "field": "config_options",
+          "category": "model"
+        }
+      ],
+      "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+      "configurationOptions": []
+    },
+    "commands": {
+      "schemaVersion": "1.0.0",
+      "prefix": "/",
+      "declared": [],
+      "discovery": [
+        {
+          "method": "initialize/session",
+          "field": "available_commands"
+        },
+        {
+          "method": "notification",
+          "field": "available_commands_update"
+        }
+      ],
+      "localDirectories": [],
+      "ui": {
+        "autocomplete": true,
+        "hideWhenEmpty": true
+      }
+    },
+    "skills": {
+      "schemaVersion": "1.0.0",
+      "support": "declared",
+      "nativeDirectories": [
+        ".clinerules",
+        ".cline/skills"
+      ],
+      "discovery": "workspace-and-user-config",
+      "reload": "unknown",
+      "fallback": "matsya-prompt-injection",
+      "pathSafety": "resolve-and-restrict-to-skill-root"
+    },
+    "mcp": {
+      "schemaVersion": "1.0.0",
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      },
+      "discovery": [
+        {
+          "method": "initialize",
+          "field": "agentCapabilities.mcpCapabilities"
+        }
+      ],
+      "configuration": {
+        "source": "matsya-or-agent",
+        "scope": [
+          "user",
+          "workspace",
+          "session"
+        ]
+      },
+      "toolPassthrough": "runtime"
+    },
+    "discovery": {
+      "schemaVersion": "1.0.0",
+      "identity": "health-check",
+      "capabilities": "acp-initialize",
+      "runtimeSequence": [
+        "check-dependencies",
+        "start-local-runtime",
+        "initialize-protocol",
+        "create-or-resume-session",
+        "read-capabilities",
+        "cache-snapshot"
+      ],
+      "probes": [
+        {
+          "command": "cline",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        }
+      ],
+      "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+    }
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "reference": "https://github.com/cline/cline",
+    "note": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "research": {
+    "id": "cline",
+    "status": "verified",
+    "sources": [
+      "https://docs.cline.bot/cline-cli/overview",
+      "https://github.com/cline/cline"
+    ],
+    "integration": {
+      "entryCommand": "cline",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "packageClass": "acp-adapter",
+      "entryArgs": [
+        "--acp"
+      ],
+      "installCommands": [
+        "npm install -g cline"
+      ],
+      "modes": [
+        "plan",
+        "act"
+      ],
+      "skillsDirs": [
+        ".clinerules",
+        ".cline/skills"
+      ],
+      "source": "https://github.com/cline/cline",
+      "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+    },
+    "capabilities": {
+      "confirmed": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtime": [
+        "models",
+        "slashCommands"
+      ]
+    },
+    "skills": {
+      "support": "declared"
+    },
+    "mcp": {
+      "support": "declared",
+      "transports": {
+        "stdio": "runtime",
+        "http": "runtime",
+        "sse": "runtime"
+      }
+    }
+  }
+}

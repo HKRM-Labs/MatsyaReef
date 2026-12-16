@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "dependencies": [
+    {
+      "id": "forgecode-command",
+      "type": "externalCommand",
+      "command": "forge",
+      "alternatives": [
+        "forge",
+        "forgecode"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "forge",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install ForgeCode locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "forgecode-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "ForgeCode",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "npm install -g @antinomyhq/forge"
+      ],
+      "execution": "user-guided"
+    }
+  ]
+}

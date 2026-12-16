@@ -33,6 +33,32 @@
       "sha256": "6605f50b1d555094a6e68f89cdfdcb70eddee66eabf2efac09dcb2b91fc9ea60"
     },
     {
+      "id": "aider",
+      "name": "Aider",
+      "description": "Git-native AI pair programmer in your terminal.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "verified",
+      "tags": [
+        "coding",
+        "git",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "aider"
+      ],
+      "installSizeBytes": 6214,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/aider/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/aider/versions/1.0.0/package.tgz",
+      "sha256": "f2d11e1ead2638abf56a752d22e37068271097df6a5d058564ec821b57988e1e"
+    },
+    {
       "id": "amp-acp",
       "name": "Amp",
       "description": "Sourcegraph Amp agentic coding CLI.",
@@ -152,6 +178,32 @@
       "sha256": "7d5f759ee992c4cf4cedde655c6070933ac345ef412e08841f0ffde758cc221d"
     },
     {
+      "id": "cline",
+      "name": "Cline CLI",
+      "description": "Autonomous coding agent CLI with ACP and local model support.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "researchStatus": "verified",
+      "tags": [
+        "acp",
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "cline"
+      ],
+      "installSizeBytes": 6325,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/cline/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/cline/versions/1.0.0/package.tgz",
+      "sha256": "e2d05701c9511d3daa5704b165a60dd7c4ed6aabc990b0cbdc99e72ec370491c"
+    },
+    {
       "id": "codebuddy",
       "name": "CodeBuddy",
       "description": "AI pair programmer CLI.",
@@ -201,6 +253,32 @@
       "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/codex/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/codex/versions/1.0.0/package.tgz",
       "sha256": "47ec94a3c6dd4f56972b5157588baaf7c63f1014fa0b77533b0116cf518720fb"
+    },
+    {
+      "id": "continue-cli",
+      "name": "Continue CLI",
+      "description": "Open-source terminal coding agent CLI (`cn`) by Continue.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "verified",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "cn",
+        "continue"
+      ],
+      "installSizeBytes": 6209,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/continue-cli/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/continue-cli/versions/1.0.0/package.tgz",
+      "sha256": "dee508ea7f565df1d73e853d0c5064b4c060f335728a3f354f48648a6b4b4c3c"
     },
     {
       "id": "copilot",
@@ -274,6 +352,31 @@
       "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/corust-agent/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/corust-agent/versions/1.0.0/package.tgz",
       "sha256": "0b45df99fbf15d81b726ca71756ca24f9b6d8a9c409011d7e904e5a9d7a2ca47"
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "description": "Charmbracelet's terminal-first AI coding agent with LSP, MCP, and local model discovery.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "verified",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "crush"
+      ],
+      "installSizeBytes": 6127,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/crush/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/crush/versions/1.0.0/package.tgz",
+      "sha256": "92a12db4bda91ca5a99d4aceb0e92fdd3ca017ddd35fda4c39a8f2c2d8e2e366"
     },
     {
       "id": "cursor",
@@ -416,6 +519,59 @@
       "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/droid/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/droid/versions/1.0.0/package.tgz",
       "sha256": "59dd55020c5daf05db5bfa9ecc71aba6d08521cfe687696200a5898214e81398"
+    },
+    {
+      "id": "fast-agent",
+      "name": "fast-agent",
+      "description": "MCP-native workflow and coding agent CLI with ACP transport.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "researchStatus": "verified",
+      "tags": [
+        "acp",
+        "mcp",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "fast-agent",
+        "fast-agent-acp"
+      ],
+      "installSizeBytes": 6192,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/fast-agent/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/fast-agent/versions/1.0.0/package.tgz",
+      "sha256": "b4082e221c3c64ea407c0afc862c6679cd5103fe260a1268ac22881a3fc5b5a9"
+    },
+    {
+      "id": "forgecode",
+      "name": "ForgeCode",
+      "description": "Terminal AI engineering harness supporting local models and subagents.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "partial",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "forge",
+        "forgecode"
+      ],
+      "installSizeBytes": 6223,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/forgecode/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/forgecode/versions/1.0.0/package.tgz",
+      "sha256": "d6c29d2dc00112130c7503ba03a83fcf7889ea97d6f816b5621644f085a6be91"
     },
     {
       "id": "gemini-cli",
@@ -777,6 +933,32 @@
       "sha256": "3395c4d87489d2eab13ff56b25ad75a05da138f1d24354081659a5bb7cca7025"
     },
     {
+      "id": "openhands",
+      "name": "OpenHands CLI",
+      "description": "Open-source autonomous software engineering CLI with ACP and local model support.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "acp",
+      "protocol": "acp",
+      "transport": "stdio",
+      "packageClass": "acp-adapter",
+      "researchStatus": "verified",
+      "tags": [
+        "acp",
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "openhands"
+      ],
+      "installSizeBytes": 6225,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/openhands/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/openhands/versions/1.0.0/package.tgz",
+      "sha256": "4c218a5d6dd5398be778e8292176d650baaa4595286da72773425070b20984d7"
+    },
+    {
       "id": "pi",
       "name": "Pi",
       "description": "Pi coding agent through the pi-acp adapter.",
@@ -799,6 +981,31 @@
       "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/pi/manifest.json",
       "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/pi/versions/1.0.0/package.tgz",
       "sha256": "7df35e765b89861563658f68a81515282375deb7647c42d5fa0361cca3958c78"
+    },
+    {
+      "id": "plandex",
+      "name": "Plandex",
+      "description": "Open-source terminal coding agent for large multi-file tasks with staged diff review.",
+      "latestVersion": "1.0.0",
+      "runtimeType": "stdio",
+      "protocol": "stdio",
+      "transport": "stdio",
+      "packageClass": "external-cli",
+      "researchStatus": "partial",
+      "tags": [
+        "coding",
+        "local",
+        "open-source",
+        "cli"
+      ],
+      "bundled": false,
+      "executables": [
+        "plandex"
+      ],
+      "installSizeBytes": 6092,
+      "manifestUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/plandex/manifest.json",
+      "packageUrl": "https://raw.githubusercontent.com/HKRM-Labs/MatsyaReef/main/agents/plandex/versions/1.0.0/package.tgz",
+      "sha256": "5bb94359d74123eda09b546562a6ff39d9a3b43ce3d5ed9720e04ee99a251b48"
     },
     {
       "id": "poolside",

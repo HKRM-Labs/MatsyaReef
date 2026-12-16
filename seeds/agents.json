@@ -12,6 +12,14 @@
       "isBundled": true
     },
     {
+      "id": "aider",
+      "name": "Aider",
+      "description": "Git-native AI pair programmer in your terminal.",
+      "runtimeType": "stdio",
+      "executables": ["aider"],
+      "tags": ["coding", "git", "local", "open-source", "cli"]
+    },
+    {
       "id": "amp-acp",
       "name": "Amp",
       "description": "Sourcegraph Amp agentic coding CLI.",
@@ -52,6 +60,14 @@
       "tags": ["coding", "cli"]
     },
     {
+      "id": "cline",
+      "name": "Cline CLI",
+      "description": "Autonomous coding agent CLI with ACP and local model support.",
+      "runtimeType": "acp",
+      "executables": ["cline"],
+      "tags": ["acp", "coding", "local", "open-source", "cli"]
+    },
+    {
       "id": "codebuddy",
       "name": "CodeBuddy",
       "description": "AI pair programmer CLI.",
@@ -66,6 +82,14 @@
       "runtimeType": "stdio",
       "executables": ["codex", "codex-cli", "codex-code", "openai-codex", "codex-agent"],
       "tags": ["coding", "cli"]
+    },
+    {
+      "id": "continue-cli",
+      "name": "Continue CLI",
+      "description": "Open-source terminal coding agent CLI (`cn`) by Continue.",
+      "runtimeType": "stdio",
+      "executables": ["cn", "continue"],
+      "tags": ["coding", "local", "open-source", "cli"]
     },
     {
       "id": "copilot",
@@ -90,6 +114,14 @@
       "runtimeType": "acp",
       "executables": ["corust-agent-acp", "corust-agent"],
       "tags": ["acp", "coding", "rust"]
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "description": "Charmbracelet's terminal-first AI coding agent with LSP, MCP, and local model discovery.",
+      "runtimeType": "stdio",
+      "executables": ["crush"],
+      "tags": ["coding", "local", "open-source", "cli"]
     },
     {
       "id": "cursor",
@@ -138,6 +170,22 @@
       "runtimeType": "stdio",
       "executables": ["droid"],
       "tags": ["automation", "cli"]
+    },
+    {
+      "id": "fast-agent",
+      "name": "fast-agent",
+      "description": "MCP-native workflow and coding agent CLI with ACP transport.",
+      "runtimeType": "acp",
+      "executables": ["fast-agent", "fast-agent-acp"],
+      "tags": ["acp", "mcp", "local", "open-source", "cli"]
+    },
+    {
+      "id": "forgecode",
+      "name": "ForgeCode",
+      "description": "Terminal AI engineering harness supporting local models and subagents.",
+      "runtimeType": "stdio",
+      "executables": ["forge", "forgecode"],
+      "tags": ["coding", "local", "open-source", "cli"]
     },
     {
       "id": "gemini-cli",
@@ -260,12 +308,28 @@
       "tags": ["acp", "coding", "open-source", "cli"]
     },
     {
+      "id": "openhands",
+      "name": "OpenHands CLI",
+      "description": "Open-source autonomous software engineering CLI with ACP and local model support.",
+      "runtimeType": "acp",
+      "executables": ["openhands"],
+      "tags": ["acp", "coding", "local", "open-source", "cli"]
+    },
+    {
       "id": "pi",
       "name": "Pi",
       "description": "Pi coding agent through the pi-acp adapter.",
       "runtimeType": "acp",
       "executables": ["pi"],
       "tags": ["acp", "coding", "cli"]
+    },
+    {
+      "id": "plandex",
+      "name": "Plandex",
+      "description": "Open-source terminal coding agent for large multi-file tasks with staged diff review.",
+      "runtimeType": "stdio",
+      "executables": ["plandex"],
+      "tags": ["coding", "local", "open-source", "cli"]
     },
     {
       "id": "poolside",

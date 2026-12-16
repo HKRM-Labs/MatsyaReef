@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cline",
+  "name": "Cline CLI",
+  "description": "Autonomous coding agent CLI with ACP and local model support.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
+  "tags": [
+    "acp",
+    "coding",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "cline"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "e2d05701c9511d3daa5704b165a60dd7c4ed6aabc990b0cbdc99e72ec370491c"
+  }
+}

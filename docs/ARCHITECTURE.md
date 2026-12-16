@@ -94,7 +94,7 @@ backend.
 
 ## Profile Sources
 
-`seeds/agents.json` is the 41-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the stable runtime defaults. `seeds/agent-research.json` is the evidence layer that overrides those defaults when official documentation or source confirms a more precise command, protocol, installer, skill location, model/mode behavior, or MCP transport. The seven AionHub extension profiles currently available in the checked-out AionHub repository retain their reference adapter and installer package information; the remaining agents use their documented local executable contract, or an explicit manual/unknown state when evidence is incomplete.
+`seeds/agents.json` is the 49-agent catalog copied from Matsya's current Rust/UI agent registry. `seeds/agent-profiles.json` adds the stable runtime defaults. `seeds/agent-research.json` is the evidence layer that overrides those defaults when official documentation or source confirms a more precise command, protocol, installer, skill location, model/mode behavior, or MCP transport. The seven AionHub extension profiles currently available in the checked-out AionHub repository retain their reference adapter and installer package information; the remaining agents use their documented local executable contract, or an explicit manual/unknown state when evidence is incomplete.
 
 Research status is intentionally part of the public manifest. Matsya should
 show a verified integration as ready for its declared setup flow, while

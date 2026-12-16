@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "dependencies": [
+    {
+      "id": "fast-agent-command",
+      "type": "externalCommand",
+      "command": "fast-agent",
+      "alternatives": [
+        "fast-agent",
+        "fast-agent-acp"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "fast-agent",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install fast-agent locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "fast-agent-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "fast-agent",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "uv tool install fast-agent-mcp"
+      ],
+      "execution": "user-guided"
+    }
+  ]
+}

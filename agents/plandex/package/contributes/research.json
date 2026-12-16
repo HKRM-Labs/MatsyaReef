@@ -1,0 +1,34 @@
+{
+  "id": "plandex",
+  "status": "partial",
+  "sources": [
+    "https://docs.plandex.ai/",
+    "https://github.com/plandex-ai/plandex"
+  ],
+  "integration": {
+    "entryCommand": "plandex",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "curl -sL https://plandex.ai/install.sh | bash"
+    ],
+    "source": "https://github.com/plandex-ai/plandex",
+    "notes": "Open-source Go terminal agent for multi-file tasks with staged diff review and custom local OpenAI-compatible / Ollama model configuration."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "diffPreviews",
+      "sessions"
+    ],
+    "runtime": [
+      "streaming",
+      "permissions",
+      "models",
+      "modes"
+    ]
+  }
+}

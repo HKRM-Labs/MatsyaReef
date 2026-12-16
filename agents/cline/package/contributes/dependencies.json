@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "dependencies": [
+    {
+      "id": "cline-command",
+      "type": "externalCommand",
+      "command": "cline",
+      "alternatives": [
+        "cline"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "cline",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Cline CLI locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "cline-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Cline CLI",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "npm install -g cline"
+      ],
+      "execution": "user-guided"
+    }
+  ]
+}

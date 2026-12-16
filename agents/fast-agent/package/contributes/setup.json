@@ -1,0 +1,33 @@
+{
+  "setupRequired": true,
+  "confirmationRequired": true,
+  "steps": [
+    "Check whether 'fast-agent' is available.",
+    "Install or enable fast-agent using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "operations": [
+    "check-dependencies",
+    "download",
+    "verify-sha256",
+    "extract",
+    "install-allowlisted-dependency",
+    "health-check",
+    "record-state"
+  ],
+  "state": {
+    "file": "${agentStorage}/.matsya/setup-state.json",
+    "successMarker": "setup-complete",
+    "atomicWrite": true,
+    "removeOnFailure": true
+  },
+  "retry": {
+    "matchingState": "reuse-without-reinstall",
+    "failedState": "remove-partial-state-and-retry",
+    "cancellation": "remove-partial-state-and-cleanup"
+  },
+  "network": "user-confirmed",
+  "skillsDirs": [],
+  "commandDirs": [],
+  "notes": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."
+}

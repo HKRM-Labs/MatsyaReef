@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "aider",
+  "name": "Aider",
+  "version": "1.0.0",
+  "publisher": "Matsya",
+  "description": "Git-native AI pair programmer in your terminal.",
+  "packageClass": "external-cli",
+  "compatibility": {
+    "matsya": ">=0.1.0",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "arch": [
+      "x64",
+      "arm64"
+    ]
+  },
+  "runtime": {
+    "type": "stdio",
+    "protocol": "stdio",
+    "transport": "stdio",
+    "entry": {
+      "command": "aider",
+      "args": []
+    },
+    "prompt": {
+      "mode": "stdin",
+      "args": []
+    },
+    "outputFormat": "text",
+    "workingDirectory": "${workspace}"
+  },
+  "dependencies": [
+    {
+      "id": "aider-command",
+      "type": "externalCommand",
+      "command": "aider",
+      "alternatives": [
+        "aider"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "aider",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Aider locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "aider-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Aider",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "uv tool install aider-chat",
+        "python -m pip install aider-install"
+      ],
+      "execution": "user-guided"
+    }
+  ],
+  "environment": [
+    {
+      "name": "OPENAI_BASE_URL",
+      "value": "${baseUrl}"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "value": "${authKey}"
+    },
+    {
+      "name": "OPENAI_MODEL",
+      "value": "${model}"
+    }
+  ],
+  "setup": {
+    "setupRequired": true,
+    "confirmationRequired": true,
+    "steps": [
+      "Check whether 'aider' is available.",
+      "Install or enable Aider using the declared dependency instructions.",
+      "Run the health check and click Continue when it passes."
+    ],
+    "operations": [
+      "check-dependencies",
+      "download",
+      "verify-sha256",
+      "extract",
+      "install-allowlisted-dependency",
+      "health-check",
+      "record-state"
+    ],
+    "state": {
+      "file": "${agentStorage}/.matsya/setup-state.json",
+      "successMarker": "setup-complete",
+      "atomicWrite": true,
+      "removeOnFailure": true
+    },
+    "retry": {
+      "matchingState": "reuse-without-reinstall",
+      "failedState": "remove-partial-state-and-retry",
+      "cancellation": "remove-partial-state-and-cleanup"
+    },
+    "network": "user-confirmed",
+    "skillsDirs": [],
+    "commandDirs": [],
+    "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+  },
+  "capabilities": {
+    "streaming": "runtime",
+    "tools": true,
+    "fileEditing": true,
+    "terminal": true,
+    "permissions": "unknown"
+  },
+  "capabilityDiscovery": {
+    "schemaVersion": "1.0.0",
+    "identity": "health-check",
+    "capabilities": "manifest-and-safe-cli-probes",
+    "runtimeSequence": [
+      "check-dependencies",
+      "start-local-runtime",
+      "initialize-protocol",
+      "create-or-resume-session",
+      "read-capabilities",
+      "cache-snapshot"
+    ],
+    "probes": [
+      {
+        "command": "aider",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 5000
+      }
+    ],
+    "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+  },
+  "configuration": [],
+  "healthCheck": {
+    "command": "aider",
+    "args": [
+      "--version"
+    ],
+    "timeoutMs": 5000
+  },
+  "auth": null,
+  "authCheck": null,
+  "contributes": {
+    "capabilities": {
+      "schemaVersion": "1.0.0",
+      "fields": {
+        "streaming": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "tools": {
+          "supported": true,
+          "source": "research"
+        },
+        "fileEditing": {
+          "supported": true,
+          "source": "research"
+        },
+        "terminal": {
+          "supported": true,
+          "source": "research"
+        },
+        "permissions": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "promptImage": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "promptAudio": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "embeddedContext": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "planUpdates": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "diffPreviews": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "cancellation": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "sessions": {
+          "supported": "runtime",
+          "source": "research"
+        },
+        "resumeSessions": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "modelSwitching": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "modeSwitching": {
+          "supported": true,
+          "source": "research"
+        },
+        "configOptions": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "slashCommands": {
+          "supported": true,
+          "source": "research"
+        },
+        "skills": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "mcp": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "plugins": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "contextUsage": {
+          "supported": "unknown",
+          "source": "runtime"
+        },
+        "auth": {
+          "supported": "unknown",
+          "source": "runtime"
+        }
+      },
+      "precedence": [
+        "runtime",
+        "manifest",
+        "protocol",
+        "unknown"
+      ]
+    },
+    "modes": {
+      "schemaVersion": "1.0.0",
+      "declared": [
+        "code",
+        "architect",
+        "ask"
+      ],
+      "current": null,
+      "canSwitch": "unknown",
+      "discovery": [
+        {
+          "method": "command",
+          "command": "aider",
+          "args": [
+            "--help"
+          ],
+          "parser": "declared-cli-help"
+        }
+      ],
+      "ui": {
+        "showSelectorWhen": "available.length > 0",
+        "planMode": "use-agent-reported-mode-id"
+      }
+    },
+    "models": {
+      "schemaVersion": "1.0.0",
+      "declared": [],
+      "current": null,
+      "canSwitch": "unknown",
+      "providers": "runtime",
+      "discovery": [
+        {
+          "method": "command",
+          "command": "aider",
+          "args": [
+            "models"
+          ],
+          "optional": true
+        },
+        {
+          "method": "command",
+          "command": "aider",
+          "args": [
+            "--help"
+          ],
+          "parser": "declared-cli-help"
+        }
+      ],
+      "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+      "configurationOptions": []
+    },
+    "commands": {
+      "schemaVersion": "1.0.0",
+      "prefix": "/",
+      "declared": [
+        "help",
+        "add",
+        "drop",
+        "commit",
+        "diff",
+        "undo",
+        "models"
+      ],
+      "discovery": [
+        {
+          "method": "command",
+          "command": "aider",
+          "args": [
+            "--help"
+          ],
+          "parser": "declared-cli-help"
+        }
+      ],
+      "localDirectories": [],
+      "ui": {
+        "autocomplete": true,
+        "hideWhenEmpty": true
+      }
+    },
+    "skills": {
+      "schemaVersion": "1.0.0",
+      "support": "unknown",
+      "nativeDirectories": [],
+      "discovery": "workspace-and-user-config",
+      "reload": "unknown",
+      "fallback": "matsya-prompt-injection",
+      "pathSafety": "resolve-and-restrict-to-skill-root"
+    },
+    "mcp": {
+      "schemaVersion": "1.0.0",
+      "support": "unknown",
+      "transports": {
+        "stdio": "unknown",
+        "http": "unknown",
+        "sse": "unknown"
+      },
+      "discovery": [
+        {
+          "method": "manifest",
+          "field": "declared-mcp-config",
+          "optional": true
+        }
+      ],
+      "configuration": {
+        "source": "matsya-or-agent",
+        "scope": [
+          "user",
+          "workspace",
+          "session"
+        ]
+      },
+      "toolPassthrough": "runtime"
+    },
+    "discovery": {
+      "schemaVersion": "1.0.0",
+      "identity": "health-check",
+      "capabilities": "manifest-and-safe-cli-probes",
+      "runtimeSequence": [
+        "check-dependencies",
+        "start-local-runtime",
+        "initialize-protocol",
+        "create-or-resume-session",
+        "read-capabilities",
+        "cache-snapshot"
+      ],
+      "probes": [
+        {
+          "command": "aider",
+          "args": [
+            "--version"
+          ],
+          "timeoutMs": 5000
+        }
+      ],
+      "unknownPolicy": "preserve-unknown-and-hide-unsupported-controls"
+    }
+  },
+  "permissions": {
+    "filesystem": "workspace",
+    "network": "declared",
+    "shell": "declared"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "source": {
+    "copiedFrom": "Matsya static agent registry",
+    "note": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+  },
+  "dependencyPolicy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "research": {
+    "id": "aider",
+    "status": "verified",
+    "sources": [
+      "https://aider.chat/docs/usage.html",
+      "https://github.com/Aider-AI/aider"
+    ],
+    "integration": {
+      "entryCommand": "aider",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "entryArgs": [],
+      "installCommands": [
+        "uv tool install aider-chat",
+        "python -m pip install aider-install"
+      ],
+      "commands": [
+        "help",
+        "add",
+        "drop",
+        "commit",
+        "diff",
+        "undo",
+        "models"
+      ],
+      "modes": [
+        "code",
+        "architect",
+        "ask"
+      ],
+      "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+    },
+    "capabilities": {
+      "confirmed": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "modeSwitching",
+        "slashCommands"
+      ],
+      "runtime": [
+        "streaming",
+        "models",
+        "sessions"
+      ]
+    }
+  }
+}

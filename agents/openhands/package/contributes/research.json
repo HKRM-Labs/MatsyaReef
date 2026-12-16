@@ -1,0 +1,53 @@
+{
+  "id": "openhands",
+  "status": "verified",
+  "sources": [
+    "https://docs.openhands.dev/",
+    "https://github.com/OpenHands/OpenHands"
+  ],
+  "integration": {
+    "entryCommand": "openhands",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "acp"
+    ],
+    "installCommands": [
+      "uv tool install openhands"
+    ],
+    "skillsDirs": [
+      ".openhands/skills"
+    ],
+    "source": "https://github.com/OpenHands/OpenHands",
+    "notes": "Open-source OpenHands CLI supports `openhands acp`, local execution, and local Ollama / OpenAI-compatible endpoints via configuration."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "skills",
+      "mcp"
+    ],
+    "runtime": [
+      "models",
+      "modes",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "runtime",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

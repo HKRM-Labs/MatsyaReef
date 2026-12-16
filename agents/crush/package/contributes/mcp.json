@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "support": "declared",
+  "transports": {
+    "stdio": "runtime",
+    "http": "runtime",
+    "sse": "runtime"
+  },
+  "discovery": [
+    {
+      "method": "manifest",
+      "field": "declared-mcp-config",
+      "optional": true
+    }
+  ],
+  "configuration": {
+    "source": "matsya-or-agent",
+    "scope": [
+      "user",
+      "workspace",
+      "session"
+    ]
+  },
+  "toolPassthrough": "runtime"
+}

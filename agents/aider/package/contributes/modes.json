@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "declared": [
+    "code",
+    "architect",
+    "ask"
+  ],
+  "current": null,
+  "canSwitch": "unknown",
+  "discovery": [
+    {
+      "method": "command",
+      "command": "aider",
+      "args": [
+        "--help"
+      ],
+      "parser": "declared-cli-help"
+    }
+  ],
+  "ui": {
+    "showSelectorWhen": "available.length > 0",
+    "planMode": "use-agent-reported-mode-id"
+  }
+}

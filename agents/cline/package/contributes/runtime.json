@@ -1,0 +1,17 @@
+{
+  "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "entry": {
+    "command": "cline",
+    "args": [
+      "--acp"
+    ]
+  },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
+  "workingDirectory": "${workspace}"
+}

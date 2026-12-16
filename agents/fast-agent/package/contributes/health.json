@@ -1,0 +1,7 @@
+{
+  "command": "fast-agent",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "declared": [],
+  "current": null,
+  "canSwitch": "unknown",
+  "providers": "runtime",
+  "discovery": [
+    {
+      "method": "command",
+      "command": "forge",
+      "args": [
+        "models"
+      ],
+      "optional": true
+    },
+    {
+      "method": "command",
+      "command": "forge",
+      "args": [
+        "--help"
+      ],
+      "parser": "declared-cli-help"
+    }
+  ],
+  "note": "Do not hardcode the user's model list; it depends on local installation, authentication, and configuration.",
+  "configurationOptions": []
+}

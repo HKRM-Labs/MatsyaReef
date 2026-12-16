@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "dependencies": [
+    {
+      "id": "plandex-command",
+      "type": "externalCommand",
+      "command": "plandex",
+      "alternatives": [
+        "plandex"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "plandex",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Plandex locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "plandex-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Plandex",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "curl -sL https://plandex.ai/install.sh | bash"
+      ],
+      "execution": "user-guided"
+    }
+  ]
+}

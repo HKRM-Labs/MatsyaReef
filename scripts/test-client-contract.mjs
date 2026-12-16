@@ -7,7 +7,7 @@ const registry = JSON.parse(await readFile(join(root, 'runtime-registry.json'), 
 const contract = await readFile(join(root, 'docs', 'reef-client-contract.md'), 'utf8')
 
 assert(typeof registry.schemaVersion === 'string' && registry.schemaVersion.length > 0, 'registry schemaVersion is required')
-assert(registry.agents.length === 41, `expected 41 agents, found ${registry.agents.length}`)
+assert(registry.agents.length === 49, `expected 49 agents, found ${registry.agents.length}`)
 for (const agent of registry.agents) {
   assert(agent.id && agent.name && agent.latestVersion, `${agent.id || 'agent'} identity/version is incomplete`)
   assert(agent.manifest?.schemaVersion, `${agent.id} manifest schemaVersion is required`)

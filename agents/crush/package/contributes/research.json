@@ -1,0 +1,43 @@
+{
+  "id": "crush",
+  "status": "verified",
+  "sources": [
+    "https://github.com/charmbracelet/crush"
+  ],
+  "integration": {
+    "entryCommand": "crush",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "brew install charmbracelet/tap/crush",
+      "npm install -g @charmland/crush"
+    ],
+    "source": "https://github.com/charmbracelet/crush",
+    "notes": "Charmbracelet Crush documents terminal coding workflows, LSP, MCP, session switching, and automatic discovery for local Ollama, llama.cpp, and LM Studio models."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "sessions",
+      "modelSwitching",
+      "mcp"
+    ],
+    "runtime": [
+      "permissions",
+      "modes",
+      "skills"
+    ]
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

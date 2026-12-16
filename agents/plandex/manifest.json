@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "plandex",
+  "name": "Plandex",
+  "description": "Open-source terminal coding agent for large multi-file tasks with staged diff review.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
+  "packageClass": "external-cli",
+  "researchStatus": "partial",
+  "tags": [
+    "coding",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "plandex"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "5bb94359d74123eda09b546562a6ff39d9a3b43ce3d5ed9720e04ee99a251b48"
+  }
+}

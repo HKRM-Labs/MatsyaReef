@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "fields": {
+    "streaming": {
+      "supported": true,
+      "source": "research"
+    },
+    "tools": {
+      "supported": true,
+      "source": "research"
+    },
+    "fileEditing": {
+      "supported": true,
+      "source": "research"
+    },
+    "terminal": {
+      "supported": true,
+      "source": "research"
+    },
+    "permissions": {
+      "supported": true,
+      "source": "research"
+    },
+    "promptImage": {
+      "supported": "unknown",
+      "source": "runtime",
+      "note": "The local agent must confirm this capability."
+    },
+    "promptAudio": {
+      "supported": "unknown",
+      "source": "runtime",
+      "note": "The local agent must confirm this capability."
+    },
+    "embeddedContext": {
+      "supported": "unknown",
+      "source": "runtime",
+      "note": "The local agent must confirm this capability."
+    },
+    "planUpdates": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "diffPreviews": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "cancellation": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "sessions": {
+      "supported": true,
+      "source": "research"
+    },
+    "resumeSessions": {
+      "supported": "runtime",
+      "source": "protocol"
+    },
+    "modelSwitching": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "modeSwitching": {
+      "supported": true,
+      "source": "research"
+    },
+    "configOptions": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "slashCommands": {
+      "supported": "runtime",
+      "source": "research"
+    },
+    "skills": {
+      "supported": true,
+      "source": "research"
+    },
+    "mcp": {
+      "supported": true,
+      "source": "research"
+    },
+    "plugins": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "contextUsage": {
+      "supported": "runtime",
+      "source": "runtime"
+    },
+    "auth": {
+      "supported": true,
+      "source": "research"
+    }
+  },
+  "precedence": [
+    "runtime",
+    "manifest",
+    "protocol",
+    "unknown"
+  ]
+}

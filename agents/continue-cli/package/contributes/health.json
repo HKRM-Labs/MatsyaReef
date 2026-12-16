@@ -1,0 +1,7 @@
+{
+  "command": "cn",
+  "args": [
+    "--version"
+  ],
+  "timeoutMs": 5000
+}

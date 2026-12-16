@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "reefArtifact",
+      "officialRegistry",
+      "externalCommand",
+      "userGuided"
+    ],
+    "minimumTools": {
+      "node": ">=20.0.0",
+      "npm": ">=10.0.0",
+      "bun": ">=1.1.0"
+    },
+    "installScripts": "disabled",
+    "lockfile": "seeds/dependency-lock.json",
+    "transitiveLockfile": "seeds/npm-lock.json"
+  },
+  "dependencies": [
+    {
+      "id": "aider-command",
+      "type": "externalCommand",
+      "command": "aider",
+      "alternatives": [
+        "aider"
+      ],
+      "required": true,
+      "source": {
+        "kind": "externalCommand",
+        "ownership": "user-managed"
+      },
+      "detect": {
+        "command": "aider",
+        "args": [
+          "--version"
+        ]
+      },
+      "install": {
+        "strategy": "user-guided",
+        "instructions": "Install Aider locally, then click Check Again in Matsya."
+      }
+    },
+    {
+      "id": "aider-install-commands",
+      "type": "installCommands",
+      "required": true,
+      "source": {
+        "kind": "userGuided",
+        "provider": "Aider",
+        "reason": "Shell commands require explicit user execution."
+      },
+      "commands": [
+        "uv tool install aider-chat",
+        "python -m pip install aider-install"
+      ],
+      "execution": "user-guided"
+    }
+  ]
+}

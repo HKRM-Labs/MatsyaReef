@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "openhands",
+  "name": "OpenHands CLI",
+  "description": "Open-source autonomous software engineering CLI with ACP and local model support.",
+  "latestVersion": "1.0.0",
+  "runtimeType": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "packageClass": "acp-adapter",
+  "researchStatus": "verified",
+  "tags": [
+    "acp",
+    "coding",
+    "local",
+    "open-source",
+    "cli"
+  ],
+  "bundled": false,
+  "executables": [
+    "openhands"
+  ],
+  "package": {
+    "file": "versions/1.0.0/package.tgz",
+    "sha256": "4c218a5d6dd5398be778e8292176d650baaa4595286da72773425070b20984d7"
+  }
+}

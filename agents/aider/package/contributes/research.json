@@ -1,0 +1,47 @@
+{
+  "id": "aider",
+  "status": "verified",
+  "sources": [
+    "https://aider.chat/docs/usage.html",
+    "https://github.com/Aider-AI/aider"
+  ],
+  "integration": {
+    "entryCommand": "aider",
+    "protocol": "stdio",
+    "runtimeType": "stdio",
+    "entryArgs": [],
+    "installCommands": [
+      "uv tool install aider-chat",
+      "python -m pip install aider-install"
+    ],
+    "commands": [
+      "help",
+      "add",
+      "drop",
+      "commit",
+      "diff",
+      "undo",
+      "models"
+    ],
+    "modes": [
+      "code",
+      "architect",
+      "ask"
+    ],
+    "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+  },
+  "capabilities": {
+    "confirmed": [
+      "tools",
+      "fileEditing",
+      "terminal",
+      "modeSwitching",
+      "slashCommands"
+    ],
+    "runtime": [
+      "streaming",
+      "models",
+      "sessions"
+    ]
+  }
+}

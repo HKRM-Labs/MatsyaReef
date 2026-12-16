@@ -1,0 +1,15 @@
+{
+  "type": "stdio",
+  "protocol": "stdio",
+  "transport": "stdio",
+  "entry": {
+    "command": "crush",
+    "args": []
+  },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
+  "workingDirectory": "${workspace}"
+}

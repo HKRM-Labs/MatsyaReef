@@ -1,0 +1,59 @@
+{
+  "id": "cline",
+  "status": "verified",
+  "sources": [
+    "https://docs.cline.bot/cline-cli/overview",
+    "https://github.com/cline/cline"
+  ],
+  "integration": {
+    "entryCommand": "cline",
+    "protocol": "acp",
+    "runtimeType": "acp",
+    "packageClass": "acp-adapter",
+    "entryArgs": [
+      "--acp"
+    ],
+    "installCommands": [
+      "npm install -g cline"
+    ],
+    "modes": [
+      "plan",
+      "act"
+    ],
+    "skillsDirs": [
+      ".clinerules",
+      ".cline/skills"
+    ],
+    "source": "https://github.com/cline/cline",
+    "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+  },
+  "capabilities": {
+    "confirmed": [
+      "streaming",
+      "tools",
+      "fileEditing",
+      "terminal",
+      "permissions",
+      "sessions",
+      "modeSwitching",
+      "skills",
+      "mcp",
+      "auth"
+    ],
+    "runtime": [
+      "models",
+      "slashCommands"
+    ]
+  },
+  "skills": {
+    "support": "declared"
+  },
+  "mcp": {
+    "support": "declared",
+    "transports": {
+      "stdio": "runtime",
+      "http": "runtime",
+      "sse": "runtime"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "fields": {
+    "streaming": {
+      "supported": "runtime",
+      "source": "research"
+    },
+    "tools": {
+      "supported": true,
+      "source": "research"
+    },
+    "fileEditing": {
+      "supported": true,
+      "source": "research"
+    },
+    "terminal": {
+      "supported": true,
+      "source": "research"
+    },
+    "permissions": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "promptImage": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "promptAudio": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "embeddedContext": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "planUpdates": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "diffPreviews": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "cancellation": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "sessions": {
+      "supported": "runtime",
+      "source": "research"
+    },
+    "resumeSessions": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "modelSwitching": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "modeSwitching": {
+      "supported": true,
+      "source": "research"
+    },
+    "configOptions": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "slashCommands": {
+      "supported": true,
+      "source": "research"
+    },
+    "skills": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "mcp": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "plugins": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "contextUsage": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "auth": {
+      "supported": "unknown",
+      "source": "runtime"
+    }
+  },
+  "precedence": [
+    "runtime",
+    "manifest",
+    "protocol",
+    "unknown"
+  ]
+}

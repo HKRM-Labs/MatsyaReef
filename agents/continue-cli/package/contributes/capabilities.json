@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "fields": {
+    "streaming": {
+      "supported": "runtime",
+      "source": "research"
+    },
+    "tools": {
+      "supported": true,
+      "source": "research"
+    },
+    "fileEditing": {
+      "supported": true,
+      "source": "research"
+    },
+    "terminal": {
+      "supported": true,
+      "source": "research"
+    },
+    "permissions": {
+      "supported": true,
+      "source": "research"
+    },
+    "promptImage": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "promptAudio": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "embeddedContext": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "planUpdates": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "diffPreviews": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "cancellation": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "sessions": {
+      "supported": "runtime",
+      "source": "research"
+    },
+    "resumeSessions": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "modelSwitching": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "modeSwitching": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "configOptions": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "slashCommands": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "skills": {
+      "supported": true,
+      "source": "research"
+    },
+    "mcp": {
+      "supported": true,
+      "source": "research"
+    },
+    "plugins": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "contextUsage": {
+      "supported": "unknown",
+      "source": "runtime"
+    },
+    "auth": {
+      "supported": "unknown",
+      "source": "runtime"
+    }
+  },
+  "precedence": [
+    "runtime",
+    "manifest",
+    "protocol",
+    "unknown"
+  ]
+}

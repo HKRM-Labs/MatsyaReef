@@ -39,6 +39,55 @@
       "notes": "Matsya's built-in local agent. No external download is needed."
     },
     {
+      "id": "aider",
+      "name": "Aider",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "aider",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "uv tool install aider-chat",
+        "python -m pip install aider-install"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "modeSwitching",
+        "slashCommands"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "sessions"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "add",
+        "drop",
+        "commit",
+        "diff",
+        "undo",
+        "models"
+      ],
+      "modes": [
+        "code",
+        "architect",
+        "ask"
+      ],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://aider.chat/docs/usage.html",
+        "https://github.com/Aider-AI/aider"
+      ],
+      "notes": "Git-native terminal coding CLI supporting OpenAI-compatible and Ollama local models via environment configuration."
+    },
+    {
       "id": "amp-acp",
       "name": "Amp",
       "status": "partial",
@@ -301,6 +350,60 @@
       "notes": null
     },
     {
+      "id": "cline",
+      "name": "Cline CLI",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "cline",
+      "entryArgs": [
+        "--acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [
+        "npm install -g cline"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "modeSwitching",
+        "skills",
+        "mcp",
+        "auth"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [
+        "plan",
+        "act"
+      ],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.cline.bot/cline-cli/overview",
+        "https://github.com/cline/cline"
+      ],
+      "notes": "Cline CLI 2.0 supports headless execution, ACP via `cline --acp`, MCP, Plan/Act modes, and local models via Ollama or OpenAI-compatible endpoints."
+    },
+    {
       "id": "codebuddy",
       "name": "CodeBuddy",
       "status": "verified",
@@ -406,6 +509,53 @@
         "https://github.com/iOfficeAI/AionHub/tree/main/extensions/aionext-codex"
       ],
       "notes": null
+    },
+    {
+      "id": "continue-cli",
+      "name": "Continue CLI",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "cn",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "npm install -g @continuedev/cli"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "skills",
+        "mcp"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "models",
+        "sessions",
+        "modes"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "unknown"
+        }
+      },
+      "sources": [
+        "https://docs.continue.dev/guides/cli",
+        "https://github.com/continuedev/continue"
+      ],
+      "notes": "Continue CLI (`cn`) supports headless `-p` prompting, `config.yaml`, MCP tools, and local Ollama / OpenAI-compatible endpoints."
     },
     {
       "id": "copilot",
@@ -552,6 +702,51 @@
         "https://github.com/agentclientprotocol/registry"
       ],
       "notes": "The ACP registry names this adapter, but a stable authoritative source and release artifact were not located. Matsya must require a user-installed executable and hide managed download controls."
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "status": "verified",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "crush",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "brew install charmbracelet/tap/crush",
+        "npm install -g @charmland/crush"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "sessions",
+        "modelSwitching",
+        "mcp"
+      ],
+      "runtimeCapabilities": [
+        "permissions",
+        "modes",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://github.com/charmbracelet/crush"
+      ],
+      "notes": "Charmbracelet Crush documents terminal coding workflows, LSP, MCP, session switching, and automatic discovery for local Ollama, llama.cpp, and LM Studio models."
     },
     {
       "id": "cursor",
@@ -863,6 +1058,100 @@
         "https://github.com/agentclientprotocol/registry"
       ],
       "notes": "Factory documents the local Droid CLI, approvals, MCP, Missions, and skills. ACP daemon syntax is kept gated until confirmed by the primary docs."
+    },
+    {
+      "id": "fast-agent",
+      "name": "fast-agent",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "fast-agent",
+      "entryArgs": [
+        "--transport",
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [
+        "uv tool install fast-agent-mcp"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "sessions",
+        "modeSwitching",
+        "slashCommands",
+        "mcp"
+      ],
+      "runtimeCapabilities": [
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "models",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": {
+        "support": "declared",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://fast-agent.ai/",
+        "https://github.com/evalstate/fast-agent"
+      ],
+      "notes": "MCP-native workflow agent CLI supporting ACP via `--transport acp` (or `fast-agent-acp`), custom slash commands, modes, and local Ollama / OpenAI-compatible providers."
+    },
+    {
+      "id": "forgecode",
+      "name": "ForgeCode",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "forge",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "npm install -g @antinomyhq/forge"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "slashCommands"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "modes",
+        "sessions",
+        "mcp",
+        "skills"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [
+        "help",
+        "compact",
+        "sage",
+        "muse",
+        "forge"
+      ],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://forgecode.dev/docs/",
+        "https://github.com/antinomyhq/forge"
+      ],
+      "notes": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."
     },
     {
       "id": "gemini-cli",
@@ -1645,6 +1934,56 @@
       "notes": null
     },
     {
+      "id": "openhands",
+      "name": "OpenHands CLI",
+      "status": "verified",
+      "protocol": "acp",
+      "runtimeType": "acp",
+      "transport": "acp",
+      "entryCommand": "openhands",
+      "entryArgs": [
+        "acp"
+      ],
+      "managedPackages": [],
+      "installCommands": [
+        "uv tool install openhands"
+      ],
+      "confirmedCapabilities": [
+        "streaming",
+        "tools",
+        "fileEditing",
+        "terminal",
+        "permissions",
+        "sessions",
+        "skills",
+        "mcp"
+      ],
+      "runtimeCapabilities": [
+        "models",
+        "modes",
+        "slashCommands"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": {
+        "support": "declared"
+      },
+      "mcp": {
+        "support": "runtime",
+        "transports": {
+          "stdio": "runtime",
+          "http": "runtime",
+          "sse": "runtime"
+        }
+      },
+      "sources": [
+        "https://docs.openhands.dev/",
+        "https://github.com/OpenHands/OpenHands"
+      ],
+      "notes": "Open-source OpenHands CLI supports `openhands acp`, local execution, and local Ollama / OpenAI-compatible endpoints via configuration."
+    },
+    {
       "id": "pi",
       "name": "Pi",
       "status": "partial",
@@ -1689,6 +2028,43 @@
         "https://pi.dev/docs/latest/rpc"
       ],
       "notes": "Pi's local coding harness, RPC, session information, and skills are documented. A first-party ACP adapter was not confirmed, so Matsya uses the local CLI contract."
+    },
+    {
+      "id": "plandex",
+      "name": "Plandex",
+      "status": "partial",
+      "protocol": "stdio",
+      "runtimeType": "stdio",
+      "transport": "stdio",
+      "entryCommand": "plandex",
+      "entryArgs": [],
+      "managedPackages": [],
+      "installCommands": [
+        "curl -sL https://plandex.ai/install.sh | bash"
+      ],
+      "confirmedCapabilities": [
+        "tools",
+        "fileEditing",
+        "terminal",
+        "diffPreviews",
+        "sessions"
+      ],
+      "runtimeCapabilities": [
+        "streaming",
+        "permissions",
+        "models",
+        "modes"
+      ],
+      "unsupportedCapabilities": [],
+      "commands": [],
+      "modes": [],
+      "skills": null,
+      "mcp": null,
+      "sources": [
+        "https://docs.plandex.ai/",
+        "https://github.com/plandex-ai/plandex"
+      ],
+      "notes": "Open-source Go terminal agent for multi-file tasks with staged diff review and custom local OpenAI-compatible / Ollama model configuration."
     },
     {
       "id": "poolside",

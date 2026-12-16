@@ -1,0 +1,33 @@
+{
+  "setupRequired": true,
+  "confirmationRequired": true,
+  "steps": [
+    "Check whether 'forge' is available.",
+    "Install or enable ForgeCode using the declared dependency instructions.",
+    "Run the health check and click Continue when it passes."
+  ],
+  "operations": [
+    "check-dependencies",
+    "download",
+    "verify-sha256",
+    "extract",
+    "install-allowlisted-dependency",
+    "health-check",
+    "record-state"
+  ],
+  "state": {
+    "file": "${agentStorage}/.matsya/setup-state.json",
+    "successMarker": "setup-complete",
+    "atomicWrite": true,
+    "removeOnFailure": true
+  },
+  "retry": {
+    "matchingState": "reuse-without-reinstall",
+    "failedState": "remove-partial-state-and-retry",
+    "cancellation": "remove-partial-state-and-cleanup"
+  },
+  "network": "user-confirmed",
+  "skillsDirs": [],
+  "commandDirs": [],
+  "notes": "Terminal AI engineering harness with local OpenAI-compatible provider support, subagents, and slash commands. Wire dedicated non-interactive ACP/stdio flags in a later integration pass."
+}

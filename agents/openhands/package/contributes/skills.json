@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "support": "declared",
+  "nativeDirectories": [
+    ".openhands/skills"
+  ],
+  "discovery": "workspace-and-user-config",
+  "reload": "unknown",
+  "fallback": "matsya-prompt-injection",
+  "pathSafety": "resolve-and-restrict-to-skill-root"
+}

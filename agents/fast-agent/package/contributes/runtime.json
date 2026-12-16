@@ -1,0 +1,18 @@
+{
+  "type": "acp",
+  "protocol": "acp",
+  "transport": "stdio",
+  "entry": {
+    "command": "fast-agent",
+    "args": [
+      "--transport",
+      "acp"
+    ]
+  },
+  "prompt": {
+    "mode": "stdin",
+    "args": []
+  },
+  "outputFormat": "text",
+  "workingDirectory": "${workspace}"
+}
